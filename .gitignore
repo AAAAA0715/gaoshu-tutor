@@ -14,3 +14,8 @@ tools/
 shots/
 .tmp-edge-profile/
 *.log
+
+# 本地 Railway 命令行工具与临时配置
+.railway-cli/
+.railway-home/
+.railway/
