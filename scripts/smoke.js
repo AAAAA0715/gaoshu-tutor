@@ -1,0 +1,266 @@
+'use strict';
+
+/**
+ * 冒烟测试：启动一个临时端口 + 临时数据库的服务器，跑完整学习流程。
+ * 运行：node scripts/smoke.js
+ */
+
+const { spawn } = require('node:child_process');
+const path = require('node:path');
+const fs = require('node:fs');
+const os = require('node:os');
+const { QUESTIONS } = require('../src/seed-data');
+
+const PORT = 3299;
+const BASE = `http://127.0.0.1:${PORT}`;
+const dbFile = path.join(os.tmpdir(), `gaoshu-smoke-${process.pid}-${Date.now()}.db`);
+const qById = new Map(QUESTIONS.map((q) => [q.id, q]));
+
+let passed = 0;
+function assert(cond, msg) {
+  if (!cond) {
+    console.error('✗ ' + msg);
+    throw new Error(msg);
+  }
+  passed += 1;
+  console.log('✓ ' + msg);
+}
+
+let cookie = '';
+async function request(pathname, { method = 'GET', body, auth = true } = {}) {
+  const headers = {};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (auth && cookie) headers.Cookie = cookie;
+  const res = await fetch(BASE + pathname, {
+    method,
+    headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
+  const setCookie = res.headers.get('set-cookie');
+  if (setCookie) {
+    const pair = setCookie.split(';')[0];
+    const prefix = 'gs_session=';
+    if (pair.startsWith(prefix)) {
+      const val = pair.slice(prefix.length);
+      cookie = val ? pair : '';
+    }
+  }
+  const text = await res.text();
+  let data = null;
+  try { data = JSON.parse(text); } catch { /* 非 JSON */ }
+  return { status: res.status, data, text };
+}
+
+async function waitForServer(child) {
+  for (let i = 0; i < 100; i++) {
+    if (child.exitCode !== null) throw new Error('服务器提前退出（' + child.exitCode + '）');
+    try {
+      const res = await fetch(BASE + '/api/health');
+      if (res.ok) return;
+    } catch { /* 还没起来 */ }
+    await new Promise((r) => setTimeout(r, 120));
+  }
+  throw new Error('服务器启动超时');
+}
+
+function correctAnswer(src) {
+  return src.kind === 'choice' ? src.answer : src.accept[0];
+}
+
+(async () => {
+  const child = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], {
+    env: { ...process.env, PORT: String(PORT), GAOSHU_DB: dbFile },
+    stdio: 'ignore',
+  });
+  try {
+    await waitForServer(child);
+
+    let r = await request('/api/health', { auth: false });
+    assert(r.status === 200 && r.data.questions === QUESTIONS.length, '题库种子加载完整（' + QUESTIONS.length + ' 题）');
+    assert(r.data.topics === 6, '共 6 个知识点');
+
+    r = await request('/', { auth: false });
+    assert(r.status === 200 && r.text.includes('鲸鱼高数'), '首页可以打开');
+    r = await request('/app.js', { auth: false });
+    assert(r.status === 200 && r.text.includes('viewDashboard'), '前端脚本可以加载');
+    r = await request('/style.css', { auth: false });
+    assert(r.status === 200 && r.text.includes('.question-card'), '样式表可以加载');
+
+    r = await request('/api/me', { auth: false });
+    assert(r.status === 401, '未登录访问 /api/me 返回 401');
+
+    r = await request('/api/network', { auth: false });
+    assert(r.status === 200 && r.data.port === PORT && Array.isArray(r.data.urls), '手机访问地址接口正常');
+
+    const username = 'smoke_' + Date.now().toString(36);
+    r = await request('/api/register', {
+      method: 'POST', auth: false,
+      body: { username, password: 'test1234', examDate: '2026-12-31' },
+    });
+    assert(r.status === 200 && r.data.user.username === username, '注册成功并自动登录');
+    assert(r.data.user.examDate === '2026-12-31', '考试日期已保存');
+
+    r = await request('/api/register', { method: 'POST', auth: false, body: { username, password: 'test1234' } });
+    assert(r.status === 409, '重复用户名被拒绝');
+
+    r = await request('/api/register', { method: 'POST', auth: false, body: { username: 'x', password: 'test1234' } });
+    assert(r.status === 400, '非法用户名被拒绝');
+
+    r = await request('/api/me');
+    const mustTotal = QUESTIONS.filter((q) => q.freq === 1).length;
+    assert(r.data.overview.mustTotal === mustTotal, '高频必考题数量正确（' + mustTotal + ' 题）');
+    assert(r.data.topics.length === 6 && r.data.overview.mustMastery === 0, '新账号初始掌握度为 0');
+    assert(!('answer' in (r.data.topics[0] || {})), '知识点数据不泄露答案');
+
+    // ── 摸底测验 ──
+    const diagIds = [];
+    let diagCount = 0;
+    for (let i = 0; i < 20; i++) {
+      const qs = diagIds.join(',');
+      r = await request('/api/session/next?mode=diagnostic' + (qs ? '&exclude=' + encodeURIComponent(qs) : ''));
+      if (r.data.done) break;
+      const q = r.data.question;
+      assert(q && q.answer === undefined && q.explanation === undefined && q.accept === undefined, '题目不泄露答案：' + q.id);
+      assert(q.freq === 1, '摸底只出高频题：' + q.id);
+      const src = qById.get(q.id);
+      const ar = await request('/api/attempt', {
+        method: 'POST',
+        body: { questionId: q.id, answer: correctAnswer(src), confidence: 'sure', mode: 'diagnostic', elapsedMs: 1200 },
+      });
+      assert(ar.status === 200 && ar.data.correct === true, '摸底判题正确：' + q.id);
+      diagIds.push(q.id);
+      diagCount += 1;
+    }
+    assert(diagCount === 12, '摸底共 12 题（每章 2 题）');
+    r = await request('/api/session/next?mode=diagnostic&exclude=' + encodeURIComponent(diagIds.join(',')));
+    assert(r.data.done === true, '摸底答完后结束');
+    await request('/api/diagnostic/done', { method: 'POST' });
+
+    r = await request('/api/me');
+    assert(r.data.user.diagnosticDone === true, '摸底标记完成');
+    assert(r.data.topics.every((t) => t.mustSeen >= 2), '每章至少接触 2 道高频题');
+    assert(r.data.overview.mustMastery > 0 && r.data.overview.mustMastery <= 100, '摸底后保底掌握度 > 0');
+
+    // ── 交错练习：连续出题换知识点 ──
+    {
+      const first = await request('/api/session/next?mode=daily');
+      const topic1 = first.data.question.topicId;
+      const second = await request(
+        '/api/session/next?mode=daily&lastTopic=' + encodeURIComponent(topic1)
+      );
+      assert(second.data.question.topicId !== topic1, '连续出题会换知识点（交错练习）');
+    }
+
+    // ── 每日新题：答对 ──
+    r = await request('/api/session/next?mode=daily');
+    assert(!r.data.done && r.data.question.isNew === true && r.data.question.mode === 'daily', '每日计划先出新题');
+    let q = r.data.question;
+    let src = qById.get(q.id);
+    let ar = await request('/api/attempt', {
+      method: 'POST',
+      body: { questionId: q.id, answer: correctAnswer(src), confidence: 'sure', mode: 'daily', elapsedMs: 800 },
+    });
+    assert(ar.data.correct && ar.data.nextDueLabel === '明天', '答对后安排到明天复习');
+    assert(ar.data.today.newDone === 1, '今日新题计数 +1');
+
+    // ── 每日新题：故意答错 ──
+    r = await request('/api/session/next?mode=daily');
+    q = r.data.question;
+    src = qById.get(q.id);
+    const wrongAnswer = src.kind === 'choice' ? (src.answer + 1) % src.options.length : 'wrong-answer';
+    ar = await request('/api/attempt', {
+      method: 'POST',
+      body: { questionId: q.id, answer: wrongAnswer, confidence: 'sure', mode: 'daily', elapsedMs: 1500 },
+    });
+    assert(ar.data.correct === false && ar.data.box === 0, '答错降盒到 0');
+    assert(ar.data.nextDueLabel === '10 分钟后', '答错 10 分钟后回炉');
+    const wrongId = q.id;
+
+    r = await request('/api/mistakes');
+    assert(r.data.mistakes.some((m) => m.id === wrongId), '答错进入错题本');
+
+    // ── 刷满今日 10 道新题 ──
+    for (let guard = 0; guard < 20; guard++) {
+      r = await request('/api/me');
+      if (r.data.overview.today.newDone >= 10) break;
+      const qr = await request('/api/session/next?mode=daily');
+      if (qr.data.done) break;
+      const qq = qr.data.question;
+      const ss = qById.get(qq.id);
+      await request('/api/attempt', {
+        method: 'POST',
+        body: { questionId: qq.id, answer: correctAnswer(ss), confidence: 'sure', mode: 'daily', elapsedMs: 500 },
+      });
+    }
+    r = await request('/api/me');
+    assert(r.data.overview.today.newDone === 10, '每日新题达到上限 10 后停止');
+    r = await request('/api/session/next?mode=daily');
+    assert(r.data.done === true && r.data.reason === 'new_limit', '新题额度用完时明确返回 new_limit');
+
+    // ── 保底专练 ──
+    r = await request('/api/session/next?mode=pass');
+    assert(!r.data.done && r.data.question.freq === 1 && r.data.question.mode === 'pass', '保底专练只出高频题');
+    q = r.data.question;
+    src = qById.get(q.id);
+    ar = await request('/api/attempt', {
+      method: 'POST',
+      body: { questionId: q.id, answer: correctAnswer(src), confidence: 'sure', mode: 'pass', elapsedMs: 600 },
+    });
+    assert(ar.data.correct === true, '保底专练判题正确');
+
+    // ── 弱项专练 ──
+    r = await request('/api/session/next?mode=weak');
+    assert(!r.data.done && r.data.question.mode === 'weak', '弱项专练能出题');
+
+    // ── 错题回炉 ──
+    r = await request('/api/session/next?mode=mistakes');
+    assert(!r.data.done && r.data.question.id === wrongId, '错题回炉出到刚错的题');
+    src = qById.get(r.data.question.id);
+    ar = await request('/api/attempt', {
+      method: 'POST',
+      body: { questionId: wrongId, answer: correctAnswer(src), confidence: 'sure', mode: 'mistakes', elapsedMs: 700 },
+    });
+    assert(ar.data.correct === true, '错题重做答对');
+    r = await request('/api/mistakes');
+    assert(!r.data.mistakes.some((m) => m.id === wrongId), '做对后移出错题本');
+
+    // ── 统计 ──
+    r = await request('/api/stats');
+    assert(r.data.daily.length === 14 && r.data.confidence.length === 3 && r.data.topics.length === 6, '统计接口结构正确');
+    assert(r.data.totals.attempts === 24, '累计答题数正确（12 + 10 + 1 + 1）');
+    assert(r.data.topics.every((t) => t.mastery >= 0 && t.mastery <= 100), '掌握度都在 0–100 之间');
+
+    // ── 设置 ──
+    r = await request('/api/settings', {
+      method: 'PUT',
+      body: { dailyNew: 12, dailyReview: 30, examDate: '2026-12-30' },
+    });
+    assert(r.status === 200 && r.data.user.dailyNew === 12 && r.data.user.dailyReview === 30 && r.data.user.examDate === '2026-12-30', '设置保存成功');
+    r = await request('/api/settings', { method: 'PUT', body: { dailyNew: 0 } });
+    assert(r.status === 400, '非法设置被拒绝');
+    r = await request('/api/session/next?mode=daily');
+    assert(!r.data.done && r.data.question.isNew === true, '提高每日上限后可以继续学新题');
+
+    // ── 登录态 ──
+    await request('/api/logout', { method: 'POST' });
+    r = await request('/api/me');
+    assert(r.status === 401, '退出后会话失效');
+    r = await request('/api/login', { method: 'POST', auth: false, body: { username, password: 'wrongpass' } });
+    assert(r.status === 401, '错误密码被拒绝');
+    r = await request('/api/login', { method: 'POST', auth: false, body: { username, password: 'test1234' } });
+    assert(r.status === 200 && r.data.user.username === username, '重新登录成功');
+    r = await request('/api/me');
+    assert(r.status === 200 && r.data.overview.totalAttempts === 24, '重新登录后进度还在');
+
+    console.log(`\n全部 ${passed} 项通过 ✅`);
+  } finally {
+    child.kill();
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    for (const suffix of ['', '-wal', '-shm']) {
+      try { fs.unlinkSync(dbFile + suffix); } catch { /* ignore */ }
+    }
+  }
+})().catch((err) => {
+  console.error('\n测试失败：' + err.message);
+  process.exitCode = 1;
+});

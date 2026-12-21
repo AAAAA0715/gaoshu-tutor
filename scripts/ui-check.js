@@ -1,0 +1,231 @@
+'use strict';
+
+/**
+ * 无头 Edge 界面自检：手机视口 + 电脑视口各截几张图，验证响应式布局。
+ * 运行：node scripts/ui-check.js
+ * 产物：shots/*.png（临时测试库，不碰正式数据）
+ */
+
+const { spawn, spawnSync } = require('node:child_process');
+const path = require('node:path');
+const fs = require('node:fs');
+const os = require('node:os');
+
+const PORT = 3298;
+const DEBUG_PORT = 9333;
+const BASE = `http://127.0.0.1:${PORT}`;
+const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+const ROOT = path.join(__dirname, '..');
+const SHOTS = path.join(ROOT, 'shots');
+const PROFILE = path.join(ROOT, '.tmp-edge-profile');
+const DB_FILE = path.join(os.tmpdir(), `gaoshu-ui-${process.pid}-${Date.now()}.db`);
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+class CDP {
+  constructor(wsUrl) {
+    this.wsUrl = wsUrl;
+    this.id = 0;
+    this.pending = new Map();
+    this.handlers = new Map();
+  }
+  async open() {
+    this.ws = new WebSocket(this.wsUrl);
+    await new Promise((resolve, reject) => {
+      this.ws.addEventListener('open', resolve, { once: true });
+      this.ws.addEventListener('error', reject, { once: true });
+    });
+    this.ws.addEventListener('message', (ev) => {
+      const msg = JSON.parse(ev.data);
+      if (msg.id) {
+        const p = this.pending.get(msg.id);
+        if (p) {
+          this.pending.delete(msg.id);
+          if (msg.error) p.reject(new Error(msg.error.message));
+          else p.resolve(msg.result);
+        }
+      } else if (msg.method) {
+        for (const fn of this.handlers.get(msg.method) || []) fn(msg.params);
+      }
+    });
+  }
+  send(method, params = {}) {
+    const id = ++this.id;
+    return new Promise((resolve, reject) => {
+      this.pending.set(id, { resolve, reject });
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+  on(method, fn) {
+    if (!this.handlers.has(method)) this.handlers.set(method, []);
+    this.handlers.get(method).push(fn);
+  }
+  waitEvent(method, timeout = 15000) {
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('等待事件超时：' + method)), timeout);
+      const fn = (params) => {
+        clearTimeout(timer);
+        this.handlers.set(method, (this.handlers.get(method) || []).filter((x) => x !== fn));
+        resolve(params);
+      };
+      this.on(method, fn);
+    });
+  }
+  close() { try { this.ws.close(); } catch { /* ignore */ } }
+}
+
+async function waitJson(url, tries = 100) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) return await res.json();
+    } catch { /* 还没起来 */ }
+    await sleep(150);
+  }
+  throw new Error('等待超时：' + url);
+}
+
+(async () => {
+  fs.mkdirSync(SHOTS, { recursive: true });
+  fs.rmSync(PROFILE, { recursive: true, force: true });
+  const server = spawn(process.execPath, [path.join(ROOT, 'server.js')], {
+    env: { ...process.env, PORT: String(PORT), GAOSHU_DB: DB_FILE },
+    stdio: 'ignore',
+  });
+  let edge = null;
+  let page = null;
+  try {
+    await waitJson(`${BASE}/api/health`);
+    edge = spawn(EDGE, [
+      '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--disable-extensions',
+      '--hide-scrollbars', `--user-data-dir=${PROFILE}`, `--remote-debugging-port=${DEBUG_PORT}`,
+      '--window-size=1280,900', 'about:blank',
+    ], { stdio: 'ignore' });
+
+    const list = await waitJson(`http://127.0.0.1:${DEBUG_PORT}/json/list`, 150);
+    const target = list.find((t) => t.type === 'page');
+    if (!target) throw new Error('找不到页面 target');
+    page = new CDP(target.webSocketDebuggerUrl);
+    await page.open();
+    await page.send('Page.enable');
+    await page.send('Runtime.enable');
+
+    async function viewport(width, height, mobile) {
+      await page.send('Emulation.setDeviceMetricsOverride', {
+        width, height, deviceScaleFactor: 1, mobile,
+        screenWidth: width, screenHeight: height,
+      });
+      await page.send('Emulation.setTouchEmulationEnabled', { enabled: !!mobile });
+    }
+    async function evaluate(expression) {
+      const r = await page.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+      if (r.exceptionDetails) {
+        throw new Error('页面脚本异常：' + (r.exceptionDetails.exception?.description || r.exceptionDetails.text));
+      }
+      return r.result.value;
+    }
+    async function goto(url) {
+      const loaded = page.waitEvent('Page.loadEventFired');
+      await page.send('Page.navigate', { url });
+      await loaded;
+      await sleep(450);
+    }
+    async function waitFor(selector, tries = 60) {
+      for (let i = 0; i < tries; i++) {
+        if (await evaluate(`!!document.querySelector(${JSON.stringify(selector)})`)) return;
+        await sleep(120);
+      }
+      throw new Error('页面元素没出现：' + selector);
+    }
+    async function shot(name) {
+      const { data } = await page.send('Page.captureScreenshot', { format: 'png' });
+      const file = path.join(SHOTS, name);
+      fs.writeFileSync(file, Buffer.from(data, 'base64'));
+      console.log('saved', name, fs.statSync(file).size, 'bytes');
+    }
+
+    // ── 手机视口：登录页 ──
+    await viewport(390, 844, true);
+    await goto(BASE + '/');
+    await waitFor('#authForm');
+    await shot('mobile-login.png');
+
+    // 注册（同源 fetch，自动带 cookie）
+    const status = await evaluate(`(async () => {
+      const res = await fetch('/api/register', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'uitest_' + Date.now(), password: 'test1234', examDate: '2026-12-31' })
+      });
+      return res.status;
+    })()`);
+    if (status !== 200) throw new Error('注册失败：' + status);
+
+    // ── 手机视口：首页 ──
+    await goto(BASE + '/');
+    await waitFor('.hero');
+    await waitFor('.ring');
+    await shot('mobile-dashboard.png');
+
+    // 首页横向溢出检查
+    const overflow = await evaluate(`document.documentElement.scrollWidth - window.innerWidth`);
+    console.log('mobile dashboard horizontal overflow px:', overflow);
+    if (overflow > 1) throw new Error('手机首页出现横向滚动：' + overflow + 'px');
+
+    // ── 手机视口：刷题页 ──
+    await evaluate(`document.querySelector('[data-action="practice"][data-mode="diagnostic"]').click()`);
+    await waitFor('.question-card');
+    await shot('mobile-practice.png');
+    const overflow2 = await evaluate(`document.documentElement.scrollWidth - window.innerWidth`);
+    console.log('mobile practice horizontal overflow px:', overflow2);
+    if (overflow2 > 1) throw new Error('手机刷题页出现横向滚动：' + overflow2 + 'px');
+
+    // 选项 + 提交，看解析态
+    const kind = await evaluate(`document.querySelector('.fill-input') ? 'fill' : 'choice'`);
+    if (kind === 'choice') {
+      await evaluate(`document.querySelectorAll('.option')[0].click()`);
+    } else {
+      await evaluate(`(() => { const el = document.querySelector('.fill-input'); el.value = '0'; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    }
+    await evaluate(`document.querySelector('[data-action="submit-answer"]').click()`);
+    await waitFor('.feedback');
+    await shot('mobile-feedback.png');
+
+    // ── 电脑视口：首页 ──
+    await viewport(1280, 900, false);
+    await goto(BASE + '/');
+    await waitFor('.hero');
+    await shot('desktop-dashboard.png');
+    const overflow3 = await evaluate(`document.documentElement.scrollWidth - window.innerWidth`);
+    console.log('desktop dashboard horizontal overflow px:', overflow3);
+    if (overflow3 > 1) throw new Error('电脑首页出现横向滚动：' + overflow3 + 'px');
+
+    // ── 电脑视口：刷题页 ──
+    await evaluate(`document.querySelector('[data-action="practice"][data-mode="daily"]').click()`);
+    await waitFor('.question-card');
+    await shot('desktop-practice.png');
+
+    console.log('界面自检通过 ✅');
+  } finally {
+    if (page) page.close();
+    if (edge) {
+      try { spawnSync('taskkill', ['/PID', String(edge.pid), '/T', '/F'], { stdio: 'ignore' }); } catch { /* ignore */ }
+      try { edge.kill(); } catch { /* ignore */ }
+    }
+    server.kill();
+    await sleep(500);
+    for (let i = 0; i < 10; i++) {
+      try {
+        fs.rmSync(PROFILE, { recursive: true, force: true });
+        break;
+      } catch {
+        await sleep(300);
+      }
+    }
+    for (const suffix of ['', '-wal', '-shm']) {
+      try { fs.unlinkSync(DB_FILE + suffix); } catch { /* ignore */ }
+    }
+  }
+})().catch((err) => {
+  console.error('界面自检失败：' + err.message);
+  process.exitCode = 1;
+});

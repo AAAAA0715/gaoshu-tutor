@@ -1,0 +1,11 @@
+﻿# 运行数据（账号、进度数据库）
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# 本地隧道工具与临时文件
+tools/
+shots/
+.tmp-edge-profile/
+*.log
