@@ -31,6 +31,10 @@ fi
 NODE_BIN="$(command -v node)"
 echo "使用 Node: $($NODE_BIN -v) ($NODE_BIN)"
 
+# 安装依赖（pg / pglite）；没设置 DATABASE_URL 时用内置的本地 PGlite 数据库
+cd "$APP_DIR"
+NODE_ENV=production npm install --omit=dev --no-audit --no-fund
+
 mkdir -p "$APP_DIR/data"
 sed -e "s#__APP_DIR__#$APP_DIR#g" \
     -e "s#__NODE__#$NODE_BIN#g" \

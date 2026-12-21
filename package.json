@@ -2,7 +2,7 @@
   "name": "gaoshu-tutor",
   "version": "0.1.0",
   "private": true,
-  "description": "高数期末保底刷题系统：账号 + 高频优先 + 间隔重复 + 错题本（零依赖 Node.js 网站）",
+  "description": "高数期末保底刷题系统：账号 + 高频优先 + 间隔重复 + 错题本（Node.js + PostgreSQL，支持免费公网托管）",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -11,6 +11,10 @@
     "ui-check": "node scripts/ui-check.js"
   },
   "engines": {
-    "node": ">=22.5.0"
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "pg": "^8.23.1"
   }
 }

@@ -71,7 +71,7 @@ async function oneUser(index) {
 
 (async () => {
   const server = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], {
-    env: { ...process.env, PORT: String(PORT), GAOSHU_DB: DB_FILE },
+    env: { ...process.env, PORT: String(PORT), GAOSHU_PGDATA: ':memory:' },
     stdio: 'ignore',
   });
   try {
@@ -91,9 +91,6 @@ async function oneUser(index) {
   } finally {
     server.kill();
     await sleep(200);
-    for (const suffix of ['', '-wal', '-shm']) {
-      try { fs.unlinkSync(DB_FILE + suffix); } catch { /* ignore */ }
-    }
   }
 })().catch((err) => {
   console.error('并发测试失败：' + err.message);

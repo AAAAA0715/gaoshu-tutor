@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const crypto = require('node:crypto');
-const { db, dbFile } = require('./src/db');
+const { query, one, initDb, closeDb } = require('./src/db');
 const L = require('./src/learning');
 
 const PORT = Number(process.env.PORT) || 3210;
@@ -105,27 +105,28 @@ function safeEqualHex(a, b) {
   return ba.length === bb.length && crypto.timingSafeEqual(ba, bb);
 }
 
-function createSession(userId) {
+async function createSession(userId) {
   const token = crypto.randomBytes(32).toString('hex');
   const expiresAt = Date.now() + SESSION_DAYS * 86400000;
-  db.prepare('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)').run(token, userId, expiresAt);
+  await query('INSERT INTO sessions (token, user_id, expires_at) VALUES ($1, $2, $3)',
+    [token, userId, expiresAt]);
   return token;
 }
 
-function currentUser(req) {
+async function currentUser(req) {
   const token = parseCookies(req)[COOKIE_NAME];
   if (!token) return null;
-  const row = db.prepare('SELECT user_id, expires_at FROM sessions WHERE token = ?').get(token);
+  const row = await one('SELECT user_id, expires_at FROM sessions WHERE token = $1', [token]);
   if (!row) return null;
-  if (row.expires_at < Date.now()) {
-    db.prepare('DELETE FROM sessions WHERE token = ?').run(token);
+  if (Number(row.expires_at) < Date.now()) {
+    await query('DELETE FROM sessions WHERE token = $1', [token]);
     return null;
   }
-  return L.getUser(row.user_id) || null;
+  return (await L.getUser(row.user_id)) || null;
 }
 
-function requireUser(req) {
-  const user = currentUser(req);
+async function requireUser(req) {
+  const user = await currentUser(req);
   if (!user) throw L.httpError(401, '请先登录');
   return user;
 }
@@ -135,9 +136,9 @@ async function handleApi(req, res, url, pathname) {
   const method = req.method;
 
   if (method === 'GET' && pathname === '/api/health') {
-    const q = db.prepare('SELECT COUNT(*) AS c FROM questions').get();
-    const t = db.prepare('SELECT COUNT(*) AS c FROM topics').get();
-    return sendJson(res, 200, { ok: true, questions: q.c, topics: t.c });
+    const q = await one('SELECT COUNT(*) AS c FROM questions');
+    const t = await one('SELECT COUNT(*) AS c FROM topics');
+    return sendJson(res, 200, { ok: true, questions: Number(q.c), topics: Number(t.c) });
   }
 
   if (method === 'GET' && pathname === '/api/network') {
@@ -154,49 +155,56 @@ async function handleApi(req, res, url, pathname) {
     if (password.length < 6 || password.length > 64) {
       throw L.httpError(400, '密码长度需为 6–64 位');
     }
-    if (L.getUserByName(username)) {
+    if (await L.getUserByName(username)) {
       throw L.httpError(409, '这个用户名已经被注册了');
     }
     const salt = crypto.randomBytes(16).toString('hex');
     const passHash = hashPassword(password, salt);
-    const info = db.prepare(
-      'INSERT INTO users (username, pass_hash, salt, created_at) VALUES (?, ?, ?, ?)'
-    ).run(username, passHash, salt, Date.now());
-    const userId = Number(info.lastInsertRowid);
-    if (body.examDate) L.updateSettings(userId, { examDate: body.examDate });
-    const token = createSession(userId);
+    let userId;
+    try {
+      const row = await one(
+        'INSERT INTO users (username, pass_hash, salt, created_at) VALUES ($1, $2, $3, $4) RETURNING id',
+        [username, passHash, salt, Date.now()]
+      );
+      userId = Number(row.id);
+    } catch (err) {
+      if (err.code === '23505') throw L.httpError(409, '这个用户名已经被注册了');
+      throw err;
+    }
+    if (body.examDate) await L.updateSettings(userId, { examDate: body.examDate });
+    const token = await createSession(userId);
     setSessionCookie(res, token);
-    return sendJson(res, 200, { user: L.publicUser(L.getUser(userId)) });
+    return sendJson(res, 200, { user: L.publicUser(await L.getUser(userId)) });
   }
 
   if (method === 'POST' && pathname === '/api/login') {
     const body = await readBody(req);
     const username = String(body.username ?? '').trim();
     const password = String(body.password ?? '');
-    const row = L.getUserByName(username);
+    const row = await L.getUserByName(username);
     let ok = false;
     if (row) {
       const computed = hashPassword(password, row.salt);
       ok = safeEqualHex(row.pass_hash, computed);
     }
     if (!ok) throw L.httpError(401, '用户名或密码不对');
-    db.prepare('DELETE FROM sessions WHERE expires_at < ?').run(Date.now());
-    const token = createSession(row.id);
+    await query('DELETE FROM sessions WHERE expires_at < $1', [Date.now()]);
+    const token = await createSession(row.id);
     setSessionCookie(res, token);
     return sendJson(res, 200, { user: L.publicUser(row) });
   }
 
   if (method === 'POST' && pathname === '/api/logout') {
     const token = parseCookies(req)[COOKIE_NAME];
-    if (token) db.prepare('DELETE FROM sessions WHERE token = ?').run(token);
+    if (token) await query('DELETE FROM sessions WHERE token = $1', [token]);
     clearSessionCookie(res);
     return sendJson(res, 200, { ok: true });
   }
 
-  const user = requireUser(req);
+  const user = await requireUser(req);
 
   if (method === 'GET' && pathname === '/api/me') {
-    return sendJson(res, 200, L.getMe(user.id));
+    return sendJson(res, 200, await L.getMe(user.id));
   }
 
   if (method === 'GET' && pathname === '/api/session/next') {
@@ -205,31 +213,31 @@ async function handleApi(req, res, url, pathname) {
       exclude: url.searchParams.get('exclude') || '',
       lastTopic: url.searchParams.get('lastTopic') || null,
     };
-    return sendJson(res, 200, L.getNext(user.id, params));
+    return sendJson(res, 200, await L.getNext(user.id, params));
   }
 
   if (method === 'POST' && pathname === '/api/attempt') {
     const body = await readBody(req);
-    return sendJson(res, 200, L.submitAttempt(user.id, body));
+    return sendJson(res, 200, await L.submitAttempt(user.id, body));
   }
 
   if (method === 'GET' && pathname === '/api/mistakes') {
-    return sendJson(res, 200, { mistakes: L.getMistakes(user.id) });
+    return sendJson(res, 200, { mistakes: await L.getMistakes(user.id) });
   }
 
   if (method === 'GET' && pathname === '/api/stats') {
-    return sendJson(res, 200, L.getStats(user.id));
+    return sendJson(res, 200, await L.getStats(user.id));
   }
 
   if (method === 'PUT' && pathname === '/api/settings') {
     const body = await readBody(req);
-    const updated = L.updateSettings(user.id, body);
+    const updated = await L.updateSettings(user.id, body);
     return sendJson(res, 200, { user: updated });
   }
 
   if (method === 'POST' && pathname === '/api/diagnostic/done') {
-    L.finishDiagnostic(user.id);
-    return sendJson(res, 200, { ok: true, user: L.publicUser(L.getUser(user.id)) });
+    await L.finishDiagnostic(user.id);
+    return sendJson(res, 200, { ok: true, user: L.publicUser(await L.getUser(user.id)) });
   }
 
   throw L.httpError(404, '没有这个接口');
@@ -271,14 +279,27 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`鲸鱼高数已启动：http://127.0.0.1:${PORT}`);
-  if (HOST === '0.0.0.0' || HOST === '::') {
-    const urls = lanUrls(PORT);
-    if (urls.length) console.log(`手机（同一 Wi-Fi）访问地址：${urls.join('  ')}`);
-    else console.log('没找到局域网 IPv4 地址，手机暂时访问不了（确认电脑连了 Wi-Fi 或网线）');
-  }
-  console.log(`数据库：${dbFile}`);
-});
+async function start() {
+  const dbInfo = await initDb();
+  server.listen(PORT, HOST, () => {
+    console.log(`鲸鱼高数已启动：http://127.0.0.1:${PORT}`);
+    if (!process.env.RENDER && (HOST === '0.0.0.0' || HOST === '::')) {
+      const urls = lanUrls(PORT);
+      if (urls.length) console.log(`手机（同一 Wi-Fi）访问地址：${urls.join('  ')}`);
+    }
+    console.log(`数据库：${dbInfo}`);
+  });
+}
+
+if (require.main === module) {
+  start().catch((err) => {
+    console.error('启动失败：', err);
+    process.exit(1);
+  });
+  process.on('SIGTERM', async () => {
+    try { await closeDb(); } catch { /* ignore */ }
+    process.exit(0);
+  });
+}
 
 module.exports = server;

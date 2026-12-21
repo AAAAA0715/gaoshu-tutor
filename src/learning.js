@@ -1,6 +1,6 @@
 'use strict';
 
-const { db, DAY, dayStr, addDays, diffDays } = require('./db');
+const { query, one, many, DAY, dayStr, addDays, diffDays } = require('./db');
 
 // ── 算法常量 ─────────────────────────────────────────
 // 题目掌握盒：0 生疏 → 4 掌握。答对升一盒，答错降盒。
@@ -40,15 +40,14 @@ function normalizeAnswer(s) {
 }
 
 // ── 用户 ─────────────────────────────────────────────
-const stmtUserById = db.prepare(
-  `SELECT id, username, exam_date, daily_new, daily_review, diagnostic_done, created_at FROM users WHERE id = ?`
-);
-const stmtUserByName = db.prepare(
-  `SELECT id, username, pass_hash, salt, exam_date, daily_new, daily_review, diagnostic_done, created_at FROM users WHERE username = ?`
-);
+const USER_COLS = 'id, username, exam_date, daily_new, daily_review, diagnostic_done, created_at';
 
-function getUser(userId) {
-  return stmtUserById.get(userId);
+async function getUser(userId) {
+  return one(`SELECT ${USER_COLS} FROM users WHERE id = $1`, [userId]);
+}
+
+async function getUserByName(username) {
+  return one(`SELECT ${USER_COLS}, pass_hash, salt FROM users WHERE username = $1`, [username]);
 }
 
 function publicUser(row) {
@@ -56,14 +55,14 @@ function publicUser(row) {
   return {
     username: row.username,
     examDate: row.exam_date || null,
-    dailyNew: row.daily_new,
-    dailyReview: row.daily_review,
+    dailyNew: Number(row.daily_new),
+    dailyReview: Number(row.daily_review),
     diagnosticDone: !!row.diagnostic_done,
   };
 }
 
-function updateSettings(userId, body) {
-  const user = getUser(userId);
+async function updateSettings(userId, body) {
+  const user = await getUser(userId);
   if (!user) throw httpError(404, '用户不存在');
   let examDate = user.exam_date;
   if (body.examDate !== undefined) {
@@ -77,43 +76,46 @@ function updateSettings(userId, body) {
       examDate = s;
     }
   }
-  let dailyNew = user.daily_new;
+  let dailyNew = Number(user.daily_new);
   if (body.dailyNew !== undefined) {
     const n = Number(body.dailyNew);
     if (!Number.isInteger(n) || n < 1 || n > 50) throw httpError(400, '每日新题数需在 1–50 之间');
     dailyNew = n;
   }
-  let dailyReview = user.daily_review;
+  let dailyReview = Number(user.daily_review);
   if (body.dailyReview !== undefined) {
     const n = Number(body.dailyReview);
     if (!Number.isInteger(n) || n < 1 || n > 100) throw httpError(400, '每日复习数需在 1–100 之间');
     dailyReview = n;
   }
-  db.prepare('UPDATE users SET exam_date = ?, daily_new = ?, daily_review = ? WHERE id = ?')
-    .run(examDate, dailyNew, dailyReview, userId);
-  return publicUser(getUser(userId));
+  await query('UPDATE users SET exam_date = $1, daily_new = $2, daily_review = $3 WHERE id = $4',
+    [examDate, dailyNew, dailyReview, userId]);
+  return publicUser(await getUser(userId));
 }
 
-function finishDiagnostic(userId) {
-  db.prepare('UPDATE users SET diagnostic_done = 1 WHERE id = ?').run(userId);
+async function finishDiagnostic(userId) {
+  await query('UPDATE users SET diagnostic_done = 1 WHERE id = $1', [userId]);
 }
 
 // ── 题库读取 ─────────────────────────────────────────
-const stmtQuestion = db.prepare(
-  `SELECT q.*, t.name AS topic_name FROM questions q JOIN topics t ON t.id = q.topic_id WHERE q.id = ?`
-);
-const stmtAllQuestionsWithState = db.prepare(
-  `SELECT q.*, t.name AS topic_name, t.sort AS topic_sort,
-          u.box AS box, u.interval_days AS interval_days, u.due_at AS due_at,
-          u.times_seen AS times_seen, u.last_result AS last_result, u.last_attempt_at AS last_attempt_at
-   FROM questions q
-   JOIN topics t ON t.id = q.topic_id
-   LEFT JOIN user_questions u ON u.question_id = q.id AND u.user_id = ?
-   ORDER BY t.sort, q.difficulty, q.id`
-);
+async function getQuestionRow(questionId) {
+  return one(
+    `SELECT q.*, t.name AS topic_name FROM questions q JOIN topics t ON t.id = q.topic_id WHERE q.id = $1`,
+    [questionId]
+  );
+}
 
-function allQuestionsWithState(userId) {
-  return stmtAllQuestionsWithState.all(userId);
+async function allQuestionsWithState(userId) {
+  return many(
+    `SELECT q.*, t.name AS topic_name, t.sort AS topic_sort,
+            u.box AS box, u.interval_days AS interval_days, u.due_at AS due_at,
+            u.times_seen AS times_seen, u.last_result AS last_result, u.last_attempt_at AS last_attempt_at
+     FROM questions q
+     JOIN topics t ON t.id = q.topic_id
+     LEFT JOIN user_questions u ON u.question_id = q.id AND u.user_id = $1
+     ORDER BY t.sort, q.difficulty, q.id`,
+    [userId]
+  );
 }
 
 function toPublicQuestion(row, isNew, extra = {}) {
@@ -136,15 +138,15 @@ function toPublicQuestion(row, isNew, extra = {}) {
 function strengthOf(row, nowTs) {
   if (!row || !row.times_seen || row.box == null || row.box <= 0) return 0;
   const interval = Math.max(Number(row.interval_days) || 1, 0.01);
-  const overdueDays = Math.max(0, (nowTs - row.due_at) / DAY);
+  const overdueDays = Math.max(0, (nowTs - Number(row.due_at)) / DAY);
   const decay = Math.exp(-0.35 * overdueDays / interval);
-  return Math.min(1, (row.box / BOX_MAX) * decay);
+  return Math.min(1, (Number(row.box) / BOX_MAX) * decay);
 }
 
 /** 各知识点掌握度：0–100，由题目掌握盒 + 逾期衰减求平均得到 */
-function topicStatsForUser(userId, nowTs = Date.now()) {
-  const topics = db.prepare('SELECT id, name FROM topics ORDER BY sort').all();
-  const rows = allQuestionsWithState(userId);
+async function topicStatsForUser(userId, nowTs = Date.now()) {
+  const topics = await many('SELECT id, name FROM topics ORDER BY sort');
+  const rows = await allQuestionsWithState(userId);
   const map = new Map();
   for (const t of topics) {
     map.set(t.id, {
@@ -160,7 +162,7 @@ function topicStatsForUser(userId, nowTs = Date.now()) {
     if (isMust) t.mustTotal += 1;
     if (r.times_seen > 0) {
       t.seen += 1;
-      if (r.due_at <= nowTs) t.due += 1;
+      if (Number(r.due_at) <= nowTs) t.due += 1;
       const s = strengthOf(r, nowTs);
       t.strength += s;
       if (isMust) {
@@ -186,30 +188,32 @@ function topicStatsForUser(userId, nowTs = Date.now()) {
 }
 
 // ── 每日计数 ─────────────────────────────────────────
-function dailyCounts(userId, day) {
-  const r = db.prepare(
-    `SELECT COALESCE(SUM(CASE WHEN was_new = 1 THEN 1 ELSE 0 END), 0) AS newDone,
-            COALESCE(SUM(CASE WHEN was_new = 0 THEN 1 ELSE 0 END), 0) AS reviewDone
-     FROM attempts WHERE user_id = ? AND day = ? AND mode = 'daily'`
-  ).get(userId, day);
+async function dailyCounts(userId, day) {
+  const r = await one(
+    `SELECT COALESCE(SUM(CASE WHEN was_new = 1 THEN 1 ELSE 0 END), 0) AS "newDone",
+            COALESCE(SUM(CASE WHEN was_new = 0 THEN 1 ELSE 0 END), 0) AS "reviewDone"
+     FROM attempts WHERE user_id = $1 AND day = $2 AND mode = 'daily'`,
+    [userId, day]
+  );
   return { newDone: Number(r.newDone) || 0, reviewDone: Number(r.reviewDone) || 0 };
 }
 
-function getToday(userId, nowTs = Date.now()) {
-  const user = getUser(userId);
+async function getToday(userId, nowTs = Date.now()) {
+  const user = await getUser(userId);
   const day = dayStr(nowTs);
-  const dc = dailyCounts(userId, day);
-  const all = db.prepare(
+  const dc = await dailyCounts(userId, day);
+  const all = await one(
     `SELECT COUNT(*) AS attempts, COALESCE(SUM(correct), 0) AS correct
-     FROM attempts WHERE user_id = ? AND day = ?`
-  ).get(userId, day);
+     FROM attempts WHERE user_id = $1 AND day = $2`,
+    [userId, day]
+  );
   return {
     attempts: Number(all.attempts) || 0,
     correct: Number(all.correct) || 0,
     newDone: dc.newDone,
     reviewDone: dc.reviewDone,
-    newLeft: Math.max(0, user.daily_new - dc.newDone),
-    reviewLeft: Math.max(0, user.daily_review - dc.reviewDone),
+    newLeft: Math.max(0, Number(user.daily_new) - dc.newDone),
+    reviewLeft: Math.max(0, Number(user.daily_review) - dc.reviewDone),
   };
 }
 
@@ -234,23 +238,23 @@ function pickInterleaved(candidates, statMap, lastTopic, compare) {
   return group[0];
 }
 
-function nextDaily(userId, exclude, lastTopic, nowTs) {
-  const user = getUser(userId);
+async function nextDaily(userId, exclude, lastTopic, nowTs) {
+  const user = await getUser(userId);
   const day = dayStr(nowTs);
-  const dc = dailyCounts(userId, day);
-  const newLeft = Math.max(0, user.daily_new - dc.newDone);
-  const reviewLeft = Math.max(0, user.daily_review - dc.reviewDone);
+  const dc = await dailyCounts(userId, day);
+  const newLeft = Math.max(0, Number(user.daily_new) - dc.newDone);
+  const reviewLeft = Math.max(0, Number(user.daily_review) - dc.reviewDone);
 
-  const rows = allQuestionsWithState(userId).filter((r) => !exclude.has(r.id));
-  const stats = topicStatsForUser(userId, nowTs);
+  const rows = (await allQuestionsWithState(userId)).filter((r) => !exclude.has(r.id));
+  const stats = await topicStatsForUser(userId, nowTs);
   const statMap = new Map(stats.map((s) => [s.id, s]));
-  const dueRows = rows.filter((r) => r.times_seen > 0 && r.due_at <= nowTs);
+  const dueRows = rows.filter((r) => r.times_seen > 0 && Number(r.due_at) <= nowTs);
   const unseenRows = rows.filter((r) => !r.times_seen);
 
   if (reviewLeft > 0 && dueRows.length > 0) {
     const pick = pickInterleaved(
       lowestFreqPool(dueRows), statMap, lastTopic,
-      (a, b) => (a.due_at - b.due_at) || (a.difficulty - b.difficulty) || a.id.localeCompare(b.id)
+      (a, b) => (Number(a.due_at) - Number(b.due_at)) || (a.difficulty - b.difficulty) || a.id.localeCompare(b.id)
     );
     return { done: false, question: toPublicQuestion(pick, false, { mode: 'daily' }) };
   }
@@ -268,9 +272,9 @@ function nextDaily(userId, exclude, lastTopic, nowTs) {
   return { done: true, reason };
 }
 
-function nextWeak(userId, exclude, nowTs) {
-  const stats = topicStatsForUser(userId, nowTs);
-  const rows = allQuestionsWithState(userId).filter((r) => !exclude.has(r.id));
+async function nextWeak(userId, exclude, nowTs) {
+  const stats = await topicStatsForUser(userId, nowTs);
+  const rows = (await allQuestionsWithState(userId)).filter((r) => !exclude.has(r.id));
   const byTopic = new Map();
   for (const r of rows) {
     if (!byTopic.has(r.topic_id)) byTopic.set(r.topic_id, []);
@@ -284,9 +288,9 @@ function nextWeak(userId, exclude, nowTs) {
     const freqs = [...new Set(list.map((r) => r.freq ?? 2))].sort((a, b) => a - b);
     for (const f of freqs) {
       const tier = list.filter((r) => (r.freq ?? 2) === f);
-      const due = tier.filter((r) => r.times_seen > 0 && r.due_at <= nowTs);
+      const due = tier.filter((r) => r.times_seen > 0 && Number(r.due_at) <= nowTs);
       if (due.length) {
-        due.sort((a, b) => (a.due_at - b.due_at) || a.id.localeCompare(b.id));
+        due.sort((a, b) => (Number(a.due_at) - Number(b.due_at)) || a.id.localeCompare(b.id));
         return { done: false, question: toPublicQuestion(due[0], false, { mode: 'weak' }) };
       }
       const unseen = tier.filter((r) => !r.times_seen);
@@ -296,7 +300,7 @@ function nextWeak(userId, exclude, nowTs) {
       }
       const weakBox = tier.filter((r) => (r.box ?? 0) < BOX_MAX);
       if (weakBox.length) {
-        weakBox.sort((a, b) => ((a.box ?? 0) - (b.box ?? 0)) || ((a.due_at ?? 0) - (b.due_at ?? 0)));
+        weakBox.sort((a, b) => ((a.box ?? 0) - (b.box ?? 0)) || ((Number(a.due_at) || 0) - (Number(b.due_at) || 0)));
         return { done: false, question: toPublicQuestion(weakBox[0], false, { mode: 'weak' }) };
       }
     }
@@ -305,15 +309,15 @@ function nextWeak(userId, exclude, nowTs) {
 }
 
 /** 保底专练：只刷高频必考题，先把最常考的题型练到掌握 */
-function nextPass(userId, exclude, lastTopic, nowTs) {
-  const rows = allQuestionsWithState(userId).filter((r) => !exclude.has(r.id) && (r.freq ?? 2) === 1);
-  const stats = topicStatsForUser(userId, nowTs);
+async function nextPass(userId, exclude, lastTopic, nowTs) {
+  const rows = (await allQuestionsWithState(userId)).filter((r) => !exclude.has(r.id) && (r.freq ?? 2) === 1);
+  const stats = await topicStatsForUser(userId, nowTs);
   const statMap = new Map(stats.map((s) => [s.id, s]));
-  const due = rows.filter((r) => r.times_seen > 0 && r.due_at <= nowTs);
+  const due = rows.filter((r) => r.times_seen > 0 && Number(r.due_at) <= nowTs);
   if (due.length) {
     const pick = pickInterleaved(
       due, statMap, lastTopic,
-      (a, b) => (a.due_at - b.due_at) || (a.difficulty - b.difficulty) || a.id.localeCompare(b.id)
+      (a, b) => (Number(a.due_at) - Number(b.due_at)) || (a.difficulty - b.difficulty) || a.id.localeCompare(b.id)
     );
     return { done: false, question: toPublicQuestion(pick, false, { mode: 'pass' }) };
   }
@@ -329,24 +333,24 @@ function nextPass(userId, exclude, lastTopic, nowTs) {
   if (weak.length) {
     const pick = pickInterleaved(
       weak, statMap, lastTopic,
-      (a, b) => ((a.box ?? 0) - (b.box ?? 0)) || ((a.due_at ?? 0) - (b.due_at ?? 0)) || a.id.localeCompare(b.id)
+      (a, b) => ((a.box ?? 0) - (b.box ?? 0)) || ((Number(a.due_at) || 0) - (Number(b.due_at) || 0)) || a.id.localeCompare(b.id)
     );
     return { done: false, question: toPublicQuestion(pick, false, { mode: 'pass' }) };
   }
   return { done: true, reason: 'no_candidates' };
 }
 
-function nextMistakes(userId, exclude) {
-  const rows = allQuestionsWithState(userId).filter(
+async function nextMistakes(userId, exclude) {
+  const rows = (await allQuestionsWithState(userId)).filter(
     (r) => !exclude.has(r.id) && r.times_seen > 0 && r.last_result === 0
   );
-  rows.sort((a, b) => ((a.due_at ?? 0) - (b.due_at ?? 0)) || a.id.localeCompare(b.id));
+  rows.sort((a, b) => ((Number(a.due_at) || 0) - (Number(b.due_at) || 0)) || a.id.localeCompare(b.id));
   if (!rows.length) return { done: true, reason: 'no_mistakes' };
   return { done: false, question: toPublicQuestion(rows[0], false, { mode: 'mistakes' }) };
 }
 
-function nextDiagnostic(userId, exclude) {
-  const all = allQuestionsWithState(userId);
+async function nextDiagnostic(userId, exclude) {
+  const all = await allQuestionsWithState(userId);
   const exclCount = new Map();
   for (const r of all) {
     if (exclude.has(r.id)) exclCount.set(r.topic_id, (exclCount.get(r.topic_id) || 0) + 1);
@@ -368,7 +372,7 @@ function nextDiagnostic(userId, exclude) {
   return { done: false, question: toPublicQuestion(list[0], true, { mode: 'diagnostic' }) };
 }
 
-function getNext(userId, params = {}) {
+async function getNext(userId, params = {}) {
   const mode = MODES.includes(params.mode) ? params.mode : 'daily';
   const exclude = new Set(
     String(params.exclude || '').split(',').map((s) => s.trim()).filter(Boolean)
@@ -376,15 +380,15 @@ function getNext(userId, params = {}) {
   const lastTopic = params.lastTopic || null;
   const nowTs = Date.now();
   let result;
-  if (mode === 'daily') result = nextDaily(userId, exclude, lastTopic, nowTs);
-  else if (mode === 'weak') result = nextWeak(userId, exclude, nowTs);
-  else if (mode === 'mistakes') result = nextMistakes(userId, exclude);
-  else if (mode === 'pass') result = nextPass(userId, exclude, lastTopic, nowTs);
-  else result = nextDiagnostic(userId, exclude);
+  if (mode === 'daily') result = await nextDaily(userId, exclude, lastTopic, nowTs);
+  else if (mode === 'weak') result = await nextWeak(userId, exclude, nowTs);
+  else if (mode === 'mistakes') result = await nextMistakes(userId, exclude);
+  else if (mode === 'pass') result = await nextPass(userId, exclude, lastTopic, nowTs);
+  else result = await nextDiagnostic(userId, exclude);
   if (result.done) {
     result.mode = mode;
-    result.today = getToday(userId, nowTs);
-    result.counts = topicStatsForUser(userId, nowTs).map((t) => ({
+    result.today = await getToday(userId, nowTs);
+    result.counts = (await topicStatsForUser(userId, nowTs)).map((t) => ({
       id: t.id, name: t.name, mastery: t.mastery,
     }));
   }
@@ -404,10 +408,10 @@ function formatDue(ts, nowTs = Date.now()) {
   return `${Math.round(days)} 天后`;
 }
 
-function submitAttempt(userId, payload = {}) {
+async function submitAttempt(userId, payload = {}) {
   const questionId = String(payload.questionId || '');
   if (!questionId) throw httpError(400, '缺少题目');
-  const q = stmtQuestion.get(questionId);
+  const q = await getQuestionRow(questionId);
   if (!q) throw httpError(404, '题目不存在');
 
   let confidence = payload.confidence;
@@ -445,19 +449,19 @@ function submitAttempt(userId, payload = {}) {
 
   const nowTs = Date.now();
   const day = dayStr(nowTs);
-  const prev = db.prepare('SELECT * FROM user_questions WHERE user_id = ? AND question_id = ?')
-    .get(userId, questionId);
+  const prev = await one('SELECT * FROM user_questions WHERE user_id = $1 AND question_id = $2',
+    [userId, questionId]);
   const wasNew = !prev;
-  let box = prev ? prev.box : 0;
-  let reps = prev ? prev.reps : 0;
-  let lapses = prev ? prev.lapses : 0;
+  let box = prev ? Number(prev.box) : 0;
+  let reps = prev ? Number(prev.reps) : 0;
+  let lapses = prev ? Number(prev.lapses) : 0;
   let intervalDays;
 
   if (correct) {
     const nb = Math.min(BOX_MAX, box + 1);
     let base;
     if (nb >= BOX_MAX) {
-      const prevInterval = prev && prev.interval_days > 0 ? prev.interval_days : LADDER[3];
+      const prevInterval = prev && Number(prev.interval_days) > 0 ? Number(prev.interval_days) : LADDER[3];
       base = Math.max(LADDER[3], prevInterval * 2);
     } else {
       base = LADDER[nb] || 1;
@@ -476,31 +480,30 @@ function submitAttempt(userId, payload = {}) {
 
   const dueAt = nowTs + Math.round(intervalDays * DAY);
 
-  db.prepare(
+  await query(
     `INSERT INTO user_questions
        (user_id, question_id, box, interval_days, due_at, reps, lapses, times_seen,
         last_result, last_confidence, last_attempt_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)
-     ON CONFLICT(user_id, question_id) DO UPDATE SET
-       box = excluded.box, interval_days = excluded.interval_days, due_at = excluded.due_at,
-       reps = excluded.reps, lapses = excluded.lapses, times_seen = user_questions.times_seen + 1,
-       last_result = excluded.last_result, last_confidence = excluded.last_confidence,
-       last_attempt_at = excluded.last_attempt_at`
-  ).run(
-    userId, questionId, box, intervalDays, dueAt, reps, lapses,
-    correct ? 1 : 0, confidence, nowTs
+     VALUES ($1, $2, $3, $4, $5, $6, $7, 1, $8, $9, $10)
+     ON CONFLICT (user_id, question_id) DO UPDATE SET
+       box = EXCLUDED.box, interval_days = EXCLUDED.interval_days, due_at = EXCLUDED.due_at,
+       reps = EXCLUDED.reps, lapses = EXCLUDED.lapses, times_seen = user_questions.times_seen + 1,
+       last_result = EXCLUDED.last_result, last_confidence = EXCLUDED.last_confidence,
+       last_attempt_at = EXCLUDED.last_attempt_at`,
+    [userId, questionId, box, intervalDays, dueAt, reps, lapses, correct ? 1 : 0, confidence, nowTs]
   );
 
-  db.prepare(
+  await query(
     `INSERT INTO attempts
        (user_id, question_id, topic_id, kind, answer, correct, confidence, elapsed_ms, mode, was_new, created_at, day)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-  ).run(
-    userId, questionId, q.topic_id, q.kind, yourAnswerText,
-    correct ? 1 : 0, confidence, elapsedMs, mode, wasNew ? 1 : 0, nowTs, day
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+    [
+      userId, questionId, q.topic_id, q.kind, yourAnswerText,
+      correct ? 1 : 0, confidence, elapsedMs, mode, wasNew ? 1 : 0, nowTs, day,
+    ]
   );
 
-  const stats = topicStatsForUser(userId, nowTs);
+  const stats = await topicStatsForUser(userId, nowTs);
   const topic = stats.find((t) => t.id === q.topic_id);
 
   return {
@@ -519,31 +522,34 @@ function submitAttempt(userId, payload = {}) {
     nextDueAt: dueAt,
     nextDueLabel: formatDue(dueAt, nowTs),
     mastery: topic ? topic.mastery : null,
-    today: getToday(userId, nowTs),
+    today: await getToday(userId, nowTs),
   };
 }
 
 // ── 汇总 ─────────────────────────────────────────────
-function getMe(userId) {
-  const user = getUser(userId);
+async function getMe(userId) {
+  const user = await getUser(userId);
   if (!user) throw httpError(404, '用户不存在');
   const nowTs = Date.now();
   const day = dayStr(nowTs);
-  const topics = topicStatsForUser(userId, nowTs);
-  const today = getToday(userId, nowTs);
+  const topics = await topicStatsForUser(userId, nowTs);
+  const today = await getToday(userId, nowTs);
 
   const totalQ = topics.reduce((s, t) => s + t.total, 0);
   const totalMastery = totalQ
     ? round1(topics.reduce((s, t) => s + t.mastery * t.total, 0) / totalQ)
     : 0;
 
-  const totals = db.prepare(
-    `SELECT COUNT(*) AS attempts, COALESCE(SUM(correct), 0) AS correct FROM attempts WHERE user_id = ?`
-  ).get(userId);
+  const totals = await one(
+    `SELECT COUNT(*) AS attempts, COALESCE(SUM(correct), 0) AS correct FROM attempts WHERE user_id = $1`,
+    [userId]
+  );
+  const totalAttempts = Number(totals.attempts) || 0;
+  const totalCorrect = Number(totals.correct) || 0;
 
-  const days = db.prepare(
-    `SELECT DISTINCT day FROM attempts WHERE user_id = ? ORDER BY day DESC`
-  ).all(userId).map((r) => r.day);
+  const days = (await many(
+    `SELECT DISTINCT day FROM attempts WHERE user_id = $1 ORDER BY day DESC`, [userId]
+  )).map((r) => r.day);
   const daySet = new Set(days);
   let cursor = daySet.has(day) ? day : (daySet.has(addDays(day, -1)) ? addDays(day, -1) : null);
   let streak = 0;
@@ -552,17 +558,20 @@ function getMe(userId) {
     cursor = addDays(cursor, -1);
   }
 
-  const sure = db.prepare(
+  const sure = await one(
     `SELECT COUNT(*) AS total, COALESCE(SUM(correct), 0) AS correct
-     FROM attempts WHERE user_id = ? AND confidence = 'sure'`
-  ).get(userId);
-  const guess = db.prepare(
+     FROM attempts WHERE user_id = $1 AND confidence = 'sure'`,
+    [userId]
+  );
+  const guess = await one(
     `SELECT COUNT(*) AS total, COALESCE(SUM(correct), 0) AS correct
-     FROM attempts WHERE user_id = ? AND confidence = 'guess'`
-  ).get(userId);
-  const mistakesCount = db.prepare(
-    `SELECT COUNT(*) AS c FROM user_questions WHERE user_id = ? AND times_seen > 0 AND last_result = 0`
-  ).get(userId).c;
+     FROM attempts WHERE user_id = $1 AND confidence = 'guess'`,
+    [userId]
+  );
+  const mistakesRow = await one(
+    `SELECT COUNT(*) AS c FROM user_questions WHERE user_id = $1 AND times_seen > 0 AND last_result = 0`,
+    [userId]
+  );
 
   const dueCount = topics.reduce((s, t) => s + t.due, 0);
   const newAvailable = topics.reduce((s, t) => s + (t.total - t.seen), 0);
@@ -577,16 +586,16 @@ function getMe(userId) {
     overview: {
       daysToExam: user.exam_date ? diffDays(day, user.exam_date) : null,
       streak,
-      totalAttempts: Number(totals.attempts) || 0,
-      totalCorrect: Number(totals.correct) || 0,
-      accuracy: totals.attempts ? Math.round((totals.correct / totals.attempts) * 100) : 0,
+      totalAttempts,
+      totalCorrect,
+      accuracy: totalAttempts ? Math.round((totalCorrect / totalAttempts) * 100) : 0,
       totalMastery,
       dueCount,
       newAvailable,
       mustMastery,
       mustTotal,
       mustSeen,
-      mistakesCount,
+      mistakesCount: Number(mistakesRow.c) || 0,
       today,
       calibration: {
         sureTotal: Number(sure.total) || 0,
@@ -599,15 +608,16 @@ function getMe(userId) {
   };
 }
 
-function getStats(userId) {
+async function getStats(userId) {
   const nowTs = Date.now();
   const day = dayStr(nowTs);
-  const topics = topicStatsForUser(userId, nowTs);
+  const topics = await topicStatsForUser(userId, nowTs);
   const since = addDays(day, -13);
-  const rows = db.prepare(
+  const rows = await many(
     `SELECT day, COUNT(*) AS attempts, COALESCE(SUM(correct), 0) AS correct
-     FROM attempts WHERE user_id = ? AND day >= ? GROUP BY day`
-  ).all(userId, since);
+     FROM attempts WHERE user_id = $1 AND day >= $2 GROUP BY day`,
+    [userId, since]
+  );
   const dayMap = new Map(rows.map((r) => [r.day, r]));
   const daily = [];
   for (let i = 13; i >= 0; i--) {
@@ -619,16 +629,19 @@ function getStats(userId) {
       correct: r ? Number(r.correct) : 0,
     });
   }
-  const confidence = CONFIDENCES.map((c) => {
-    const r = db.prepare(
+  const confidence = [];
+  for (const c of CONFIDENCES) {
+    const r = await one(
       `SELECT COUNT(*) AS total, COALESCE(SUM(correct), 0) AS correct
-       FROM attempts WHERE user_id = ? AND confidence = ?`
-    ).get(userId, c);
-    return { confidence: c, total: Number(r.total) || 0, correct: Number(r.correct) || 0 };
-  });
-  const totals = db.prepare(
-    `SELECT COUNT(*) AS attempts, COALESCE(SUM(correct), 0) AS correct FROM attempts WHERE user_id = ?`
-  ).get(userId);
+       FROM attempts WHERE user_id = $1 AND confidence = $2`,
+      [userId, c]
+    );
+    confidence.push({ confidence: c, total: Number(r.total) || 0, correct: Number(r.correct) || 0 });
+  }
+  const totals = await one(
+    `SELECT COUNT(*) AS attempts, COALESCE(SUM(correct), 0) AS correct FROM attempts WHERE user_id = $1`,
+    [userId]
+  );
   return {
     topics,
     daily,
@@ -649,24 +662,26 @@ function answerTextFor(q, storedAnswer) {
   return String(storedAnswer || '');
 }
 
-function getMistakes(userId) {
-  const rows = db.prepare(
+async function getMistakes(userId) {
+  const rows = await many(
     `SELECT q.*, t.name AS topic_name, u.box AS box, u.lapses AS lapses, u.due_at AS due_at,
             u.last_attempt_at AS last_attempt_at, u.last_confidence AS last_confidence
      FROM user_questions u
      JOIN questions q ON q.id = u.question_id
      JOIN topics t ON t.id = q.topic_id
-     WHERE u.user_id = ? AND u.times_seen > 0 AND u.last_result = 0
-     ORDER BY u.due_at ASC, u.last_attempt_at DESC`
-  ).all(userId);
-  const lastAttempt = db.prepare(
-    `SELECT answer, confidence FROM attempts WHERE user_id = ? AND question_id = ? ORDER BY id DESC LIMIT 1`
+     WHERE u.user_id = $1 AND u.times_seen > 0 AND u.last_result = 0
+     ORDER BY u.due_at ASC, u.last_attempt_at DESC`,
+    [userId]
   );
-  return rows.map((r) => {
+  const out = [];
+  for (const r of rows) {
     const opts = r.options ? JSON.parse(r.options) : null;
-    const last = lastAttempt.get(userId, r.id);
+    const last = await one(
+      `SELECT answer, confidence FROM attempts WHERE user_id = $1 AND question_id = $2 ORDER BY id DESC LIMIT 1`,
+      [userId, r.id]
+    );
     const correctIndex = r.kind === 'choice' ? Number(r.answer) : null;
-    return {
+    out.push({
       id: r.id,
       topicId: r.topic_id,
       topicName: r.topic_name,
@@ -678,12 +693,13 @@ function getMistakes(userId) {
       yourAnswer: last ? answerTextFor(r, last.answer) : '',
       confidence: r.last_confidence || (last ? last.confidence : null),
       explanation: r.explanation,
-      box: r.box,
-      lapses: r.lapses,
-      dueAt: r.due_at,
-      lastAttemptAt: r.last_attempt_at,
-    };
-  });
+      box: Number(r.box),
+      lapses: Number(r.lapses),
+      dueAt: Number(r.due_at),
+      lastAttemptAt: r.last_attempt_at == null ? null : Number(r.last_attempt_at),
+    });
+  }
+  return out;
 }
 
 module.exports = {
@@ -692,7 +708,7 @@ module.exports = {
   httpError,
   normalizeAnswer,
   getUser,
-  getUserByName: (username) => stmtUserByName.get(username),
+  getUserByName,
   publicUser,
   updateSettings,
   finishDiagnostic,

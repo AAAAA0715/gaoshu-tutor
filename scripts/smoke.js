@@ -69,7 +69,7 @@ function correctAnswer(src) {
 
 (async () => {
   const child = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], {
-    env: { ...process.env, PORT: String(PORT), GAOSHU_DB: dbFile },
+    env: { ...process.env, PORT: String(PORT), GAOSHU_PGDATA: ':memory:' },
     stdio: 'ignore',
   });
   try {
@@ -256,9 +256,6 @@ function correctAnswer(src) {
   } finally {
     child.kill();
     await new Promise((resolve) => setTimeout(resolve, 150));
-    for (const suffix of ['', '-wal', '-shm']) {
-      try { fs.unlinkSync(dbFile + suffix); } catch { /* ignore */ }
-    }
   }
 })().catch((err) => {
   console.error('\n测试失败：' + err.message);

@@ -89,7 +89,7 @@ async function waitJson(url, tries = 100) {
   fs.mkdirSync(SHOTS, { recursive: true });
   fs.rmSync(PROFILE, { recursive: true, force: true });
   const server = spawn(process.execPath, [path.join(ROOT, 'server.js')], {
-    env: { ...process.env, PORT: String(PORT), GAOSHU_DB: DB_FILE },
+    env: { ...process.env, PORT: String(PORT), GAOSHU_PGDATA: ':memory:' },
     stdio: 'ignore',
   });
   let edge = null;
@@ -220,9 +220,6 @@ async function waitJson(url, tries = 100) {
       } catch {
         await sleep(300);
       }
-    }
-    for (const suffix of ['', '-wal', '-shm']) {
-      try { fs.unlinkSync(DB_FILE + suffix); } catch { /* ignore */ }
     }
   }
 })().catch((err) => {
