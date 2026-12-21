@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log
+.git
+.github
+data
+tools
+shots
+.npm-cache
+.tmp-edge-profile
+*.zip
+*.log

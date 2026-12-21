@@ -1,48 +1,41 @@
-# 部署到公网（Render 免费版 · 适合期末这一两周）
+# 部署到公网（Railway 免费试用版 · 适合期末这一两周）
 
-## 为什么用这个方案
+> Render 免费版现在要绑信用卡验证身份，学生没有卡就别走了。改用 Railway：官方文档写明 **Free/Trial 不需要信用卡**，新账号有 30 天试用 + 一次性 $5 额度，正好覆盖这两周。需要信用卡的平台都先跳过。
 
-- 只需要 **GitHub 账号**登录 Render；不用学校邮箱、不用学信网、不用 Azure、不用信用卡（若注册过程中要你绑卡，先停一下告诉我）
-- 一个 **免费 Web Service + 一个免费 Postgres**，按 Render 官方文档：
-  - Free Postgres **创建后 30 天到期**——正好覆盖期末这两周，之后别继续用正式数据
-  - Free Web Service **闲置 15 分钟会休眠**，下次请求约 1 分钟冷启动；休眠时本地文件会丢，所以本项目用 Postgres 存数据，不用本地文件
-  - 每个 workspace 每月 750 免费实例小时；免费实例 0.1 CPU / 512 MB，10 个同学够用
-- 部署后得到固定网址，形如 `https://gaoshu-tutor.onrender.com`，手机任意网络/浏览器都能打开
-- 仓库里的 `.github/workflows/keepalive.yml` 每 10 分钟访问一次，尽量让服务不休眠（GitHub Actions 免费）
+## 为什么是 Railway
 
-## 部署步骤（网页点几下就行）
+- 只要 **GitHub 账号**登录，不用学校邮箱、不用学信网、不用绑卡
+- 新账号 30 天 Trial：**$5 一次性额度，服务不休眠**；正式 Free 计划每月也有 $5 额度（服务空闲 5–10 分钟会休眠，数据保留）
+- 支持一键加 PostgreSQL，正好接我们现在的数据库代码
+- 免费范围：每个项目最多 3 个服务、单服务最高 1 vCPU / 0.5 GB RAM、1 个 0.5 GB 卷；我们这点用量，Node 服务 + Postgres 两周远低于 $5
+- 得到网址形如 `https://gaoshu-tutor-production-xxxx.up.railway.app`
 
-1. 打开 <https://dashboard.render.com/register> → 用 **GitHub** 登录（授权 Render 访问你的仓库）
-2. 在 Render 控制台点右上角 **New +**（新建）
-3. 选 **Blueprint**（蓝图）
-4. 选择仓库 `AAAAA0715/gaoshu-tutor`，点 **Connect / Apply**
-5. Render 会读取 `render.yaml`，自动创建：
-   - Web Service：`gaoshu-tutor`（build：`npm install`，start：`npm start`，health check：`/api/health`）
-   - Postgres：`gaoshu-db`（free，singapore）
-   - 并把数据库的 `DATABASE_URL` 自动注入到 Web Service
-6. 等部署完成（首次约 2–5 分钟），面板会显示访问地址 `https://gaoshu-tutor.onrender.com`
-   - 如果名字别的账号占了，Render 可能给名字加后缀；以面板显示的实际地址为准
-   - 实际地址如果不是 `gaoshu-tutor.onrender.com`，把 `.github/workflows/keepalive.yml` 里的网址改成你的地址（改完 push 一下）
-7. 用手机打开地址试一下：第一次可能要等约 1 分钟（冷启动），之后正常刷
-8. 发给同学：每人注册自己的账号就行（10 人同时在线已压测）
+## 部署步骤
+
+1. 打开 <https://railway.com>，点 **Login** → **Login with GitHub**，授权 Railway 访问你的 GitHub
+2. 控制台点 **New Project** → **Deploy from GitHub repo** → 选 `AAAAA0715/gaoshu-tutor`
+   - Railway 会自动识别仓库里的 `Dockerfile`（Node 22 + `npm install` + `node server.js`），开始构建部署
+   - 不用填构建命令；`PORT` Railway 会自己注入，我们的 `server.js` 已读取 `process.env.PORT`
+3. 在同一个项目里点 **New / + Create** → **Database** → **PostgreSQL**，等它创建好
+4. 点你的 Web 服务 → **Variables**（变量）→ 新增变量：
+   - 名称：`DATABASE_URL`
+   - 值：用 **Add Reference**（添加引用）选 Postgres 服务的 `DATABASE_URL`；等价于手写 `${{Postgres.DATABASE_URL}}`（服务名以实际为准）
+   - 保存后 Railway 会自动重新部署
+5. 点 Web 服务 → **Settings** → **Networking** → **Generate Domain**（生成域名），得到 `https://xxxx.up.railway.app`
+6. 打开这个网址，等构建完成（首次约 2–4 分钟）；看到登录页就成功了
+7. 把网址发给同学，每人注册自己的账号即可（10 人同时在线已压测过）
 
 ## 注意
 
-- **别把数据库升级成付费**；免费库 30 天后过期、宽限 14 天后会连同数据删除
-- 免费实例可能被 Render 随时重启/维护；重启后数据在 Postgres 里不会丢
-- 免费套餐每月 750 实例小时，若整月一直醒着约 744 小时，接近上限；我们只用两周，横跨 12 月/1 月两个账期，够用
-- 站点是公开的，密码别用常用密码；不要发违法违规内容
-- 2 周后不用了：Render 控制台里删除 Web Service 和 Postgres 就行
+- 不要绑定银行卡、不要升级 Hobby 计划；试用期过后会自动转 Free 计划（每月 $5 额度，服务会休眠但数据保留）
+- 新账号可能是 "Limited Trial"（取决于 GitHub 账号年龄/活跃度）：只是限制服务访问外网的端口，我们只连 Railway 自己的 Postgres，不影响
+- 如果 Railway 提示要绑卡/付款，先停一下告诉我，别填
+- 试用期 30 天、$5 用完后服务会停；我们只用两周，到期后可以不管或删除项目
+- 站点是公开的，密码别用常用的；2 周后不用就在 Railway 项目里删除
+- 本地验证：`npm install` 后 `node scripts/smoke.js`（80 项）、`node scripts/loadtest.js`（10 人并发）
 
-## 出问题怎么办
+## 其它备选
 
-- 打不开/一直转圈：Render 冷启动约 1 分钟，等等刷新；长时间不行去 Render 面板看 Logs
-- Build 失败：看日志；大概率是依赖没装好（`npm install`）或 Node 版本，`package.json` 已声明 `node >= 20`
-- 数据库连不上：确认 Web Service 和 Postgres 都在 **singapore** 区域；`DATABASE_URL` 是 Render 自动注入的
-- 本地验证代码：`npm install` 后 `node scripts/smoke.js`（80 项）；`node scripts/loadtest.js`（10 人并发）
-
-## 备选方案
-
-- **自己的 Linux 服务器 / 云服务器**：上传仓库 → `sudo bash deploy/install.sh`（脚本会装依赖；没设 `DATABASE_URL` 时用本地 PGlite 文件数据库），地址 `http://服务器IP:3210`；Docker 可用 `Dockerfile`。
-- **Azure for Students**：需要学校邮箱或学生认证材料，流程长；现在不推荐折腾。
-- **微信小程序**：需要 AppID（实名）、HTTPS 域名（境内备案）、审核；先把公网网页做好，微信里直接打开即可。
+- 自己的云服务器 / 学生轻量服务器：上传仓库后 `sudo bash deploy/install.sh`（会装依赖，没设 `DATABASE_URL` 时用本地 PGlite 文件库），地址 `http://服务器IP:3210`；Docker 也可用 `Dockerfile`
+- 纯静态 GitHub Pages 版：完全免费不要卡，但账号和进度只能存各自浏览器（不支持跨设备同步），需要重写前端；实在不想折腾第三方账号时的保底选择
+- 微信小程序：需要 AppID（实名）、HTTPS 域名（境内备案）、审核；先把公网网页做好，微信里直接打开即可

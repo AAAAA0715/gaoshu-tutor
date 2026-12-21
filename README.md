@@ -4,7 +4,7 @@
 
 - 面向：**湖北经济学院 · 软件工程大一上**，《高等数学（上）（第二版）》余胜春、陈贵词 主编，科学出版社 2021（ISBN 9787030694935）
 - 题库：57 题，覆盖教材上册 6 章（函数与极限、导数与微分、微分中值定理与导数的应用、不定积分、定积分、定积分的应用），其中 **38 道标记为“高频必考”**，19 道为常考/进阶
-- 技术：Node.js（≥20）+ PostgreSQL（线上用 Render Postgres 等托管库；本地用嵌入式 PGlite，无需装数据库）+ 原生 HTML/CSS/JS
+- 技术：Node.js（≥20）+ PostgreSQL（线上用 Railway Postgres 等托管库；本地用嵌入式 PGlite，无需装数据库）+ 原生 HTML/CSS/JS
 
 ## 本地启动
 
@@ -21,12 +21,12 @@ node server.js
 
 本地默认用 `data/pgdata` 里的嵌入式 PGlite 数据库保存账号与进度（不用装 PostgreSQL）。手机和电脑打开的是同一个服务、同一个数据库，同一账号进度同步。手机端做了适配（响应式布局、大号点击区域、输入框不触发 iOS 自动缩放、刘海屏安全区）。
 
-## 公网地址（推荐 Render 免费托管）
+## 公网地址（Railway 免费试用 · 不用绑卡）
 
-同一 Wi-Fi 直连在校园网/防火墙下常打不开；免费临时隧道（`start-public.cmd`）域名会轮换、限速，也不稳定。**短期（一两周）用 Render 免费 Web Service + 免费 Postgres 最省事**：只需 GitHub 账号登录，不用学校邮箱、不用信用卡，得到形如 `https://gaoshu-tutor.onrender.com` 的固定网址，手机任意网络都能打开。部署步骤和限制见 [DEPLOY.md](DEPLOY.md)。
+同一 Wi-Fi 直连在校园网/防火墙下常打不开；免费临时隧道（`start-public.cmd`）域名会轮换、限速，也不稳定。Render 免费版现在要绑信用卡，Azure 需要学校邮箱认证。**短期（一两周）用 Railway 最省事**：官方文档写明 Free/Trial **不需要信用卡**，用 GitHub 登录，新账号 30 天试用 + $5 额度且服务不休眠，正好覆盖期末这两周。部署后得到形如 `https://xxxx.up.railway.app` 的固定网址，手机任意网络都能打开。
 
-- 项目里的 `render.yaml` 是一键 Blueprint：自动创建 Web Service + 免费 Postgres 并接好 `DATABASE_URL`
-- `.github/workflows/keepalive.yml` 每 10 分钟 ping 一次，减少免费实例休眠
+部署步骤见 [DEPLOY.md](DEPLOY.md)：GitHub 登录 Railway → 新建项目并选本仓库（自动识别 Dockerfile）→ 添加 PostgreSQL → 给 Web 服务加变量 `DATABASE_URL` 引用数据库 → 生成域名。
+
 - 10 人同时在线：`node scripts/loadtest.js` 压测过 10 账号并发 × 20 次提交全部成功；每个同学注册自己的账号即可
 
 ## 已实现的功能
@@ -67,7 +67,7 @@ node server.js
 ```
 gaoshu-tutor/
 ├─ server.js              HTTP 入口、账号会话、API 路由
-├─ render.yaml            Render Blueprint：Web Service + 免费 Postgres
+├─ Dockerfile             Railway / 任意容器平台构建用
 ├─ src/
 │  ├─ db.js               PostgreSQL / PGlite 连接、建表、种子同步
 │  ├─ learning.js         选题、判题、间隔安排、掌握度、统计
@@ -75,7 +75,6 @@ gaoshu-tutor/
 ├─ public/                单页前端（index.html / app.js / style.css）
 ├─ scripts/               冒烟测试、并发测试、界面自检、临时隧道
 ├─ deploy/                systemd 服务模板 + Linux 一键部署脚本
-├─ .github/workflows/     每 10 分钟保活 Render 服务
 └─ data/                  本地运行时数据（PGlite 目录；已 gitignore）
 ```
 
