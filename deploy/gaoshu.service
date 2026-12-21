@@ -1,5 +1,5 @@
 [Unit]
-Description=Whale Gaoshu Tutor (鲸鱼高数刷题系统)
+Description=Whale Gaoshu Tutor (小黄高数刷题系统)
 After=network.target
 
 [Service]

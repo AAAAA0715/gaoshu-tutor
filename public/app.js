@@ -1,7 +1,7 @@
 'use strict';
 
 /* ────────────────────────────────────────────────
-   鲸鱼高数 · 前端（零依赖，单页应用）
+   小黄高数 · 前端（零依赖，单页应用）
    ──────────────────────────────────────────────── */
 
 const state = {
@@ -130,7 +130,7 @@ function shellHTML() {
   <header class="topbar">
     <div class="brand">
       <span class="brand-logo">🐳</span>
-      <span class="brand-text"><b>鲸鱼高数</b><small>期末保底刷题</small></span>
+      <span class="brand-text"><b>小黄高数</b><small>期末保底刷题</small></span>
     </div>
     <nav class="nav">
       ${navItem('dashboard', '今日')}
@@ -145,7 +145,7 @@ function shellHTML() {
     </div>
   </header>
   <main id="view" class="view"></main>
-  <footer class="foot">刷题数据跟着账号走 · 手机电脑进度同步 · 鲸鱼高数<br><span class="foot-maker">制作人：虎鲸HA</span></footer>`;
+  <footer class="foot">刷题数据跟着账号走 · 手机电脑进度同步 · 小黄高数<br><span class="foot-maker">制作人：虎鲸HA</span></footer>`;
 }
 
 function renderShell() {
@@ -201,7 +201,7 @@ function authHTML() {
       <div class="auth-brand">
         <div class="logo">🐳</div>
         <div>
-          <h1>鲸鱼高数</h1>
+          <h1>小黄高数</h1>
           <p>期末保底 · 科学刷题</p>
         </div>
       </div>

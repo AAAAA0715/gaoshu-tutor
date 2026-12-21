@@ -80,7 +80,7 @@ function correctAnswer(src) {
     assert(r.data.topics === 6, '共 6 个知识点');
 
     r = await request('/', { auth: false });
-    assert(r.status === 200 && r.text.includes('鲸鱼高数'), '首页可以打开');
+    assert(r.status === 200 && r.text.includes('小黄高数'), '首页可以打开');
     r = await request('/app.js', { auth: false });
     assert(r.status === 200 && r.text.includes('viewDashboard'), '前端脚本可以加载');
     r = await request('/style.css', { auth: false });
