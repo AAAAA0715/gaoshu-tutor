@@ -222,7 +222,9 @@ code {
   color: #9aa7c0;
   font-size: 12px;
   padding: 0 16px 28px;
+  line-height: 1.8;
 }
+.foot-maker { color: #7b8aa8; font-weight: 600; letter-spacing: 0.5px; }
 
 /* ── 首页 ─────────────────────────────── */
 .diag-banner {
