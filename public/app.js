@@ -145,7 +145,7 @@ function shellHTML() {
     </div>
   </header>
   <main id="view" class="view"></main>
-  <footer class="foot">刷题数据跟着账号走 · 手机电脑进度同步 · 鲸鱼高数<br><span class="foot-maker">制作人：淮安</span></footer>`;
+  <footer class="foot">刷题数据跟着账号走 · 手机电脑进度同步 · 鲸鱼高数<br><span class="foot-maker">制作人：虎鲸HA</span></footer>`;
 }
 
 function renderShell() {
@@ -236,7 +236,7 @@ function authHTML() {
         <li>根据你自己的进度安排每天刷什么</li>
       </ul>
     </div>
-    <p class="auth-foot">软件工程大一上 · 余胜春《高等数学（上）》 · 制作人：淮安</p>
+    <p class="auth-foot">软件工程大一上 · 余胜春《高等数学（上）》 · 制作人：虎鲸HA</p>
     ${state.network && state.network.urls && state.network.urls.length
       ? `<p class="auth-foot lan-hint">手机连同一个 Wi-Fi，输入 <code>${esc(state.network.urls[0])}</code> 也能打开</p>`
       : ''}
