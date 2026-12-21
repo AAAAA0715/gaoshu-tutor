@@ -27,6 +27,8 @@ node server.js
 
 部署步骤见 [DEPLOY.md](DEPLOY.md)：GitHub 登录 Railway → 新建项目并选本仓库（自动识别 Dockerfile）→ 添加 PostgreSQL → 给 Web 服务加变量 `DATABASE_URL` 引用数据库 → 生成域名。
 
+**现在线上地址：<https://gaoshu-tutor-production.up.railway.app>**（2026-12-21 已部署，Railway 试用 + Postgres；手机/电脑任意网络打开，账号数据存在数据库里，重新部署不丢；推送代码到 GitHub 会自动重新部署）
+
 - 10 人同时在线：`node scripts/loadtest.js` 压测过 10 账号并发 × 20 次提交全部成功；每个同学注册自己的账号即可
 
 ## 已实现的功能

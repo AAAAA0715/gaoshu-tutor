@@ -19,3 +19,5 @@ shots/
 .railway-cli/
 .railway-home/
 .railway/
+
+.railway-token.txt

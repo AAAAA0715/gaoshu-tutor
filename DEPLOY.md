@@ -1,5 +1,7 @@
 # 部署到公网（Railway 免费试用版 · 适合期末这一两周）
 
+> ✅ 2026-12-21 已部署完成：<https://gaoshu-tutor-production.up.railway.app> （项目 illustrated-embrace：服务 gaoshu-tutor + Postgres；自定义域名/重新部署步骤见下）
+
 > Render 免费版现在要绑信用卡验证身份，学生没有卡就别走了。改用 Railway：官方文档写明 **Free/Trial 不需要信用卡**，新账号有 30 天试用 + 一次性 $5 额度，正好覆盖这两周。需要信用卡的平台都先跳过。
 
 ## 为什么是 Railway
