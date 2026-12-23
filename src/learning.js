@@ -819,6 +819,18 @@ async function getMistakes(userId) {
   return out;
 }
 
+/** 注销账号：一次性删掉这个账号的会话、题目状态、答题记录、科目状态和账号本身（题库不动） */
+async function deleteAccount(userId) {
+  await query(
+    `WITH s AS (DELETE FROM sessions WHERE user_id = $1),
+          uq AS (DELETE FROM user_questions WHERE user_id = $1),
+          a AS (DELETE FROM attempts WHERE user_id = $1),
+          st AS (DELETE FROM user_subject_state WHERE user_id = $1)
+     DELETE FROM users WHERE id = $1`,
+    [userId]
+  );
+}
+
 module.exports = {
   CONFIDENCES,
   MODES,
@@ -832,6 +844,7 @@ module.exports = {
   publicUser,
   updateSettings,
   finishDiagnostic,
+  deleteAccount,
   topicStatsForUser,
   getToday,
   getNext,

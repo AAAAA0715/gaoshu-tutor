@@ -12,6 +12,7 @@ const state = {
   mistakes: null,
   stats: null,
   network: null,
+  accountDeleteOpen: false,
 };
 
 const CONF_LABEL = { sure: '确定', unsure: '不太确定', guess: '蒙的' };
@@ -168,6 +169,7 @@ function renderAuth() {
 
 function goView(view) {
   state.view = view;
+  if (view !== 'settings') state.accountDeleteOpen = false;
   if (view === 'stats') state.stats = null;
   if (view === 'mistakes') state.mistakes = null;
   renderShell();
@@ -276,6 +278,7 @@ async function handleAuthSubmit(e) {
     const ok = await refreshMe();
     if (!ok) throw new Error('登录状态没保存上，再试一次');
     state.view = 'dashboard';
+    state.accountDeleteOpen = false;
     renderShell();
     renderView();
   } catch (err) {
@@ -287,6 +290,7 @@ async function doLogout() {
   try { await api('/api/logout', { method: 'POST' }); } catch { /* ignore */ }
   state.me = null;
   state.practice = null;
+  state.accountDeleteOpen = false;
   state.view = 'dashboard';
   state.authTab = 'login';
   renderAuth();
@@ -885,6 +889,22 @@ function viewSettings() {
         <b>当前题库范围 · ${esc(subj ? subj.label : '')}</b>
         <p>${esc(subj ? subj.desc : '')}</p>
       </div>
+      <div class="danger-zone">
+        <b>注销账户</b>
+        <p class="muted small">注销后账号、两个科目的刷题进度、错题本、统计都会被永久删除，不能恢复。</p>
+        ${state.accountDeleteOpen ? `
+        <form id="deleteAccountForm" class="form">
+          <label class="field">
+            <span>输入当前密码确认</span>
+            <input type="password" name="password" autocomplete="current-password" maxlength="64" required placeholder="当前账号密码">
+          </label>
+          <div class="form-msg error" id="deleteMsg"></div>
+          <div class="danger-actions">
+            <button class="btn danger" type="submit">确认注销账户</button>
+            <button class="btn ghost" type="button" data-action="cancel-delete-account">取消</button>
+          </div>
+        </form>` : `<button class="btn danger-outline small" data-action="open-delete-account">注销账户…</button>`}
+      </div>
     </section>
   </div>
   ${phoneAccessHTML()}`;
@@ -905,6 +925,35 @@ function phoneAccessHTML() {
     ` : `<p class="muted">没检测到局域网地址。确认电脑连上了 Wi-Fi 或网线后，重启一下服务再看这里。</p>`}
     <p class="muted small">进度保存在服务器上：手机和电脑登录同一个账号，刷题记录是同步的。电脑关机或睡着了，手机也会打不开。</p>
   </section>`;
+}
+
+async function handleDeleteAccountSubmit(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const password = String(fd.get('password') || '');
+  const msg = document.getElementById('deleteMsg');
+  if (msg) msg.textContent = '';
+  if (!password) {
+    if (msg) { msg.textContent = '请输入密码'; msg.className = 'form-msg error'; }
+    return;
+  }
+  const btn = e.target.querySelector('button[type="submit"]');
+  if (btn) btn.disabled = true;
+  try {
+    await api('/api/account/delete', { method: 'POST', body: { password } });
+    state.me = null;
+    state.practice = null;
+    state.mistakes = null;
+    state.stats = null;
+    state.accountDeleteOpen = false;
+    state.view = 'dashboard';
+    state.authTab = 'login';
+    renderAuth();
+    toast('账号已注销');
+  } catch (err) {
+    if (msg) { msg.textContent = err.message || '注销失败'; msg.className = 'form-msg error'; }
+    if (btn) btn.disabled = false;
+  }
 }
 
 async function handleSettingsSubmit(e) {
@@ -933,6 +982,7 @@ async function handleSettingsSubmit(e) {
 function handleUnauthorized() {
   state.me = null;
   state.practice = null;
+  state.accountDeleteOpen = false;
   state.view = 'dashboard';
   renderAuth();
 }
@@ -958,6 +1008,7 @@ document.addEventListener('click', async (e) => {
       state.practice = null;
       state.mistakes = null;
       state.stats = null;
+      state.accountDeleteOpen = false;
       state.view = 'dashboard';
       renderShell();
       renderView();
@@ -975,6 +1026,18 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (action === 'logout') { doLogout(); return; }
+  if (action === 'open-delete-account') {
+    state.accountDeleteOpen = true;
+    renderView();
+    const input = document.querySelector('#deleteAccountForm input[name="password"]');
+    if (input) input.focus();
+    return;
+  }
+  if (action === 'cancel-delete-account') {
+    state.accountDeleteOpen = false;
+    renderView();
+    return;
+  }
   if (action === 'copy-url') {
     const ok = await copyText(btn.dataset.url || '');
     toast(ok ? '网址已复制' : '复制失败，长按网址手动复制');
@@ -1040,6 +1103,9 @@ document.addEventListener('submit', (e) => {
   } else if (e.target.id === 'settingsForm') {
     e.preventDefault();
     handleSettingsSubmit(e);
+  } else if (e.target.id === 'deleteAccountForm') {
+    e.preventDefault();
+    handleDeleteAccountSubmit(e);
   }
 });
 

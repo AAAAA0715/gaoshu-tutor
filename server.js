@@ -240,6 +240,17 @@ async function handleApi(req, res, url, pathname) {
     return sendJson(res, 200, { ok: true, user: L.publicUser(await L.getUser(user.id)) });
   }
 
+  if (method === 'POST' && pathname === '/api/account/delete') {
+    const body = await readBody(req);
+    const password = String(body.password ?? '');
+    const row = await one('SELECT pass_hash, salt FROM users WHERE id = $1', [user.id]);
+    const ok = !!row && safeEqualHex(row.pass_hash, hashPassword(password, row.salt));
+    if (!ok) throw L.httpError(403, '密码不对，账号没有注销');
+    await L.deleteAccount(user.id);
+    clearSessionCookie(res);
+    return sendJson(res, 200, { ok: true });
+  }
+
   throw L.httpError(404, '没有这个接口');
 }
 

@@ -307,6 +307,34 @@ function correctAnswer(src) {
     r = await request('/api/settings', { method: 'PUT', body: { subject: 'no-such-subject' } });
     assert(r.status === 400, '不存在的科目被拒绝');
 
+    // ── 注销账户（含数据清理）──
+    await request('/api/logout', { method: 'POST' });
+    const goneName = 'gone_' + Date.now().toString(36);
+    r = await request('/api/register', { method: 'POST', auth: false, body: { username: goneName, password: 'test1234' } });
+    assert(r.status === 200, '准备注销测试账号');
+    r = await request('/api/session/next?mode=daily');
+    const tq = qById.get(r.data.question.id);
+    await request('/api/attempt', {
+      method: 'POST',
+      body: { questionId: tq.id, answer: correctAnswer(tq), confidence: 'sure', mode: 'daily', elapsedMs: 100 },
+    });
+    r = await request('/api/me');
+    assert(r.data.overview.totalAttempts === 1, '注销前账号有答题记录');
+    r = await request('/api/account/delete', { method: 'POST', body: { password: 'wrongpass' } });
+    assert(r.status === 403, '注销时密码错误被拒绝');
+    r = await request('/api/me');
+    assert(r.status === 200, '密码错误时账号还在');
+    r = await request('/api/account/delete', { method: 'POST', body: { password: 'test1234' } });
+    assert(r.status === 200 && r.data.ok === true, '注销账户成功');
+    r = await request('/api/me');
+    assert(r.status === 401, '注销后会话失效');
+    r = await request('/api/login', { method: 'POST', auth: false, body: { username: goneName, password: 'test1234' } });
+    assert(r.status === 401, '注销后旧账号无法登录');
+    r = await request('/api/register', { method: 'POST', auth: false, body: { username: goneName, password: 'test1234' } });
+    assert(r.status === 200, '注销后用户名可以重新注册');
+    r = await request('/api/me');
+    assert(r.status === 200 && r.data.overview.totalAttempts === 0, '注销把答题记录一起清掉了');
+
     console.log(`\n全部 ${passed} 项通过 ✅`);
   } finally {
     child.kill();

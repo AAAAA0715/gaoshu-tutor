@@ -259,6 +259,26 @@ async function waitJson(url, tries = 100) {
     if (!fbText.includes('正确答案')) throw new Error('多选提交后没显示反馈');
     await shot('mobile-defa-multi-feedback.png');
 
+    // ── 手机视口：设置 → 注销账户（密码校验 + 注销成功回到登录页）──
+    await evaluate(`document.querySelector('[data-action="nav"][data-view="settings"]').click()`);
+    await waitFor('[data-action="open-delete-account"]');
+    await evaluate(`document.querySelector('[data-action="open-delete-account"]').click()`);
+    await waitFor('#deleteAccountForm');
+    await shot('mobile-settings-delete.png');
+    await evaluate(`(() => { const el = document.querySelector('#deleteAccountForm input[name="password"]'); el.value = 'wrongpass'; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    await evaluate(`document.querySelector('#deleteAccountForm button[type="submit"]').click()`);
+    let wrongMsg = '';
+    for (let i = 0; i < 50; i++) {
+      wrongMsg = await evaluate(`(document.getElementById('deleteMsg') || {}).textContent || ''`);
+      if (wrongMsg) break;
+      await sleep(120);
+    }
+    if (!wrongMsg.includes('密码不对')) throw new Error('注销密码校验提示没出来：' + wrongMsg);
+    await evaluate(`(() => { const el = document.querySelector('#deleteAccountForm input[name="password"]'); el.value = 'test1234'; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    await evaluate(`document.querySelector('#deleteAccountForm button[type="submit"]').click()`);
+    await waitFor('#authForm');
+    await shot('mobile-after-delete.png');
+
     console.log('界面自检通过 ✅');
   } finally {
     if (page) page.close();
