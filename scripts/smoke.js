@@ -80,6 +80,7 @@ function correctAnswer(src) {
     let r = await request('/api/health', { auth: false });
     assert(r.status === 200 && r.data.questions === QUESTIONS.length, '题库种子加载完整（' + QUESTIONS.length + ' 题）');
     assert(r.data.topics === TOPICS.length, '共 ' + TOPICS.length + ' 个知识点（高数 6 + 德法 7）');
+    assert(QUESTIONS.every((q) => String(q.explanation || '').trim()), '全部题目都有解析（含德法 319 题）');
 
     r = await request('/', { auth: false });
     assert(r.status === 200 && r.text.includes('小黄备考'), '首页可以打开');
@@ -288,6 +289,7 @@ function correctAnswer(src) {
     });
     assert(r.status === 200 && r.data.correct === true, '多选题选对判为正确');
     assert(Array.isArray(r.data.correctIndexes) && !('correctAnswer' in r.data && r.data.correctAnswer === undefined), '多选题返回正确选项信息');
+    assert(typeof r.data.explanation === 'string' && r.data.explanation.length > 0, '德法题提交后返回解析');
     r = await request('/api/attempt', {
       method: 'POST',
       body: { questionId: multiQ.id, answer: [multiAnswer[0]], confidence: 'sure', mode: 'daily', elapsedMs: 300 },

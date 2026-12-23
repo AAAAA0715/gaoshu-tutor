@@ -185,6 +185,7 @@ async function waitJson(url, tries = 100) {
     if (overflow2 > 1) throw new Error('手机刷题页出现横向滚动：' + overflow2 + 'px');
 
     // 选项 + 提交，看解析态
+    await evaluate(`document.querySelector('[data-action="select-conf"][data-conf="sure"]').click()`);
     const kind = await evaluate(`document.querySelector('.fill-input') ? 'fill' : 'choice'`);
     if (kind === 'choice') {
       await evaluate(`document.querySelectorAll('.option')[0].click()`);
@@ -194,6 +195,12 @@ async function waitJson(url, tries = 100) {
     await evaluate(`document.querySelector('[data-action="submit-answer"]').click()`);
     await waitFor('.feedback');
     await shot('mobile-feedback.png');
+    // 下一题默认沿用上一题的自信度（刚才选了“确定”）
+    await evaluate(`document.querySelector('[data-action="next-question"]').click()`);
+    await waitFor('.question-card');
+    const activeConf = await evaluate(`(document.querySelector('.conf-btn.active') || {}).textContent || ''`);
+    if (!activeConf.includes('确定')) throw new Error('下一题自信度没有沿用上一题：' + activeConf);
+    await shot('mobile-confidence-carry.png');
 
     // ── 电脑视口：首页 ──
     await viewport(1280, 900, false);
@@ -262,6 +269,7 @@ async function waitJson(url, tries = 100) {
     await waitFor('.feedback');
     const fbText = await evaluate(`(document.querySelector('.feedback') || {}).textContent || ''`);
     if (!fbText.includes('正确答案')) throw new Error('多选提交后没显示反馈');
+    if (!fbText.includes('解析')) throw new Error('德法题反馈里没有显示解析');
     await shot('mobile-defa-multi-feedback.png');
 
     // ── 手机视口：设置 → 注销账户（密码校验 + 注销成功回到登录页）──

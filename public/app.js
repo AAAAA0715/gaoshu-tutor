@@ -16,6 +16,17 @@ const state = {
 };
 
 const CONF_LABEL = { sure: '确定', unsure: '不太确定', guess: '蒙的' };
+
+function readSavedConfidence() {
+  try {
+    const v = localStorage.getItem('gs_last_confidence');
+    return ['sure', 'unsure', 'guess'].includes(v) ? v : null;
+  } catch { return null; }
+}
+
+function saveConfidence(c) {
+  try { localStorage.setItem('gs_last_confidence', c); } catch { /* ignore */ }
+}
 const MODE_LABEL = {
   daily: '今日刷题',
   weak: '弱项专练',
@@ -419,7 +430,7 @@ function startPractice(mode) {
     mode,
     question: null,
     selected: null,
-    confidence: 'unsure',
+    confidence: readSavedConfidence() || 'unsure',
     fillValue: '',
     feedback: null,
     answered: 0,
@@ -446,7 +457,7 @@ async function loadNext() {
   p.feedback = null;
   p.selected = null;
   p.fillValue = '';
-  p.confidence = 'unsure';
+  // 自信度沿用上一题的选择（不重置回“不太确定”）
   p.error = null;
   renderView();
   try {
@@ -1079,6 +1090,7 @@ document.addEventListener('click', async (e) => {
   if (action === 'select-conf') {
     if (p.feedback) return;
     p.confidence = btn.dataset.conf;
+    saveConfidence(p.confidence);
     renderView();
     return;
   }
