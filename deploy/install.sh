@@ -1,5 +1,5 @@
-#!/usr/bin/env bash
-# 在 Linux 服务器上安装并启动「小黄高数」
+﻿#!/usr/bin/env bash
+# 在 Linux 服务器上安装并启动「小黄备考」
 # 用法：把整个 gaoshu-tutor 文件夹上传到服务器后，执行：
 #   sudo bash deploy/install.sh
 # 可选：sudo PORT=3210 bash deploy/install.sh

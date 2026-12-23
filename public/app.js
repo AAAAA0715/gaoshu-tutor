@@ -1,7 +1,7 @@
 'use strict';
 
 /* ────────────────────────────────────────────────
-   小黄高数 · 前端（零依赖，单页应用）
+   小黄备考 · 前端（零依赖，单页应用）
    ──────────────────────────────────────────────── */
 
 const state = {
@@ -123,6 +123,15 @@ function navItem(view, label, extra = '') {
   return `<button class="nav-btn${active}" data-action="nav" data-view="${view}" ${extra}>${label}</button>`;
 }
 
+function subjectTabsHTML() {
+  const me = state.me;
+  if (!me || !Array.isArray(me.subjects) || me.subjects.length < 2) return '';
+  const cur = me.user.subject;
+  return `<div class="subject-tabs" role="group" aria-label="选择备考科目">${me.subjects.map((s) => `
+    <button class="subject-tab${s.id === cur ? ' active' : ''}" data-action="switch-subject" data-subject="${esc(s.id)}" aria-pressed="${s.id === cur}">${esc(s.label)}</button>`).join('')}
+  </div>`;
+}
+
 function shellHTML() {
   const me = state.me;
   const practiceActive = state.view === 'practice' ? ' active' : '';
@@ -130,7 +139,7 @@ function shellHTML() {
   <header class="topbar">
     <div class="brand">
       <span class="brand-logo">🐳</span>
-      <span class="brand-text"><b>小黄高数</b><small>期末保底刷题</small></span>
+      <span class="brand-text"><b>小黄备考</b><small>期末保底刷题</small></span>
     </div>
     <nav class="nav">
       ${navItem('dashboard', '今日')}
@@ -139,13 +148,14 @@ function shellHTML() {
       ${navItem('stats', '统计')}
       ${navItem('settings', '设置')}
     </nav>
+    ${subjectTabsHTML()}
     <div class="user-chip">
       <span class="avatar">${esc((me.user.username || '?').slice(0, 1))}</span>
       <span class="user-name">${esc(me.user.username)}</span>
     </div>
   </header>
   <main id="view" class="view"></main>
-  <footer class="foot">刷题数据跟着账号走 · 手机电脑进度同步 · 小黄高数<br><span class="foot-maker">制作人：虎鲸HA</span></footer>`;
+  <footer class="foot">刷题数据跟着账号走 · 手机电脑进度同步 · 小黄备考<br><span class="foot-maker">制作人：虎鲸HA</span></footer>`;
 }
 
 function renderShell() {
@@ -201,8 +211,8 @@ function authHTML() {
       <div class="auth-brand">
         <div class="logo">🐳</div>
         <div>
-          <h1>小黄高数</h1>
-          <p>期末保底 · 科学刷题</p>
+          <h1>小黄备考</h1>
+          <p>期末保底 · 高数 / 德法</p>
         </div>
       </div>
       <div class="auth-tabs">
@@ -231,12 +241,12 @@ function authHTML() {
         <button class="btn primary block" type="submit">${tab === 'login' ? '登录' : '注册并开始'}</button>
       </form>
       <ul class="auth-points">
-        <li>高频必考题优先，先把保底分拿稳</li>
-        <li>间隔重复 + 交错练习 + 错题回炉</li>
-        <li>根据你自己的进度安排每天刷什么</li>
+        <li>登录后可选「备考高数」或「备考德法」</li>
+        <li>两个科目的进度、错题本、统计完全分开</li>
+        <li>高频必考题优先，间隔重复 + 错题回炉</li>
       </ul>
     </div>
-    <p class="auth-foot">软件工程大一上 · 余胜春《高等数学（上）》 · 制作人：虎鲸HA</p>
+    <p class="auth-foot">大学期末备考 · 高数 / 德法 · 制作人：虎鲸HA</p>
     ${state.network && state.network.urls && state.network.urls.length
       ? `<p class="auth-foot lan-hint">手机连同一个 Wi-Fi，输入 <code>${esc(state.network.urls[0])}</code> 也能打开</p>`
       : ''}
@@ -292,6 +302,7 @@ function viewDashboard() {
   const me = state.me;
   if (!me) return '';
   const { user, overview: o, topics } = me;
+  const subj = me.subject;
   const t = o.today;
   const now = new Date();
   const week = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][now.getDay()];
@@ -337,7 +348,7 @@ function viewDashboard() {
     <div class="hero-text">
       <p class="eyebrow">${dateLabel} · ${week}</p>
       <h1>${greet}，${esc(user.username)}</h1>
-      <p class="hero-sub">${examText} · 连续打卡 <b>${o.streak}</b> 天</p>
+      <p class="hero-sub"><span class="subject-badge">${esc(subj ? subj.label : '')}</span> ${examText} · 连续打卡 <b>${o.streak}</b> 天</p>
       <div class="chips">
         <span class="chip">已练 ${seenQ}/${totalQ} 题</span>
         <span class="chip must-chip">高频保底 ${o.mustMastery}%（${o.mustSeen}/${o.mustTotal}）</span>
@@ -451,6 +462,7 @@ async function loadNext() {
       return;
     }
     p.question = data.question;
+    if (p.question.kind === 'multi') p.selected = [];
     p.qStart = Date.now();
     renderView();
     if (p.question.kind === 'fill') {
@@ -491,6 +503,9 @@ async function submitAnswer() {
   if (q.kind === 'choice') {
     if (p.selected == null) { toast('先选一个答案'); return; }
     answer = p.selected;
+  } else if (q.kind === 'multi') {
+    if (!Array.isArray(p.selected) || !p.selected.length) { toast('先选出你的答案（可以多选）'); return; }
+    answer = [...p.selected].sort((a, b) => a - b);
   } else {
     const el = document.getElementById('fillInput');
     if (el) p.fillValue = el.value;
@@ -548,13 +563,19 @@ function exitPractice() {
 
 function renderQuestionBody(p, q) {
   const fb = p.feedback;
-  if (q.kind === 'choice') {
+  if (q.kind === 'choice' || q.kind === 'multi') {
+    const isMulti = q.kind === 'multi';
+    const picked = isMulti ? (Array.isArray(p.selected) ? p.selected : []) : [p.selected];
+    const yourPicks = fb && Array.isArray(fb.yourIndexes) ? fb.yourIndexes : picked;
+    const correctPicks = fb && Array.isArray(fb.correctIndexes) ? fb.correctIndexes : [];
     return `<div class="options">${q.options.map((opt, i) => {
       let cls = 'option';
       if (fb) {
-        if (i === fb.correctIndex) cls += ' correct';
-        else if (i === p.selected) cls += ' wrong';
-      } else if (p.selected === i) {
+        const isCorrect = isMulti ? correctPicks.includes(i) : i === fb.correctIndex;
+        const isYour = isMulti ? yourPicks.includes(i) : i === p.selected;
+        if (isCorrect) cls += ' correct';
+        else if (isYour) cls += ' wrong';
+      } else if (picked.includes(i)) {
         cls += ' selected';
       }
       return `<button class="${cls}" data-action="select-option" data-index="${i}" ${fb ? 'disabled' : ''}>
@@ -612,7 +633,7 @@ function viewPractice() {
         正确答案：<b>${q.kind === 'choice' ? `${LETTERS[fb.correctIndex]}. ` : ''}${esc(fb.correctAnswer)}</b>
         ${!fb.correct ? `<span class="your-answer">你选的：${esc(fb.yourAnswer || '—')}</span>` : ''}
       </div>
-      <div class="fb-expl"><b>解析</b><p>${esc(fb.explanation)}</p></div>
+      ${fb.explanation ? `<div class="fb-expl"><b>解析</b><p>${esc(fb.explanation)}</p></div>` : ''}
       <div class="fb-meta">
         下次复习：<b>${esc(fb.nextDueLabel)}</b>${fb.mastery != null ? ` · 本知识点掌握度 ${fb.mastery}%` : ''}
       </div>
@@ -632,6 +653,7 @@ function viewPractice() {
     <div class="q-tags">
       <span class="tag topic">${esc(q.topicName)}</span>
       ${q.freq === 1 ? '<span class="tag must">高频必考</span>' : '<span class="tag adv">常考进阶</span>'}
+      ${q.kind === 'multi' ? '<span class="tag ghost-tag">多选</span>' : ''}
       <span class="tag ${q.isNew ? 'new' : 'due'}">${q.isNew ? '新题' : '复习'}</span>
       <span class="tag ghost-tag">难度 ${'★'.repeat(q.difficulty || 1)}</span>
     </div>
@@ -642,7 +664,7 @@ function viewPractice() {
       <div class="conf-btns">${confBtns}</div>
     </div>
     ${!fb ? `<button class="btn primary block" data-action="submit-answer" ${p.submitting ? 'disabled' : ''}>${p.submitting ? '提交中…' : '提交答案'}</button>
-    <p class="kbd-hint center">选择答案后按 Enter 提交</p>` : ''}
+    <p class="kbd-hint center">${q.kind === 'multi' ? '多选题：选出所有正确选项后按 Enter 提交' : '选择答案后按 Enter 提交'}</p>` : ''}
     ${feedbackHTML}
   </div>`;
 }
@@ -716,7 +738,7 @@ function viewMistakes() {
       </summary>
       <div class="mistake-body">
         <div class="fb-line">正确答案：<b>${esc(correct)}</b>${m.yourAnswer ? `<span class="your-answer">你上次答的：${esc(m.yourAnswer)}</span>` : ''}</div>
-        <div class="fb-expl"><b>解析</b><p>${esc(m.explanation)}</p></div>
+        ${m.explanation ? `<div class="fb-expl"><b>解析</b><p>${esc(m.explanation)}</p></div>` : ''}
         <div class="fb-meta">还错 ${m.lapses} 次 · 掌握盒 ${m.box}/4${m.confidence ? ` · 上次把握：${CONF_LABEL[m.confidence] || ''}` : ''}</div>
       </div>
     </details>`;
@@ -809,6 +831,8 @@ function viewStats() {
 
 function viewSettings() {
   const user = state.me.user;
+  const subj = state.me.subject;
+  const subjects = state.me.subjects || [];
   return `
   <div class="page-head">
     <div>
@@ -816,6 +840,18 @@ function viewSettings() {
       <p class="muted">把考试日期和目标定下来，计划会更好排。</p>
     </div>
   </div>
+  <section class="card">
+    <div class="card-head"><h2>备考科目</h2><span class="muted">进度互不影响</span></div>
+    <div class="subject-choices">
+      ${subjects.map((s) => `
+      <button class="subject-choice${s.id === user.subject ? ' active' : ''}" data-action="switch-subject" data-subject="${esc(s.id)}" aria-pressed="${s.id === user.subject}">
+        <b>${esc(s.label)}</b>
+        <span>${esc(s.name)}</span>
+        <small>已练 ${s.seen}/${s.total} · 掌握度 ${s.mastery}%</small>
+      </button>`).join('')}
+    </div>
+    <p class="muted small">高数和德法的刷题记录、错题本、统计、连续打卡都按科目分开算；切换后不会混在一起。</p>
+  </section>
   <div class="grid-2">
     <section class="card">
       <h2>学习设置</h2>
@@ -846,8 +882,8 @@ function viewSettings() {
       </div>
       <p class="muted small">刷题记录会跟着账号走，下一次登录还能接着学。</p>
       <div class="scope-box">
-        <b>当前题库范围</b>
-        <p>《高等数学（上）（第二版）》（余胜春、陈贵词 主编，科学出版社）上册六章：函数与极限、导数与微分、微分中值定理与导数的应用、不定积分、定积分、定积分的应用。题库会继续按老师的重点和题型扩充。</p>
+        <b>当前题库范围 · ${esc(subj ? subj.label : '')}</b>
+        <p>${esc(subj ? subj.desc : '')}</p>
       </div>
     </section>
   </div>
@@ -911,6 +947,28 @@ document.addEventListener('click', async (e) => {
     renderAuth();
     return;
   }
+  if (action === 'switch-subject') {
+    const sid = btn.dataset.subject;
+    if (!state.me || state.me.user.subject === sid) return;
+    btn.disabled = true;
+    try {
+      await api('/api/settings', { method: 'PUT', body: { subject: sid } });
+      const ok = await refreshMe();
+      if (!ok) { handleUnauthorized(); return; }
+      state.practice = null;
+      state.mistakes = null;
+      state.stats = null;
+      state.view = 'dashboard';
+      renderShell();
+      renderView();
+      const s = (state.me.subjects || []).find((x) => x.id === sid);
+      toast('已切换到' + (s ? s.label : '新科目'));
+    } catch (err) {
+      btn.disabled = false;
+      if (err.status === 401) handleUnauthorized(); else toast(err.message || '切换失败');
+    }
+    return;
+  }
   if (action === 'nav') {
     if (state.view === 'practice' && state.practice) state.practice = null;
     goView(btn.dataset.view);
@@ -948,7 +1006,13 @@ document.addEventListener('click', async (e) => {
   if (!p) return;
   if (action === 'select-option') {
     if (p.feedback) return;
-    p.selected = Number(btn.dataset.index);
+    const idx = Number(btn.dataset.index);
+    if (p.question.kind === 'multi') {
+      const cur = Array.isArray(p.selected) ? p.selected : [];
+      p.selected = cur.includes(idx) ? cur.filter((x) => x !== idx) : [...cur, idx].sort((a, b) => a - b);
+    } else {
+      p.selected = idx;
+    }
     renderView();
     return;
   }
@@ -986,17 +1050,23 @@ document.addEventListener('keydown', (e) => {
   const tag = (e.target && e.target.tagName) || '';
   if (tag === 'INPUT' && p.question.kind !== 'fill') return;
   // 还没选答案时，Enter 让焦点所在的选项/把握按钮正常响应键盘操作
-  if (tag === 'BUTTON' && e.key === 'Enter' && p.question.kind === 'choice' && p.selected == null && !p.feedback) return;
+  if (tag === 'BUTTON' && e.key === 'Enter' && (p.question.kind === 'choice' || p.question.kind === 'multi') && !p.feedback) return;
 
   if (p.feedback) {
     if (e.key === 'Enter') { e.preventDefault(); nextQuestion(); }
     return;
   }
-  if (p.question.kind === 'choice') {
+  if (p.question.kind === 'choice' || p.question.kind === 'multi') {
     const map = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
     const k = e.key.toLowerCase();
     if (k in map && map[k] < p.question.options.length && !p.submitting) {
-      p.selected = map[k];
+      const idx = map[k];
+      if (p.question.kind === 'multi') {
+        const cur = Array.isArray(p.selected) ? p.selected : [];
+        p.selected = cur.includes(idx) ? cur.filter((x) => x !== idx) : [...cur, idx].sort((a, b) => a - b);
+      } else {
+        p.selected = idx;
+      }
       renderView();
     } else if (e.key === 'Enter' && !p.submitting) {
       e.preventDefault();

@@ -1,6 +1,7 @@
 'use strict';
 
 const { query, one, many, DAY, dayStr, addDays, diffDays } = require('./db');
+const { SUBJECTS } = require('./seed-data');
 
 // ── 算法常量 ─────────────────────────────────────────
 // 题目掌握盒：0 生疏 → 4 掌握。答对升一盒，答错降盒。
@@ -12,6 +13,16 @@ const MIN_INTERVAL_DAYS = 0.25;        // 6 小时
 const MAX_INTERVAL_DAYS = 60;
 const CONFIDENCES = ['sure', 'unsure', 'guess'];
 const MODES = ['daily', 'weak', 'mistakes', 'diagnostic', 'pass'];
+const LETTERS = 'ABCD';
+const SUBJECT_IDS = new Set(SUBJECTS.map((s) => s.id));
+
+function normalizeSubject(id) {
+  return SUBJECT_IDS.has(id) ? id : SUBJECTS[0].id;
+}
+
+function subjectInfo(id) {
+  return SUBJECTS.find((s) => s.id === normalizeSubject(id)) || SUBJECTS[0];
+}
 
 /** 从候选题里只保留当前最低考频档（1 = 高频必考优先），实现“先保底、再进阶” */
 function lowestFreqPool(rows) {
@@ -40,7 +51,7 @@ function normalizeAnswer(s) {
 }
 
 // ── 用户 ─────────────────────────────────────────────
-const USER_COLS = 'id, username, exam_date, daily_new, daily_review, diagnostic_done, created_at';
+const USER_COLS = 'id, username, exam_date, daily_new, daily_review, diagnostic_done, created_at, current_subject';
 
 async function getUser(userId) {
   return one(`SELECT ${USER_COLS} FROM users WHERE id = $1`, [userId]);
@@ -58,6 +69,7 @@ function publicUser(row) {
     dailyNew: Number(row.daily_new),
     dailyReview: Number(row.daily_review),
     diagnosticDone: !!row.diagnostic_done,
+    subject: normalizeSubject(row.current_subject),
   };
 }
 
@@ -88,13 +100,35 @@ async function updateSettings(userId, body) {
     if (!Number.isInteger(n) || n < 1 || n > 100) throw httpError(400, '每日复习数需在 1–100 之间');
     dailyReview = n;
   }
-  await query('UPDATE users SET exam_date = $1, daily_new = $2, daily_review = $3 WHERE id = $4',
-    [examDate, dailyNew, dailyReview, userId]);
+  let subject = normalizeSubject(user.current_subject);
+  if (body.subject !== undefined) {
+    const s = String(body.subject);
+    if (!SUBJECT_IDS.has(s)) throw httpError(400, '没有这个备考科目');
+    subject = s;
+  }
+  await query(
+    'UPDATE users SET exam_date = $1, daily_new = $2, daily_review = $3, current_subject = $4 WHERE id = $5',
+    [examDate, dailyNew, dailyReview, subject, userId]
+  );
   return publicUser(await getUser(userId));
 }
 
-async function finishDiagnostic(userId) {
-  await query('UPDATE users SET diagnostic_done = 1 WHERE id = $1', [userId]);
+async function finishDiagnostic(userId, subject) {
+  const user = await getUser(userId);
+  const s = normalizeSubject(subject || (user && user.current_subject));
+  await query(
+    `INSERT INTO user_subject_state (user_id, subject, diagnostic_done) VALUES ($1, $2, 1)
+     ON CONFLICT (user_id, subject) DO UPDATE SET diagnostic_done = 1`,
+    [userId, s]
+  );
+}
+
+async function diagnosticDoneFor(userId, subject) {
+  const row = await one(
+    'SELECT diagnostic_done FROM user_subject_state WHERE user_id = $1 AND subject = $2',
+    [userId, subject]
+  );
+  return !!(row && Number(row.diagnostic_done));
 }
 
 // ── 题库读取 ─────────────────────────────────────────
@@ -105,7 +139,7 @@ async function getQuestionRow(questionId) {
   );
 }
 
-async function allQuestionsWithState(userId) {
+async function allQuestionsWithState(userId, subject) {
   return many(
     `SELECT q.*, t.name AS topic_name, t.sort AS topic_sort,
             u.box AS box, u.interval_days AS interval_days, u.due_at AS due_at,
@@ -113,8 +147,9 @@ async function allQuestionsWithState(userId) {
      FROM questions q
      JOIN topics t ON t.id = q.topic_id
      LEFT JOIN user_questions u ON u.question_id = q.id AND u.user_id = $1
+     WHERE q.subject = $2
      ORDER BY t.sort, q.difficulty, q.id`,
-    [userId]
+    [userId, subject]
   );
 }
 
@@ -143,10 +178,11 @@ function strengthOf(row, nowTs) {
   return Math.min(1, (Number(row.box) / BOX_MAX) * decay);
 }
 
-/** 各知识点掌握度：0–100，由题目掌握盒 + 逾期衰减求平均得到 */
-async function topicStatsForUser(userId, nowTs = Date.now()) {
-  const topics = await many('SELECT id, name FROM topics ORDER BY sort');
-  const rows = await allQuestionsWithState(userId);
+/** 各知识点掌握度：0–100，由题目掌握盒 + 逾期衰减求平均得到（只算当前科目） */
+async function topicStatsForUser(userId, subject, nowTs = Date.now()) {
+  const s = normalizeSubject(subject);
+  const topics = await many('SELECT id, name FROM topics WHERE subject = $1 ORDER BY sort', [s]);
+  const rows = await allQuestionsWithState(userId, s);
   const map = new Map();
   for (const t of topics) {
     map.set(t.id, {
@@ -163,49 +199,53 @@ async function topicStatsForUser(userId, nowTs = Date.now()) {
     if (r.times_seen > 0) {
       t.seen += 1;
       if (Number(r.due_at) <= nowTs) t.due += 1;
-      const s = strengthOf(r, nowTs);
-      t.strength += s;
+      const st = strengthOf(r, nowTs);
+      t.strength += st;
       if (isMust) {
         t.mustSeen += 1;
-        t.mustStrength += s;
+        t.mustStrength += st;
       }
     }
   }
   return topics.map((t) => {
-    const s = map.get(t.id);
+    const m = map.get(t.id);
     return {
-      id: s.id,
-      name: s.name,
-      total: s.total,
-      seen: s.seen,
-      due: s.due,
-      mastery: s.total ? round1((100 * s.strength) / s.total) : 0,
-      mustTotal: s.mustTotal,
-      mustSeen: s.mustSeen,
-      mustMastery: s.mustTotal ? round1((100 * s.mustStrength) / s.mustTotal) : 0,
+      id: m.id,
+      name: m.name,
+      total: m.total,
+      seen: m.seen,
+      due: m.due,
+      mastery: m.total ? round1((100 * m.strength) / m.total) : 0,
+      mustTotal: m.mustTotal,
+      mustSeen: m.mustSeen,
+      mustMastery: m.mustTotal ? round1((100 * m.mustStrength) / m.mustTotal) : 0,
     };
   });
 }
 
-// ── 每日计数 ─────────────────────────────────────────
-async function dailyCounts(userId, day) {
+// ── 每日计数（按科目）────────────────────────────────
+async function dailyCounts(userId, day, subject) {
   const r = await one(
-    `SELECT COALESCE(SUM(CASE WHEN was_new = 1 THEN 1 ELSE 0 END), 0) AS "newDone",
-            COALESCE(SUM(CASE WHEN was_new = 0 THEN 1 ELSE 0 END), 0) AS "reviewDone"
-     FROM attempts WHERE user_id = $1 AND day = $2 AND mode = 'daily'`,
-    [userId, day]
+    `SELECT COALESCE(SUM(CASE WHEN a.was_new = 1 THEN 1 ELSE 0 END), 0) AS "newDone",
+            COALESCE(SUM(CASE WHEN a.was_new = 0 THEN 1 ELSE 0 END), 0) AS "reviewDone"
+     FROM attempts a
+     JOIN topics t ON t.id = a.topic_id AND t.subject = $3
+     WHERE a.user_id = $1 AND a.day = $2 AND a.mode = 'daily'`,
+    [userId, day, subject]
   );
   return { newDone: Number(r.newDone) || 0, reviewDone: Number(r.reviewDone) || 0 };
 }
 
-async function getToday(userId, nowTs = Date.now()) {
+async function getToday(userId, nowTs = Date.now(), subject) {
   const user = await getUser(userId);
+  const s = normalizeSubject(subject || (user && user.current_subject));
   const day = dayStr(nowTs);
-  const dc = await dailyCounts(userId, day);
+  const dc = await dailyCounts(userId, day, s);
   const all = await one(
-    `SELECT COUNT(*) AS attempts, COALESCE(SUM(correct), 0) AS correct
-     FROM attempts WHERE user_id = $1 AND day = $2`,
-    [userId, day]
+    `SELECT COUNT(*) AS attempts, COALESCE(SUM(a.correct), 0) AS correct
+     FROM attempts a JOIN topics t ON t.id = a.topic_id AND t.subject = $3
+     WHERE a.user_id = $1 AND a.day = $2`,
+    [userId, day, s]
   );
   return {
     attempts: Number(all.attempts) || 0,
@@ -238,15 +278,15 @@ function pickInterleaved(candidates, statMap, lastTopic, compare) {
   return group[0];
 }
 
-async function nextDaily(userId, exclude, lastTopic, nowTs) {
+async function nextDaily(userId, subject, exclude, lastTopic, nowTs) {
   const user = await getUser(userId);
   const day = dayStr(nowTs);
-  const dc = await dailyCounts(userId, day);
+  const dc = await dailyCounts(userId, day, subject);
   const newLeft = Math.max(0, Number(user.daily_new) - dc.newDone);
   const reviewLeft = Math.max(0, Number(user.daily_review) - dc.reviewDone);
 
-  const rows = (await allQuestionsWithState(userId)).filter((r) => !exclude.has(r.id));
-  const stats = await topicStatsForUser(userId, nowTs);
+  const rows = (await allQuestionsWithState(userId, subject)).filter((r) => !exclude.has(r.id));
+  const stats = await topicStatsForUser(userId, subject, nowTs);
   const statMap = new Map(stats.map((s) => [s.id, s]));
   const dueRows = rows.filter((r) => r.times_seen > 0 && Number(r.due_at) <= nowTs);
   const unseenRows = rows.filter((r) => !r.times_seen);
@@ -272,9 +312,9 @@ async function nextDaily(userId, exclude, lastTopic, nowTs) {
   return { done: true, reason };
 }
 
-async function nextWeak(userId, exclude, nowTs) {
-  const stats = await topicStatsForUser(userId, nowTs);
-  const rows = (await allQuestionsWithState(userId)).filter((r) => !exclude.has(r.id));
+async function nextWeak(userId, subject, exclude, nowTs) {
+  const stats = await topicStatsForUser(userId, subject, nowTs);
+  const rows = (await allQuestionsWithState(userId, subject)).filter((r) => !exclude.has(r.id));
   const byTopic = new Map();
   for (const r of rows) {
     if (!byTopic.has(r.topic_id)) byTopic.set(r.topic_id, []);
@@ -284,7 +324,6 @@ async function nextWeak(userId, exclude, nowTs) {
   for (const t of ordered) {
     const list = byTopic.get(t.id);
     if (!list || !list.length) continue;
-    // 先高频档，高频档都稳了再落到常考/进阶档
     const freqs = [...new Set(list.map((r) => r.freq ?? 2))].sort((a, b) => a - b);
     for (const f of freqs) {
       const tier = list.filter((r) => (r.freq ?? 2) === f);
@@ -309,9 +348,9 @@ async function nextWeak(userId, exclude, nowTs) {
 }
 
 /** 保底专练：只刷高频必考题，先把最常考的题型练到掌握 */
-async function nextPass(userId, exclude, lastTopic, nowTs) {
-  const rows = (await allQuestionsWithState(userId)).filter((r) => !exclude.has(r.id) && (r.freq ?? 2) === 1);
-  const stats = await topicStatsForUser(userId, nowTs);
+async function nextPass(userId, subject, exclude, lastTopic, nowTs) {
+  const rows = (await allQuestionsWithState(userId, subject)).filter((r) => !exclude.has(r.id) && (r.freq ?? 2) === 1);
+  const stats = await topicStatsForUser(userId, subject, nowTs);
   const statMap = new Map(stats.map((s) => [s.id, s]));
   const due = rows.filter((r) => r.times_seen > 0 && Number(r.due_at) <= nowTs);
   if (due.length) {
@@ -340,8 +379,8 @@ async function nextPass(userId, exclude, lastTopic, nowTs) {
   return { done: true, reason: 'no_candidates' };
 }
 
-async function nextMistakes(userId, exclude) {
-  const rows = (await allQuestionsWithState(userId)).filter(
+async function nextMistakes(userId, subject, exclude) {
+  const rows = (await allQuestionsWithState(userId, subject)).filter(
     (r) => !exclude.has(r.id) && r.times_seen > 0 && r.last_result === 0
   );
   rows.sort((a, b) => ((Number(a.due_at) || 0) - (Number(b.due_at) || 0)) || a.id.localeCompare(b.id));
@@ -349,8 +388,8 @@ async function nextMistakes(userId, exclude) {
   return { done: false, question: toPublicQuestion(rows[0], false, { mode: 'mistakes' }) };
 }
 
-async function nextDiagnostic(userId, exclude) {
-  const all = await allQuestionsWithState(userId);
+async function nextDiagnostic(userId, subject, exclude) {
+  const all = await allQuestionsWithState(userId, subject);
   const exclCount = new Map();
   for (const r of all) {
     if (exclude.has(r.id)) exclCount.set(r.topic_id, (exclCount.get(r.topic_id) || 0) + 1);
@@ -379,16 +418,19 @@ async function getNext(userId, params = {}) {
   );
   const lastTopic = params.lastTopic || null;
   const nowTs = Date.now();
+  const user = await getUser(userId);
+  const subject = normalizeSubject(user && user.current_subject);
   let result;
-  if (mode === 'daily') result = await nextDaily(userId, exclude, lastTopic, nowTs);
-  else if (mode === 'weak') result = await nextWeak(userId, exclude, nowTs);
-  else if (mode === 'mistakes') result = await nextMistakes(userId, exclude);
-  else if (mode === 'pass') result = await nextPass(userId, exclude, lastTopic, nowTs);
-  else result = await nextDiagnostic(userId, exclude);
+  if (mode === 'daily') result = await nextDaily(userId, subject, exclude, lastTopic, nowTs);
+  else if (mode === 'weak') result = await nextWeak(userId, subject, exclude, nowTs);
+  else if (mode === 'mistakes') result = await nextMistakes(userId, subject, exclude);
+  else if (mode === 'pass') result = await nextPass(userId, subject, exclude, lastTopic, nowTs);
+  else result = await nextDiagnostic(userId, subject, exclude);
   if (result.done) {
     result.mode = mode;
-    result.today = await getToday(userId, nowTs);
-    result.counts = (await topicStatsForUser(userId, nowTs)).map((t) => ({
+    result.subject = subject;
+    result.today = await getToday(userId, nowTs, subject);
+    result.counts = (await topicStatsForUser(userId, subject, nowTs)).map((t) => ({
       id: t.id, name: t.name, mastery: t.mastery,
     }));
   }
@@ -408,6 +450,10 @@ function formatDue(ts, nowTs = Date.now()) {
   return `${Math.round(days)} 天后`;
 }
 
+function formatChoicePicks(options, idxs) {
+  return idxs.map((i) => `${LETTERS[i]}. ${options[i]}`).join(' / ');
+}
+
 async function submitAttempt(userId, payload = {}) {
   const questionId = String(payload.questionId || '');
   if (!questionId) throw httpError(400, '缺少题目');
@@ -421,7 +467,9 @@ async function submitAttempt(userId, payload = {}) {
   if (!Number.isFinite(elapsedMs) || elapsedMs < 0) elapsedMs = 0;
   elapsedMs = Math.min(Math.round(elapsedMs), 3600000);
 
-  if (payload.answer === null || payload.answer === undefined || payload.answer === '') {
+  const rawAnswer = payload.answer;
+  if (rawAnswer === null || rawAnswer === undefined || rawAnswer === '' ||
+      (Array.isArray(rawAnswer) && rawAnswer.length === 0)) {
     throw httpError(400, '请先作答');
   }
 
@@ -429,6 +477,8 @@ async function submitAttempt(userId, payload = {}) {
   let yourAnswerText = '';
   let correctAnswerText = '';
   let correctIndex = null;
+  let correctIndexes = null;
+  let yourIndexes = null;
   let options = null;
 
   if (q.kind === 'choice') {
@@ -439,6 +489,20 @@ async function submitAttempt(userId, payload = {}) {
     correct = valid && idx === correctIndex;
     yourAnswerText = valid ? options[idx] : String(payload.answer);
     correctAnswerText = options[correctIndex];
+  } else if (q.kind === 'multi') {
+    options = JSON.parse(q.options);
+    let picked = rawAnswer;
+    if (!Array.isArray(picked)) {
+      picked = String(picked ?? '').toUpperCase().split('').filter((c) => /[A-D]/.test(c)).map((c) => c.charCodeAt(0) - 65);
+    }
+    const idxs = [...new Set(picked.map(Number).filter((i) => Number.isInteger(i) && i >= 0 && i < options.length))].sort((a, b) => a - b);
+    const correctIdx = String(q.answer).toUpperCase().split('').map((c) => c.charCodeAt(0) - 65)
+      .filter((i) => i >= 0 && i < options.length).sort((a, b) => a - b);
+    yourIndexes = idxs;
+    correctIndexes = correctIdx;
+    correct = idxs.length > 0 && idxs.length === correctIdx.length && idxs.every((v, i) => v === correctIdx[i]);
+    yourAnswerText = idxs.length ? formatChoicePicks(options, idxs) : String(rawAnswer);
+    correctAnswerText = formatChoicePicks(options, correctIdx);
   } else {
     const accept = JSON.parse(q.accept || '[]');
     const normalized = normalizeAnswer(payload.answer);
@@ -503,7 +567,8 @@ async function submitAttempt(userId, payload = {}) {
     ]
   );
 
-  const stats = await topicStatsForUser(userId, nowTs);
+  const qSubject = normalizeSubject(q.subject);
+  const stats = await topicStatsForUser(userId, qSubject, nowTs);
   const topic = stats.find((t) => t.id === q.topic_id);
 
   return {
@@ -512,17 +577,19 @@ async function submitAttempt(userId, payload = {}) {
     yourAnswer: yourAnswerText,
     correctAnswer: correctAnswerText,
     correctIndex,
+    correctIndexes,
+    yourIndexes,
     options,
     explanation: q.explanation,
     topicId: q.topic_id,
     topicName: q.topic_name,
     isNew: wasNew,
     box,
-    intervalDays: round1(intervalDays * 24 * 10) / 10, // 保留一位小数的小时数
+    intervalDays: round1(intervalDays * 24 * 10) / 10,
     nextDueAt: dueAt,
     nextDueLabel: formatDue(dueAt, nowTs),
     mastery: topic ? topic.mastery : null,
-    today: await getToday(userId, nowTs),
+    today: await getToday(userId, nowTs, qSubject),
   };
 }
 
@@ -532,8 +599,14 @@ async function getMe(userId) {
   if (!user) throw httpError(404, '用户不存在');
   const nowTs = Date.now();
   const day = dayStr(nowTs);
-  const topics = await topicStatsForUser(userId, nowTs);
-  const today = await getToday(userId, nowTs);
+  const subject = normalizeSubject(user.current_subject);
+  const info = subjectInfo(subject);
+  const userPublic = publicUser(user);
+  userPublic.subject = subject;
+  userPublic.diagnosticDone = await diagnosticDoneFor(userId, subject);
+
+  const topics = await topicStatsForUser(userId, subject, nowTs);
+  const today = await getToday(userId, nowTs, subject);
 
   const totalQ = topics.reduce((s, t) => s + t.total, 0);
   const totalMastery = totalQ
@@ -541,14 +614,18 @@ async function getMe(userId) {
     : 0;
 
   const totals = await one(
-    `SELECT COUNT(*) AS attempts, COALESCE(SUM(correct), 0) AS correct FROM attempts WHERE user_id = $1`,
-    [userId]
+    `SELECT COUNT(*) AS attempts, COALESCE(SUM(a.correct), 0) AS correct
+     FROM attempts a JOIN topics t ON t.id = a.topic_id
+     WHERE a.user_id = $1 AND t.subject = $2`,
+    [userId, subject]
   );
   const totalAttempts = Number(totals.attempts) || 0;
   const totalCorrect = Number(totals.correct) || 0;
 
   const days = (await many(
-    `SELECT DISTINCT day FROM attempts WHERE user_id = $1 ORDER BY day DESC`, [userId]
+    `SELECT DISTINCT a.day FROM attempts a JOIN topics t ON t.id = a.topic_id
+     WHERE a.user_id = $1 AND t.subject = $2 ORDER BY a.day DESC`,
+    [userId, subject]
   )).map((r) => r.day);
   const daySet = new Set(days);
   let cursor = daySet.has(day) ? day : (daySet.has(addDays(day, -1)) ? addDays(day, -1) : null);
@@ -559,18 +636,21 @@ async function getMe(userId) {
   }
 
   const sure = await one(
-    `SELECT COUNT(*) AS total, COALESCE(SUM(correct), 0) AS correct
-     FROM attempts WHERE user_id = $1 AND confidence = 'sure'`,
-    [userId]
+    `SELECT COUNT(*) AS total, COALESCE(SUM(a.correct), 0) AS correct
+     FROM attempts a JOIN topics t ON t.id = a.topic_id
+     WHERE a.user_id = $1 AND t.subject = $2 AND a.confidence = 'sure'`,
+    [userId, subject]
   );
   const guess = await one(
-    `SELECT COUNT(*) AS total, COALESCE(SUM(correct), 0) AS correct
-     FROM attempts WHERE user_id = $1 AND confidence = 'guess'`,
-    [userId]
+    `SELECT COUNT(*) AS total, COALESCE(SUM(a.correct), 0) AS correct
+     FROM attempts a JOIN topics t ON t.id = a.topic_id
+     WHERE a.user_id = $1 AND t.subject = $2 AND a.confidence = 'guess'`,
+    [userId, subject]
   );
   const mistakesRow = await one(
-    `SELECT COUNT(*) AS c FROM user_questions WHERE user_id = $1 AND times_seen > 0 AND last_result = 0`,
-    [userId]
+    `SELECT COUNT(*) AS c FROM user_questions u JOIN questions q ON q.id = u.question_id
+     WHERE u.user_id = $1 AND u.times_seen > 0 AND u.last_result = 0 AND q.subject = $2`,
+    [userId, subject]
   );
 
   const dueCount = topics.reduce((s, t) => s + t.due, 0);
@@ -581,8 +661,23 @@ async function getMe(userId) {
     ? round1(topics.reduce((s, t) => s + t.mustMastery * t.mustTotal, 0) / mustTotal)
     : 0;
 
+  // 各备考科目的小结（用于顶部切换和科目卡片）
+  const subjects = [];
+  for (const s of SUBJECTS) {
+    const ts = s.id === subject ? topics : await topicStatsForUser(userId, s.id, nowTs);
+    const total = ts.reduce((a, t) => a + t.total, 0);
+    const seen = ts.reduce((a, t) => a + t.seen, 0);
+    const mastery = total ? round1(ts.reduce((a, t) => a + t.mastery * t.total, 0) / total) : 0;
+    subjects.push({
+      id: s.id, name: s.name, label: s.label, short: s.short, desc: s.desc,
+      total, seen, mastery,
+    });
+  }
+
   return {
-    user: publicUser(user),
+    user: userPublic,
+    subject: { id: info.id, name: info.name, label: info.label, short: info.short, desc: info.desc },
+    subjects,
     overview: {
       daysToExam: user.exam_date ? diffDays(day, user.exam_date) : null,
       streak,
@@ -611,12 +706,15 @@ async function getMe(userId) {
 async function getStats(userId) {
   const nowTs = Date.now();
   const day = dayStr(nowTs);
-  const topics = await topicStatsForUser(userId, nowTs);
+  const user = await getUser(userId);
+  const subject = normalizeSubject(user && user.current_subject);
+  const topics = await topicStatsForUser(userId, subject, nowTs);
   const since = addDays(day, -13);
   const rows = await many(
-    `SELECT day, COUNT(*) AS attempts, COALESCE(SUM(correct), 0) AS correct
-     FROM attempts WHERE user_id = $1 AND day >= $2 GROUP BY day`,
-    [userId, since]
+    `SELECT a.day AS day, COUNT(*) AS attempts, COALESCE(SUM(a.correct), 0) AS correct
+     FROM attempts a JOIN topics t ON t.id = a.topic_id
+     WHERE a.user_id = $1 AND a.day >= $2 AND t.subject = $3 GROUP BY a.day`,
+    [userId, since, subject]
   );
   const dayMap = new Map(rows.map((r) => [r.day, r]));
   const daily = [];
@@ -632,17 +730,21 @@ async function getStats(userId) {
   const confidence = [];
   for (const c of CONFIDENCES) {
     const r = await one(
-      `SELECT COUNT(*) AS total, COALESCE(SUM(correct), 0) AS correct
-       FROM attempts WHERE user_id = $1 AND confidence = $2`,
-      [userId, c]
+      `SELECT COUNT(*) AS total, COALESCE(SUM(a.correct), 0) AS correct
+       FROM attempts a JOIN topics t ON t.id = a.topic_id
+       WHERE a.user_id = $1 AND a.confidence = $2 AND t.subject = $3`,
+      [userId, c, subject]
     );
     confidence.push({ confidence: c, total: Number(r.total) || 0, correct: Number(r.correct) || 0 });
   }
   const totals = await one(
-    `SELECT COUNT(*) AS attempts, COALESCE(SUM(correct), 0) AS correct FROM attempts WHERE user_id = $1`,
-    [userId]
+    `SELECT COUNT(*) AS attempts, COALESCE(SUM(a.correct), 0) AS correct
+     FROM attempts a JOIN topics t ON t.id = a.topic_id
+     WHERE a.user_id = $1 AND t.subject = $2`,
+    [userId, subject]
   );
   return {
+    subject,
     topics,
     daily,
     confidence,
@@ -663,15 +765,17 @@ function answerTextFor(q, storedAnswer) {
 }
 
 async function getMistakes(userId) {
+  const user = await getUser(userId);
+  const subject = normalizeSubject(user && user.current_subject);
   const rows = await many(
     `SELECT q.*, t.name AS topic_name, u.box AS box, u.lapses AS lapses, u.due_at AS due_at,
             u.last_attempt_at AS last_attempt_at, u.last_confidence AS last_confidence
      FROM user_questions u
      JOIN questions q ON q.id = u.question_id
      JOIN topics t ON t.id = q.topic_id
-     WHERE u.user_id = $1 AND u.times_seen > 0 AND u.last_result = 0
+     WHERE u.user_id = $1 AND u.times_seen > 0 AND u.last_result = 0 AND q.subject = $2
      ORDER BY u.due_at ASC, u.last_attempt_at DESC`,
-    [userId]
+    [userId, subject]
   );
   const out = [];
   for (const r of rows) {
@@ -680,7 +784,19 @@ async function getMistakes(userId) {
       `SELECT answer, confidence FROM attempts WHERE user_id = $1 AND question_id = $2 ORDER BY id DESC LIMIT 1`,
       [userId, r.id]
     );
-    const correctIndex = r.kind === 'choice' ? Number(r.answer) : null;
+    let correctIndex = null;
+    let correctIndexes = null;
+    let correctAnswer;
+    if (r.kind === 'choice') {
+      correctIndex = Number(r.answer);
+      correctAnswer = opts[correctIndex];
+    } else if (r.kind === 'multi') {
+      correctIndexes = String(r.answer).toUpperCase().split('').map((c) => c.charCodeAt(0) - 65)
+        .filter((i) => i >= 0 && i < opts.length);
+      correctAnswer = formatChoicePicks(opts, correctIndexes);
+    } else {
+      correctAnswer = String(r.answer);
+    }
     out.push({
       id: r.id,
       topicId: r.topic_id,
@@ -689,7 +805,8 @@ async function getMistakes(userId) {
       stem: r.stem,
       options: opts,
       correctIndex,
-      correctAnswer: r.kind === 'choice' ? opts[correctIndex] : String(r.answer),
+      correctIndexes,
+      correctAnswer,
       yourAnswer: last ? answerTextFor(r, last.answer) : '',
       confidence: r.last_confidence || (last ? last.confidence : null),
       explanation: r.explanation,
@@ -705,6 +822,9 @@ async function getMistakes(userId) {
 module.exports = {
   CONFIDENCES,
   MODES,
+  SUBJECTS,
+  normalizeSubject,
+  subjectInfo,
   httpError,
   normalizeAnswer,
   getUser,

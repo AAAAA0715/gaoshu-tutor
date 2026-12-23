@@ -4,6 +4,20 @@
 // 上册范围：函数极限、导数微分、微分中值定理、不定积分、定积分、定积分的应用。
 // kind: choice（answer 为正确选项下标） / fill（accept 为可接受答案列表，answer 为展示用标准答案）
 
+const DEF = require('./seed-defa.json');
+
+// 备考科目：题库、进度、错题本、统计全部按科目分开，互不影响
+const SUBJECTS = [
+  {
+    id: 'math', name: '高等数学', label: '备考高数', short: '高数',
+    desc: '《高等数学（上）（第二版）》（余胜春、陈贵词 主编，科学出版社）上册六章：函数与极限、导数与微分、微分中值定理与导数的应用、不定积分、定积分、定积分的应用。',
+  },
+  {
+    id: 'defa', name: '思想道德与法治', label: '备考德法', short: '德法',
+    desc: '《思想道德与法治》2023 版习题集：绪论 + 第一章～第六章，单选、多选、判断共 ' + DEF.questions.length + ' 题。',
+  },
+];
+
 const TOPICS = [
   { id: 'lim', name: '函数与极限' },
   { id: 'der', name: '导数与微分' },
@@ -378,6 +392,14 @@ const HIGH_FREQ = new Set([
   'def-01', 'def-03', 'def-04', 'def-07', 'def-10', 'def-11', 'def-12', 'def-13',
   'def-05', 'def-06', 'app-01', 'app-03', 'app-04', 'app-05',
 ]);
-QUESTIONS.forEach((q) => { q.freq = HIGH_FREQ.has(q.id) ? 1 : 2; });
+QUESTIONS.forEach((q) => {
+  q.freq = HIGH_FREQ.has(q.id) ? 1 : 2;
+  q.subject = 'math';
+  q.explanation = q.explanation || '';
+});
+TOPICS.forEach((t) => { t.subject = 'math'; });
 
-module.exports = { TOPICS, QUESTIONS };
+const ALL_TOPICS = [...TOPICS, ...DEF.topics];
+const ALL_QUESTIONS = [...QUESTIONS, ...DEF.questions];
+
+module.exports = { SUBJECTS, TOPICS: ALL_TOPICS, QUESTIONS: ALL_QUESTIONS };

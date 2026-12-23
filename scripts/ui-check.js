@@ -204,6 +204,36 @@ async function waitJson(url, tries = 100) {
     await waitFor('.question-card');
     await shot('desktop-practice.png');
 
+    // ── 电脑视口：切换到备考德法 ──
+    await evaluate(`document.querySelector('[data-action="switch-subject"][data-subject="defa"]').click()`);
+    let badge = '';
+    for (let i = 0; i < 60; i++) {
+      badge = await evaluate(`(document.querySelector('.subject-badge') || {}).textContent || ''`);
+      if (badge.includes('备考德法')) break;
+      await sleep(120);
+    }
+    if (!badge.includes('备考德法')) throw new Error('科目切换没生效：' + badge);
+    await waitFor('.hero');
+    await shot('desktop-defa-dashboard.png');
+    const overflow4 = await evaluate(`document.documentElement.scrollWidth - window.innerWidth`);
+    console.log('desktop defa dashboard horizontal overflow px:', overflow4);
+    if (overflow4 > 1) throw new Error('电脑德法首页出现横向滚动：' + overflow4 + 'px');
+
+    await evaluate(`document.querySelector('[data-action="practice"][data-mode="daily"]').click()`);
+    await waitFor('.question-card');
+    await shot('desktop-defa-practice.png');
+
+    // ── 手机视口：德法首页 ──
+    await viewport(390, 844, true);
+    await goto(BASE + '/');
+    await waitFor('.hero');
+    const activeTab = await evaluate(`(document.querySelector('.subject-tab.active') || {}).textContent || ''`);
+    if (!activeTab.includes('德法')) throw new Error('手机切换科目显示不对：' + activeTab);
+    await shot('mobile-defa-dashboard.png');
+    const overflow5 = await evaluate(`document.documentElement.scrollWidth - window.innerWidth`);
+    console.log('mobile defa dashboard horizontal overflow px:', overflow5);
+    if (overflow5 > 1) throw new Error('手机德法首页出现横向滚动：' + overflow5 + 'px');
+
     console.log('界面自检通过 ✅');
   } finally {
     if (page) page.close();

@@ -282,7 +282,7 @@ const server = http.createServer(async (req, res) => {
 async function start() {
   const dbInfo = await initDb();
   server.listen(PORT, HOST, () => {
-    console.log(`小黄高数已启动：http://127.0.0.1:${PORT}`);
+    console.log(`小黄备考已启动：http://127.0.0.1:${PORT}`);
     if (!process.env.RENDER && (HOST === '0.0.0.0' || HOST === '::')) {
       const urls = lanUrls(PORT);
       if (urls.length) console.log(`手机（同一 Wi-Fi）访问地址：${urls.join('  ')}`);

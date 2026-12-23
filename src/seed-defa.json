@@ -1,0 +1,5304 @@
+{
+ "topics": [
+  {
+   "id": "df-intro",
+   "subject": "defa",
+   "name": "绪论 担当复兴大任 成就时代新人"
+  },
+  {
+   "id": "df-ch1",
+   "subject": "defa",
+   "name": "第一章 领悟人生真谛 把握人生方向"
+  },
+  {
+   "id": "df-ch2",
+   "subject": "defa",
+   "name": "第二章 追求远大理想 坚定崇高信念"
+  },
+  {
+   "id": "df-ch3",
+   "subject": "defa",
+   "name": "第三章 继承优良传统 弘扬中国精神"
+  },
+  {
+   "id": "df-ch4",
+   "subject": "defa",
+   "name": "第四章 明确价值要求 践行价值准则"
+  },
+  {
+   "id": "df-ch5",
+   "subject": "defa",
+   "name": "第五章 遵守道德规范 锤炼道德品格"
+  },
+  {
+   "id": "df-ch6",
+   "subject": "defa",
+   "name": "第六章 学习法治思想 提升法治素养"
+  }
+ ],
+ "questions": [
+  {
+   "id": "df-intro-s01",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是我们理解当前所处历史方位的关键词。",
+   "options": [
+    "新思想",
+    "新举措",
+    "新格局",
+    "新时代"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-s02",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "大学之道，在明（ ），在亲民，在止于至善。",
+   "options": [
+    "美德",
+    "明德",
+    "品德",
+    "知识"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-s03",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "思想道德与法律都是调节人们思想行为、协调人际关系、维护社会秩序的重要手段，共同服务于一定的（ ）。",
+   "options": [
+    "经济基础",
+    "统治阶级",
+    "生产力",
+    "社会关系"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-s04",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "“学如弓弩，才如箭镞，识以领之，方能中鹄。”这句话告诉我们要（ ）。",
+   "options": [
+    "有本领",
+    "有担当",
+    "有责任",
+    "有理想"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-s05",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "党的十九大，提出了“培养担当（ ）大任的时代新人”的战略要求。",
+   "options": [
+    "国家富强",
+    "民族复兴",
+    "社会和谐",
+    "国富民强"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-s06",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "大学生在大学阶段的首要任务是（ ）。",
+   "options": [
+    "学习",
+    "笃实",
+    "立行",
+    "修德"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-s07",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "青春是用来（ ）的。",
+   "options": [
+    "享受",
+    "实践",
+    "奋斗",
+    "梦想"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-s08",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "法律是成文的道德，道德是内心的法律。这句话是要强调（ ）",
+   "options": [
+    "法律和道德两种规范调节的领域相同",
+    "法律和道德两种规范的实现方式相同",
+    "法律和道德两种规范的实施载体相同",
+    "法律和道德都具有规范社会行为，维护社会秩序的作用"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-s09",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "法律和道德是维护社会秩序的两种基本手段，下列关于二者关系的说法中，正确的是（ ）",
+   "options": [
+    "法律是道德形成的基础，能够为道德规范的制定提供依据",
+    "凡是道德所反对和谴责的行为，必定是法律所制裁的行为",
+    "法律的调节更具有广泛性，能够渗透到道德不能调节的领域",
+    "凡是法律所禁止和制裁的行为，通常也是道德所反对和谴责的行为"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-s10",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "党的十八大以来，在奋进新时代的伟大实践中，习近平为核心的党中央团结带领全国各族人民，实现了第一个百年奋斗目标，在中华大地上（ ），历史性地解决了绝对贫困问题。",
+   "options": [
+    "全面建成小康社会",
+    "全面建成现代化国家",
+    "全面实现共同富裕",
+    "全面完成脱贫攻坚"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-m01",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "大学教育的目的是帮助学生处理好（ ）的关系。",
+   "options": [
+    "理想与现实",
+    "个人与集体",
+    "竞争与合作",
+    "权利与义务"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-m02",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "中国特色社会主义进入新时代，意味着（ ）。",
+   "options": [
+    "近代以来久经磨难的中华民族迎来了从站起来、富起来到强起来的伟大飞跃，迎来了实现中华民族伟大复兴的光明前景；",
+    "科学社会主义在二十一世纪的中国焕发出强大生机活力，在世界上高高举起了中国特色社会主义伟大旗帜；",
+    "中国特色社会主义道路、理论、制度、文化不断发展，拓展了发展中国家走向现代化的途径，给世界上那些既希望加快发展又希望保持自身独立性的国家和民族提供了全新选择，为解决人类问题贡献了中国智慧和中国方案。",
+    "决胜全面建成小康社会、进入全面建设社会主义现代化强国的时代"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-m03",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "关于新时代与青年的关系，表述正确的为（ ）。",
+   "options": [
+    "广大青年既拥有广阔发展空间，也承载着伟大时代使命",
+    "每一个青年都是社会主义建设者和接班人，必须要不辱时代使命，不负人民期望",
+    "这是最大的人生际遇，也是最大的人生考验",
+    "只要做好个人的本质工作，就是支持新时代"
+   ],
+   "answer": "ABC",
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-m04",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "“中国梦”的基本内涵是（ ）。",
+   "options": [
+    "国家富强",
+    "民族振兴",
+    "人民幸福",
+    "科技领先"
+   ],
+   "answer": "ABC",
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-m05",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "青年兴则国家兴，青年强则国家强。青年一代（ ），国家就有前途，民族就有希望。",
+   "options": [
+    "有理想",
+    "有本领",
+    "有能力",
+    "有担当"
+   ],
+   "answer": "ABD",
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-m06",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "大学阶段是（ ）形成的关键时期。",
+   "options": [
+    "世界观",
+    "人生观",
+    "价值观",
+    "婚恋观"
+   ],
+   "answer": "ABC",
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-m07",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "新时代意味着中国特色社会主义（ ）不断发展，拓展了发展中国家走向现代化的途径。",
+   "options": [
+    "道路",
+    "理论",
+    "制度",
+    "文化"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-m08",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "大学生要有作为中华儿女的骄傲和自豪，不断增强做中国人的志气、骨气、底气，树立正确的（ ）和远大的（ ）。",
+   "options": [
+    "政治方向",
+    "人生志向",
+    "价值取向",
+    "理想信念"
+   ],
+   "answer": "AB",
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-m09",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "做有理想有本领有担当的时代新人，必须具备良好的（ ）。",
+   "options": [
+    "思想道德素质",
+    "法治素养",
+    "政治素质",
+    "思想素质"
+   ],
+   "answer": "AB",
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-m10",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "“思想道德与法治”是一门融（ ）于一体的思想政治理论课。",
+   "options": [
+    "思想性",
+    "政治性",
+    "理论性",
+    "实践性"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-j01",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "知识就是道德。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-j02",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "大学阶段是世界观、人生观、价值观形成的关键时期。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-j03",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "中国特色社会主义进入了新时代，这是我国发展新的历史方位。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-j04",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "中国梦是历史的、现实的，也是未来的。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-j05",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "只要学生成绩好就能成为担当民族复兴大任的时代新人。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-j06",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "担大任就是要锤炼高尚品格，崇德修身，启润青春。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-j07",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "责任担当是决定人生价值的唯一砝码。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-j08",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "思想道德与法律共同服务于一定的经济基础。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-j09",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "坚持和发展中国特色社会主义只需要发挥思想道德的引领和教化作用。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-intro-j10",
+   "topic": "df-intro",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "有信念、有梦想、有奋斗、有奉献的人生才是有意义的人生。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s01",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "爱因斯坦说：“一个人对社会的价值，首先取决于他的感情、思想和行动对增进人类利益有多大作用，而不应看他取得什么。”这句话的意思是说，人生的价值首先在于（ ）",
+   "options": [
+    "奉献",
+    "索取",
+    "存在",
+    "享用"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s02",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "人生价值评价的根本尺度是( )",
+   "options": [
+    "掌握知识的多寡",
+    "拥有金钱的多少",
+    "个体的实践活动符合社会发展的客观规律并促进历史的进步",
+    "职位的高低"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s03",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "没有积极的人生态度，再崇高的人生目标也难以真正实现。积极进取的人生态度是( )",
+   "options": [
+    "得过且过，游戏人生",
+    "脚踏实地，敢为人先",
+    "狂妄自大，唯我独尊",
+    "玩事不恭，虚度光阴"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s04",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "下面说法错误的是( )",
+   "options": [
+    "人生价值是指社会他人对个体发展产生的作用",
+    "人生态度是指人们通过生活实践形成的对人生问题的一种稳定的心理倾向和精神状态",
+    "人生目的是指生活在一定历史条件下的人在人生实践中关于自身行为的根本指向和人生追求",
+    "人生观决定着人生道路的方向，也决定着人们行为选择的价值取向和用什么样的方式对待实际生活"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s05",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "以下哪一项是我们所提倡的高尚的人生目的( )",
+   "options": [
+    "“一切向钱看”的人生目的",
+    "为个人求权力、求享乐的人生目的",
+    "“平生无大志，但求足温饱”的人生目的",
+    "以天下为己任、服务人民、奉献社会的人生目的"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s06",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "个人与他人的关系，在本质上是下列哪项关系的表现形式( )",
+   "options": [
+    "社会利益关系",
+    "政治关系",
+    "相互利用关系",
+    "血缘关系"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s07",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "世界观、人生观、价值观的外延由小到大的排序是( )",
+   "options": [
+    "价值观、人生观、世界观",
+    "人生观、价值观、世界观",
+    "世界观、价值观、人生观",
+    "价值观、世界观、人生观"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s08",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在现实生活中，由于人们的立场和观点不同，对人活着的意义理解也不同，存在着各种不同的人生观。人生观是( )",
+   "options": [
+    "人类社会中人们之间的相互需要关系",
+    "人们对整个世界最根本的看法和观点的总和",
+    "人们关于人生目的、人生态度、人生价值等问题的总观点和总看法",
+    "人们对美好未来的向往和追求"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s09",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在我国现阶段，个人选择和确立人生目的，应当( )",
+   "options": [
+    "以利己为主又兼利他人",
+    "放弃个人的利益和追求",
+    "符合人民群众的根本利益",
+    "有利于个人私利的实现"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s10",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "人生观的核心是( )",
+   "options": [
+    "人生目的",
+    "人生价值",
+    "人生态度",
+    "人生理想"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s11",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "以下哪一句诗句表现了文天祥正确的生死观( )",
+   "options": [
+    "生当作人杰，死亦为鬼雄",
+    "人固有一死，或重于泰山，或轻于鸿毛",
+    "苟利国家生死以，岂因祸福避趋之",
+    "人生自古谁无死，留取丹心照汗青"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s12",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "世界观是人们对生活在其中的( )以及人与世界的关系的总体看法和根本观点。",
+   "options": [
+    "社会",
+    "环境",
+    "空间",
+    "世界"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s13",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "人生的目的是对( )这一人生根本问题的认识和回答。",
+   "options": [
+    "应该怎样渡过自己的人生",
+    "人为什么活着",
+    "人生有什么意义",
+    "如何创造人生价值"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s14",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "( )是个体的实践活动对社会、他人所具有的价值.",
+   "options": [
+    "人生的自我价值",
+    "人生的社会价值",
+    "价值尺度",
+    "价值标准"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s15",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "人固有一死,或重于泰山,或轻于鸿毛,说的是( )的问题。",
+   "options": [
+    "人生价值",
+    "人生目的",
+    "人生理想",
+    "人生态度"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s16",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "下面选项错误的是( )",
+   "options": [
+    "人的社会属性制约自然属性",
+    "人的本质是具体的和现实的",
+    "人的本质是固定不变的",
+    "人的社会属性归根结底是一切社会关系的产物"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s17",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "( )不是人生观的主要内容",
+   "options": [
+    "人生目的",
+    "人生态度",
+    "人生价值",
+    "人生信念"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s18",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "( )是错误的人生目的",
+   "options": [
+    "公私兼顾",
+    "先公后私",
+    "自私自利",
+    "大公无私"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s19",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "( )不是积极进取的人生态度",
+   "options": [
+    "人生当务实",
+    "人生须认真",
+    "人生应悲观",
+    "人生要进取"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s20",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "评价一个人人生价值的大小，主要看他（ ）",
+   "options": [
+    "对社会的责任和贡献",
+    "从社会上获得的尊重和满足",
+    "是否选择了正确的人生价值目标",
+    "从事创造性实践活动的思想动机"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s21",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "“人的本质不是单个人所固有的抽象物，在其现实性上，它是一切社会关系的总和。”这句话说明（ ）",
+   "options": [
+    "自然属性是人的本质属性",
+    "社会属性是人的本质属性",
+    "自然属性和社会属性都是人的本质属性",
+    "自然属性和社会属性都不是人的本质属性"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s22",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "以下表述错误的是( )",
+   "options": [
+    "不要拘泥于个人利益的得失",
+    "得则快乐失则痛苦",
+    "不要满足于一时的得",
+    "不要惧怕一时的失"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s23",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "以下对生与死的看法中错误的是（ ）",
+   "options": [
+    "生与死是贯穿人生始终的一对基本矛盾",
+    "人的生命是有限的，生命的价值也是有限的",
+    "如何认识、对待生与死，体现了一个人人生境界的高低",
+    "我们无法增加生命的长度，但却能追求生命应有的高度"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s24",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "以下表述错误的是( )",
+   "options": [
+    "顺境和逆境是辩证统一的",
+    "在一定条件下可以相互转化",
+    "顺境时安于现状，逆境时自暴自弃",
+    "顺境时居安思危，逆境时乐观向上"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s25",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "以下观点错误的是( )",
+   "options": [
+    "荣辱观是一定社会思想道德原则和规范的体现和表达",
+    "荣辱是一对基本道德范畴",
+    "荣辱观对个人的思想行为不一定具有动力、导向和调节作用",
+    "荣辱观是人们对荣辱问题的根本看法和态度"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s26",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "( )不是错误的人生观",
+   "options": [
+    "服务人民奉献社会的人生观",
+    "拜金主义人生观",
+    "享乐主义人生观",
+    "极端个人主义人生观"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s27",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "以下说法正确的是( )",
+   "options": [
+    "应当依靠自己的劳动创造财富，合理合法获取金钱",
+    "人应当是金钱的奴隶，而不是金钱的主人",
+    "只要能够获取金钱，不必在意获取金钱的手段和途径",
+    "金钱是万能的"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s28",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "以下说法错误的是( )",
+   "options": [
+    "享乐主义是一种把享乐作为人生目的，主张人生就在于满足感官的需求与快乐的思想观念",
+    "健康有益的、适度的物质生活和文化生活，是人的正当需要，也有利于促进经济社会的发展",
+    "把享乐尤其是感官的享乐变成人生的唯一目的，作为一种“主义”去诠释人生的根本意义，是对人的需要的一种正确理解",
+    "一些大学生用父母辛苦劳作挣来的血汗钱追逐名牌和奢侈品，在消费上超出自己的承受能力，有的甚至因此负债累累。这些错误的观念和行为，危害大学生的健康成长"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s29",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "俗话说：“三百六十行，行行出状元”。上述俗话主要说明 （ ）",
+   "options": [
+    "人生的价值终究要通过自己所从事的事业展现出来",
+    "人的创造力的形成和培养需要一定的社会条件",
+    "要正确对待学习和工作中的成功和失败",
+    "要正确处理个人活动和社会发展的关系"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-s30",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "有的人身处逆境而百折不挠，有的人在顺境中却长吁短叹，有的人笑对人生，有的人看破红尘,，这些都是( ) 的表现。",
+   "options": [
+    "人生目的",
+    "人生态度",
+    "人生理想",
+    "人生信念"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-m01",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "人生观主要是通过( )体现出来的",
+   "options": [
+    "人生目的",
+    "人生态度",
+    "人生价值",
+    "人生信念"
+   ],
+   "answer": "ABC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-m02",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "在人生旅途中，既可能遇到顺境，也可能遇到逆境。对待顺境的正确态度是( )",
+   "options": [
+    "麻痹大意，得意忘形",
+    "居安思危，自制自励",
+    "怨无尤人，自暴自弃",
+    "顺势而上，乘风而勇"
+   ],
+   "answer": "BD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-m03",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "下列选项中,属于科学人生观的做人标准的有( )",
+   "options": [
+    "做一个视金钱如神物、圣物、崇拜金钱，一切向钱看的人",
+    "做一个为蝇头小利而活着的人",
+    "做一个为子孙后代造福的具有高尚道德品质的人",
+    "做一个为人民幸福、社会发展、国家兴旺作出贡献的人"
+   ],
+   "answer": "CD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-m04",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "马克思关于人的本质的科学界定有( )",
+   "options": [
+    "人的本质不是单个人所固有的抽象物",
+    "人的本质在其现实性上，是一切社会关系的总和",
+    "人的本质在其现实性上，不是一切社会关系的总和",
+    "人的本质是单个人所固有的抽象物"
+   ],
+   "answer": "AB",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-m05",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "端正人生态度应该（ ）",
+   "options": [
+    "认真务实",
+    "享受人生",
+    "乐观进取",
+    "怀疑批判"
+   ],
+   "answer": "AC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-m06",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "( )是人生价值的实现条件",
+   "options": [
+    "社会客观条件",
+    "个体自身条件",
+    "自然条件",
+    "家庭条件"
+   ],
+   "answer": "AB",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-m07",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "以下( )是正确的苦乐观",
+   "options": [
+    "苦与乐既对立又统一",
+    "把握苦与乐的辩证关系，努力做迎难而上、艰苦奋斗的开拓者",
+    "在一定条件下可以相互转化",
+    "真正的快乐往往由奋斗的艰苦转化而来"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-m08",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "人生观是人们对人生目的和人生意义的根本看法和态度。下列选项属于人生观范畴的有( )",
+   "options": [
+    "人为什么活着",
+    "怎样生活才有价值",
+    "如何对待人生道路上的困难和矛盾",
+    "人类社会的发展规律是什么"
+   ],
+   "answer": "ABC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-m09",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "当代大学生承担新时代赋予的历史责任，应当（ ）",
+   "options": [
+    "与历史同向",
+    "与祖国同行",
+    "与人民同在",
+    "与时代同进步"
+   ],
+   "answer": "ABC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-m10",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "“苟利国家生死以，岂因祸福避趋之”民族英雄林则徐的这句诗体现的人生价值观是（ ）",
+   "options": [
+    "人生的价值在于对社会的贡献",
+    "有价值的人生不应考虑个人利益",
+    "对社会的贡献大小决定了人生价值的高低",
+    "个人对社会的贡献以社会对个人的尊重为基础"
+   ],
+   "answer": "AC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-j01",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "人生价值是对“人为什么活着”这一人生根本问题的认识和回答，在人生实践中具有重要的作用。( )",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-j02",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "人生价值是人生观的核心。( )",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-j03",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在任何社会，个人利益与社会利益在根本上都是矛盾的。( )",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-j04",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "辩证看待人生矛盾应正确看待得与失、苦与乐、顺与逆、生与死、荣与辱。( )",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-j05",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "世界观决定人生观，有什么样的世界观，就会有什么样的人生观。( )",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-j06",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "人生价值评价的根本尺度是看一个人的实践活动是否符合社会发展的客观规律，是否促进了历史的进步。( )",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-j07",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "人生目的决定着人们对待实际生活的基本态度和人生价值的评判标准，人生态度影响着人们对人生目的的持守和人生价值的实现，人生价值制约着人生目的和人生态度的选择。( )",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-j08",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "反对错误的人生观就是要反对拜金主义、享乐主义和极端个人主义等错误的人生观。( )",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-j09",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "实现人生价值主要从自身条件出发，与社会客观条件无关。( )",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch1-j10",
+   "topic": "df-ch1",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "青年只有自觉将人生目标同国家和民族的前途命运紧紧联系在一起才能最大限度地实现人生价值。( )",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s01",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是人们在实践中形成的、有实现可能性的、对未来社会和自身发展目标的向往与追求，是人们的世界观、人生观和价值观在奋斗目标上的集中体现。",
+   "options": [
+    "理想",
+    "志向",
+    "信念",
+    "信仰"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s02",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "理想的（ ），不仅体现为它受时代条件的制约，而且体现为它随着时代的发展而发展。",
+   "options": [
+    "超越性",
+    "实践性",
+    "时代性",
+    "多样性"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s03",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是中国特色社会主义最本质的特征。",
+   "options": [
+    "改革开放",
+    "依法治国",
+    "中国共产党的领导",
+    "人民当家作主"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s04",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是实现社会主义现代化、指引中国人民创造自己美好生活的必由之路。",
+   "options": [
+    "和平发展道路",
+    "中国特色社会主义道路",
+    "社会主义道路",
+    "共产主义道路"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s05",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是改革开放以来党的全部理论和实践的主题，是党和人民历尽千辛万苦、付出巨大代价取得的根本成就。",
+   "options": [
+    "科学社会主义",
+    "马克思主义",
+    "中国特色社会主义",
+    "共产主义"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s06",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "中国共产党之所以叫共产党，就是因为它从成立之日起就把（ ）确立为远大理想。",
+   "options": [
+    "社会主义",
+    "中国特色社会主义",
+    "共产主义",
+    "马克思主义"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s07",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是党和人民事业不断发展的参天大树之根本，是党和人民不断奋进的万里长河之泉源。",
+   "options": [
+    "社会主义",
+    "中国特色社会主义",
+    "共产主义",
+    "马克思主义"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s08",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是指导党和人民沿着中国特色社会主义道路实现中华民族伟大复兴的正确理论，是立于时代前沿、与时俱进的科学理论。",
+   "options": [
+    "马克思主义理论",
+    "中国特色社会主义理论体系",
+    "习近平新时代中国特色社会主义思想",
+    "马克思主义中国化理论体系"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s09",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "个人理想与社会理想的关系实质上是（ ）关系在理想层面的反映。",
+   "options": [
+    "公民与国家",
+    "公民与社会",
+    "个人与社会",
+    "个人与集体"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s10",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "加强思想修养、提高精神境界，必须牢牢把握理想信念这个（ ）。",
+   "options": [
+    "基础",
+    "本质",
+    "核心",
+    "关键"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s11",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）具有与时俱进的理论品格和持久生命力。",
+   "options": [
+    "社会主义",
+    "马克思主义",
+    "共产主义",
+    "中国特色社会主义"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s12",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是人们在一定的认识基础上确立的对某种思想或事物坚信不疑并身体力行的精神状态。",
+   "options": [
+    "信仰",
+    "意志",
+    "信念",
+    "理想"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s13",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是衡量一个人精神境界高下的重要标尺。",
+   "options": [
+    "道德品质",
+    "理想信念",
+    "政治信仰",
+    "修养品性"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s14",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "理想与现实本来是一对矛盾，它们是对立统一的关系。其中，统一性表现在（ ）。",
+   "options": [
+    "理想是主观的，现实是客观的",
+    "理想是未来的，现实是当下的",
+    "理想是完美的，现实是有缺陷的",
+    "理想来源于现实，现实中孕育着理想"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s15",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "个人理想的实现，必须以（ ）的实现为前提和基础。",
+   "options": [
+    "社会理想",
+    "社会主义理想",
+    "共产主义理想",
+    "共同理想"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s16",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是现实运动和长远目标相统一的过程。",
+   "options": [
+    "马克思主义",
+    "共产主义",
+    "社会主义",
+    "中国特色社会主义"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s17",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是最高层次的信念，具有最大的统摄力。",
+   "options": [
+    "志向",
+    "信仰",
+    "理想",
+    "意志"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-s18",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "马克思主义诞生于19世纪中叶，但并没有停留在19世纪。马克思一再告诫人们，马克思主义理论不是教条，而是行动指南，必须随着实践的变化而发展。这表明马克思主义是（ ）。",
+   "options": [
+    "科学的理论",
+    "人民的理论",
+    "实践的理论",
+    "不断发展的开放的理论"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-m01",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "历史和现实都告诉我们，只有（ ）。",
+   "options": [
+    "中国特色社会主义才能救中国",
+    "社会主义才能救中国",
+    "社会主义才能发展中国",
+    "中国特色社会主义才能发展中国"
+   ],
+   "answer": "BD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-m02",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "信念是（ ）的有机统一体，为人们矢志不渝、百折不挠地追求理想目标提供了强大的精神动力。",
+   "options": [
+    "认知",
+    "情感",
+    "道德",
+    "意志"
+   ],
+   "answer": "ABD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-m03",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "理想具有（ ）。",
+   "options": [
+    "超越性",
+    "实践性",
+    "可能性",
+    "时代性"
+   ],
+   "answer": "ABD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-m04",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "当一个人抱有坚定的信念时，他就会全身心投入到为实现目标而努力奋斗的事业中去，（ ）。",
+   "options": [
+    "行为上坚定不移",
+    "态度上充满热情",
+    "情绪上的积极强烈",
+    "精神上高度集中"
+   ],
+   "answer": "ABD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-m05",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "中国特色社会主义制度是当代中国发展进步的根本制度保障，是具有（ ）的先进制度。",
+   "options": [
+    "强大自我完善能力",
+    "鲜明中国特色",
+    "明显制度优势",
+    "充满生机活力"
+   ],
+   "answer": "ABC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-m06",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "信念具有（ ）。",
+   "options": [
+    "多样性",
+    "超越性",
+    "执着性",
+    "实践性"
+   ],
+   "answer": "AC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-m07",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "中国共产党自诞生之日起，就把（ ）作为自己的初心和使命，并团结带领全国各族人民不懈奋斗，战胜各种艰难险阻，不断取得革命、建设、改革的伟大胜利。",
+   "options": [
+    "为中华民族谋复兴",
+    "全心全意为人民服务",
+    "为中国人民谋幸福",
+    "实现中华民族伟大复兴的中国梦"
+   ],
+   "answer": "AC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-m08",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "高尔基曾说：“理想，能给天下不幸者带以快乐。”理想是多方面和多类型的，从主体上可以划分为（ ）。",
+   "options": [
+    "个人理想",
+    "道德理想",
+    "生活理想",
+    "社会理想"
+   ],
+   "answer": "AD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-m09",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "改革开放以来我们取得一切成绩和进步的根本原因，归结起来就是（ ）。",
+   "options": [
+    "开辟了中国特色社会主义道路",
+    "形成了中国特色社会主义理论体系",
+    "发展了中国特色社会主义文化",
+    "确立了中国特色社会主义制度"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-m10",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "理想的实现是一个过程，具有（ ）。",
+   "options": [
+    "艰巨性",
+    "曲折性",
+    "复杂性",
+    "长期性"
+   ],
+   "answer": "ABD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-m11",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "共产主义社会是（ ）。",
+   "options": [
+    "物质财富极大丰富",
+    "实现按需分配",
+    "人的精神境界极大提高",
+    "每个人自由而全面发展的社会"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-m12",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "实践证明，马克思主义只要（ ），就能焕发出强大的生命力、创造力和感召力。",
+   "options": [
+    "同社会未来发展相契合",
+    "同中国具体实际相结合",
+    "同中华优秀传统文化相结合",
+    "同人民群众命运相结合"
+   ],
+   "answer": "BC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-m13",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "在信念体系中，（ ）。",
+   "options": [
+    "高层次的信念决定低层次的信念",
+    "低层次的信念决定高层次的信念",
+    "高层次的信念服从低层次的信念",
+    "低层次的信念服从高层次的信念"
+   ],
+   "answer": "AD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-m14",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "在实现中国梦的实践中放飞青春梦想，大学生要做到（ ）。",
+   "options": [
+    "立鸿鹄志，做奋斗者",
+    "立志做大官、居高位",
+    "心怀“国之大者”，敢于担当",
+    "自觉躬身实践，知行合一"
+   ],
+   "answer": "ACD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-m15",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "在伦敦海格特公墓的马克思墓碑上，镌刻着马克思的一句名言：“哲学家们只是用不同的方式解释世界，而问题在于改变世界。”这鲜明地表明了（ ）。",
+   "options": [
+    "马克思主义对哲学家的基本要求",
+    "马克思主义重视实践",
+    "哲学家的基本特点",
+    "以改造世界为己任的基本特征"
+   ],
+   "answer": "BD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-j01",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "信仰是人的精神世界的核心，是人精神上的“钙”。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-j02",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "理想信念是人类特有的精神现象。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-j03",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "信念一旦形成，就不会轻易改变。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-j04",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "信仰有盲目和科学之分。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-j05",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "理想是信念所指的对象，信念则是理想实现的保障。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-j06",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "理想指引方向，信念决定成败。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-j07",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "奋斗目标是人的思想和行为的定向器。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-j08",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "缪想是衡量一个人精神境界高下的重要标尺（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-j09",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "马克思主义作为我们立党立国的指导思想，是近代以来中国历史发展的必然结果，是中国人民长期探索的历史选择。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch2-j10",
+   "topic": "df-ch2",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "艰苦奋斗是老一辈的事情，当代人不需要艰苦奋斗。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s01",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在中国传统文化中，“不义而富且贵，于我如浮云”，“一箪食，一瓢饮，在陋巷，人不堪其忧，回也不改其乐”体现了古代思想家们的（ ）观点。",
+   "options": [
+    "重视并崇尚物质生活",
+    "重视并崇尚精神生活",
+    "重视物质生活并崇尚精神生活",
+    "重视精神生活并崇尚物质生活"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s02",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "兴国强国之魂是（ ）。",
+   "options": [
+    "爱国主义",
+    "人类精神",
+    "社会主义精神",
+    "中国精神"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s03",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "民族精神的核心是（ ）。",
+   "options": [
+    "爱国主义",
+    "爱人类",
+    "爱社会主义",
+    "爱自我"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s04",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "时代精神的核心是（ ）。",
+   "options": [
+    "爱国主义",
+    "祖国统一",
+    "社会主义",
+    "改革创新"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s05",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在中华民族5000多年绵延发展的历史长河中，（ ）始终是激励我国各族人民自强不息的强大力量。",
+   "options": [
+    "国际主义",
+    "社会主义",
+    "爱国主义",
+    "改革创新"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s06",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "万里长城、都江堰、大运河、故宫等伟大工程体现了中国人民的（ ）。",
+   "options": [
+    "伟大创造精神",
+    "伟大奋斗精神",
+    "伟大团结精神",
+    "伟大梦想精神"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s07",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "始终是鞭策我们在改革开放中与时俱进的精神力量是（ ）。",
+   "options": [
+    "国际主义",
+    "社会主义",
+    "爱国主义",
+    "改革创新"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s08",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是一个民族在长期共同生活和社会实践中形成的，为本民族大多数成员所认同的价值取向、思维方式、道德规范、精神气质的总和。",
+   "options": [
+    "民族情结",
+    "民族意识",
+    "民族精神",
+    "时代精神"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s09",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是一个国家和民族在新的历史条件下形成和发展的，体现民族特质并顺应时代潮流的思想观念、行为方式、价值取向、精神风貌和社会风尚的总和。",
+   "options": [
+    "时代精神",
+    "民族精神",
+    "时代价值",
+    "时代观念"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s10",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "“雕刻火药的大国工匠”徐立平、“当代愚公”黄大发、无私奉献的县委书记廖俊波等一系列时代楷模，生动地展示了当代中国的（ ）",
+   "options": [
+    "中国精神",
+    "民族精神",
+    "时代精神",
+    "进取精神"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s11",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）体现了人民群众对自己祖国的深厚感情，揭示了个人对祖国的依存关系，是人们对自己家园以及民族和文化的归属感、认同感、尊严感与荣誉感的统一。",
+   "options": [
+    "军国主义",
+    "法西斯主义",
+    "大国沙文主义",
+    "爱国主义"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s12",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "“保我国土”、“爱我家乡”就是（ ）。",
+   "options": [
+    "爱祖国的大好河山",
+    "爱自己的骨肉同胞",
+    "爱祖国的灿烂文化",
+    "爱社会主义"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s13",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "爱自己的骨肉同胞，最主要是培养对（ ）的深厚感情。",
+   "options": [
+    "亲人",
+    "亲属",
+    "人民群众",
+    "朋友"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s14",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "新时代爱国主义我们首要坚持爱国爱党爱（ ）相统一。",
+   "options": [
+    "人民",
+    "民族",
+    "社会主义",
+    "共产主义"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s15",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在不同历史条件下所形成的爱国主义具有不同的内涵和特点。这说明（ ）",
+   "options": [
+    "爱国主义是永恒不变的",
+    "爱国主义是历史的、现实的",
+    "爱国主义是民族主义",
+    "爱国主义是军国主义"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s16",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在新民主主义革命时期，爱国主义主要表现为（ ）。",
+   "options": [
+    "致力于推翻帝国主义、封建主义和官僚资本主义的反动统治",
+    "农业救国",
+    "教育救国",
+    "民主救国"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s17",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在社会主义革命、建设、改革年代，爱国主义主要表现为（ ）。",
+   "options": [
+    "致力于推翻帝国主义、封建主义和官僚资本主义的反动统治",
+    "建立和巩固社会主义基本制度，为实现中华民族富起来而奋斗",
+    "教育救国",
+    "民主救国"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s18",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在中国特色社会主义新时代，爱国主义主要表现为（ ）。",
+   "options": [
+    "致力于推翻帝国主义、封建主义和官僚资本主义的反动统治",
+    "建立和巩固社会主义基本制度，为实现中华民族富起来而奋斗",
+    "为实现中华民族强起来而奋斗",
+    "教育救国"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s19",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "下列关于爱国主义的说法，错误的是（ ）。",
+   "options": [
+    "爱国主义是一种简单的、自发的情感表达",
+    "爱国主义是一项政治原则",
+    "爱国主义是一项道德要求",
+    "爱国主义是一项法律规范"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s20",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是中国特色社会主义事业的坚强领导核心。",
+   "options": [
+    "全国人民代表大会",
+    "中国政府",
+    "中国共产党",
+    "民族统一战线"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s21",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "最符合包括台湾同胞在内的中华民族的根本利益的统一路径是（ ）。",
+   "options": [
+    "武力统一",
+    "武力与和平相结合",
+    "维持现状",
+    "和平统一"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s22",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "两岸双方应始终坚持（ ）的共同立场，在巩固和维护一个中国框架这一原则问题上形成更为清晰的共同认知，并在此基础上求同存异。",
+   "options": [
+    "一中一台",
+    "台独",
+    "两个中国",
+    "九二共识"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s23",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是解决台湾问题的基本方针，也是实现国家统一的最佳方式。",
+   "options": [
+    "“和平统一、一国两制”",
+    "“武装对抗、一中一台”",
+    "寻求国际社会解决",
+    "联合国倡导的自由原则"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s24",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）一般是指一个国家不受内部和外部的威胁、破坏而保持稳定有序的状态。",
+   "options": [
+    "国家安全",
+    "社会秩序",
+    "国家稳定",
+    "维稳秩序"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s25",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "总体国家安全观，以（ ）为宗旨，以政治安全为根本，以经济安全为基础，以军事、文化、社会安全为保障，以促进国际安全为依托，走出一条中国特色国家安全道路。",
+   "options": [
+    "人民安全",
+    "政治安全",
+    "经济安全",
+    "军事、文化、社会安全"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s26",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "我国的国防是（ ）的国防。",
+   "options": [
+    "全民",
+    "军队",
+    "政府",
+    "个人"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s27",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "当代中国最突出、最鲜明的特点是（ ）。",
+   "options": [
+    "重精神",
+    "一国两制",
+    "改革创新",
+    "民族团结"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s28",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "实施创新驱动发展战略，最根本的是要增强（ ），最紧迫的是要破除体制机制障碍，最大限度地解放和激发科技作为第一生产力所蕴含的巨大潜能。",
+   "options": [
+    "思维创新能力",
+    "体制创新能力",
+    "自主创新能力",
+    "科技创新能力"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s29",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "“铁肩担道义，妙手著文章” 是（ ）的警语。",
+   "options": [
+    "李大钊",
+    "陈独秀",
+    "毛泽东",
+    "鲁迅"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s30",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "2005年3月14日第十届全国人民代表大会第三次会议通过的一部关于台湾海峡两岸关系的法律是（ ）。",
+   "options": [
+    "《国家安全法》",
+    "《国防法》",
+    "《反间谍法》",
+    "《反分裂国家法》"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-s31",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "台海和平的现实最大威胁是（ ）。",
+   "options": [
+    "“台独”分裂势力及其分裂活动",
+    "台湾政体",
+    "台湾文化",
+    "台湾意识"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-m01",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "在现阶段，爱国主义的基本内涵主要表现为（ ）。",
+   "options": [
+    "爱祖国的大好河山",
+    "爱自己的骨肉同胞",
+    "爱祖国的灿烂文化",
+    "爱自己的国家"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-m02",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "新时代的爱国主义的基本要求是：（ ）。",
+   "options": [
+    "坚持爱国爱党爱社会主义相统一",
+    "维护祖国统一和民族团结",
+    "尊重和传承中华民族历史文化",
+    "坚持立足中国又面向世界"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-m03",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "实现中华民族伟大复兴的中国梦，必须弘扬中国精神，这就是（ ）。",
+   "options": [
+    "伟大创造精神",
+    "伟大奋斗精神",
+    "伟大团结精神",
+    "伟大梦想精神"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-m04",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "中国共产党是中国精神的（ ）。",
+   "options": [
+    "创造者",
+    "继承者",
+    "弘扬者",
+    "颠覆者"
+   ],
+   "answer": "BC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-m05",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "大力弘扬中国精神，培育中华民族共同的精神家园，需要（ ）。",
+   "options": [
+    "大力弘扬传统文化",
+    "凝聚民族复兴的磅礴伟力",
+    "弘扬以爱国主义为核心的民族精神",
+    "弘扬以改革创新为核心的时代精神"
+   ],
+   "answer": "BCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-m06",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "下列有关时代精神与民族精神关系的说法正确的是（ ）。",
+   "options": [
+    "时代精神与民族精神是中国精神的重要组成部分",
+    "时代精神与民族精神紧密相连，都是一个民族赖以生存发展的精神支撑",
+    "一切民族精神都曾经是一定历史阶段中带动潮流、引领风尚、推动社会发展的时代精神",
+    "一切时代精神都将随着历史的变迁逐步融入民族精神之中"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-m07",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "中国精神是凝聚民族复兴的磅礴伟力，主要指中国精神是（ ）。",
+   "options": [
+    "凝聚中国力量的精神纽带",
+    "激发创新创造的精神动力",
+    "推进复兴伟业的精神支柱",
+    "兴国强国之魂"
+   ],
+   "answer": "ABC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-m08",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "如何做一个忠诚的爱国者，下列说法正确的是（ ）。",
+   "options": [
+    "爱国既需要情感的基础，也需要理性的认识，更需要实际的行动",
+    "爱国不是简单的情感表达，应当是一种理性的行为，要讲原则、守法律，以合理合法的方式来进行",
+    "只有把国家的安全、荣誉和利益放在高于一切的地位，始终做到爱国的深厚情感、理性认识和实际行动相一致",
+    "与祖国同呼吸、共命运"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-m09",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "当代大学生增强改革创新的能力本领需要做到（ ）。",
+   "options": [
+    "夯实创新基础",
+    "培养创新思维",
+    "投身改革创新实践",
+    "增强创新信心"
+   ],
+   "answer": "ABC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-m10",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "维护国家主权和领土完整、实现祖国完全统一，应该（ ）",
+   "options": [
+    "坚持一个中国原则",
+    "推进两岸交流合作",
+    "促进两岸同胞团结奋斗",
+    "统则强、分必乱。"
+   ],
+   "answer": "ABC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-j01",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "中华民族崇尚精神的优秀传统，首先表现为对物质生活与精神生活相互关系的独到理解上。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-j02",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "不同历史时期的爱国主义在内涵和表现方式上有所不同，所以其在本质上也是不同的。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-j03",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在当今世界，只要国家足够强大，就能够独自应对人类面临的各种挑战。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-j04",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "改革创新只需要从经济上完成就可以了。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-j05",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "实现中华民族伟大复兴的中国梦，是当代中国爱国主义的鲜明主题。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-j06",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在当代中国，爱国主义的本质就是坚持爱国、爱党和爱社会主义的统一。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-j07",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "爱国主义是一种简单的情感表达。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-j08",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "坚持总体国家安全观，要以经济安全为根本。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-j09",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "改革创新是当代中国最突出、最鲜明的特点。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch3-j10",
+   "topic": "df-ch3",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "改革创新是我国赢得未来的必然要求。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-s01",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）承载着一个民族、一个国家的精神追求，体现着一个社会评判是非曲直的价值标准。",
+   "options": [
+    "社会主义核心价值观",
+    "核心价值观",
+    "社会主义荣辱观",
+    "中华民族伟大复兴的中国梦"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-s02",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是社会主义核心价值观的“底色”。",
+   "options": [
+    "马克思主义",
+    "社会主义",
+    "民族性",
+    "开放性"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-s03",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "培育和弘扬社会主义核心价值观，必须从（ ）中汲取丰富营养。",
+   "options": [
+    "中华优秀传统文化",
+    "马克思主义理论",
+    "中华民族传统美德",
+    "中国特色社会主义理想信念"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-s04",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是涵养社会主义核心价值观的重要源泉。",
+   "options": [
+    "中华优秀传统文化",
+    "马克思主义理论",
+    "中华民族传统美德",
+    "中国特色社会主义理想信念"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-s05",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是对待生产劳动和人类生存的一种根本价值态度。",
+   "options": [
+    "爱国",
+    "诚信",
+    "敬业",
+    "友善"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-s06",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是社会主义核心价值观的根本特性。",
+   "options": [
+    "先进性",
+    "人民性",
+    "真实性",
+    "实践性"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-s07",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）反映了人们对美好社会的期望和憧憬，是衡量现代社会是否高度发展、充满活力、和谐有序的重要标志。",
+   "options": [
+    "富强、民主、文明、和谐",
+    "爱国、敬业、诚信、友善",
+    "爱岗、敬业、公平、正义",
+    "自由、平等、公正、法治"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-s08",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "社会主义核心价值观之所以彰显出强大的生命力、吸引力和感召力，正因其深深地扎根于（ ）的生动实践之中。",
+   "options": [
+    "中国特色社会主义经济建设",
+    "中国特色社会主义政治建设",
+    "中国特色社会主义建设",
+    "中国特色社会主义文化建设"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-s09",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "深深地根植于（ ），是社会主义核心价值观历史底蕴的集中体现。",
+   "options": [
+    "社会主义先进文化",
+    "大众文化",
+    "中华优秀传统文化",
+    "中国特色社会主义文化"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-s10",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）以无可辩驳的事实生动展示着社会主义核心价值观的生机活力。",
+   "options": [
+    "中国特色社会主义经济建设",
+    "中国特色社会主义政治建设",
+    "中国特色社会主义建设",
+    "中国特色社会主义文化建设"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-s11",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是文化软实力的灵魂、文化软实力建设的重点。",
+   "options": [
+    "核心价值观",
+    "民族精神",
+    "文化承载力",
+    "中华优秀传统文化"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-s12",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "蔡元培曾经说过：“若无德，则虽体魄智力发达，适足助其为恶。”道德之于个人、之于社会，都具有基础性意义，做人做事第一位的是（ ）。",
+   "options": [
+    "崇德修身",
+    "志存高远",
+    "明辨是非",
+    "自强自立"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-s13",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是我们党执政的最深厚的基础和最大底气。",
+   "options": [
+    "发展",
+    "制度",
+    "人民",
+    "共同富裕"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-s14",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是人类社会进步的标尺，是社会主义制度的本质要求。",
+   "options": [
+    "公正",
+    "友善",
+    "爱国",
+    "敬业"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-s15",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "有人说：“圣人是肯做工夫的庸人，庸人是不肯做工夫的圣人。”这句话表达做人做事要（ ）。",
+   "options": [
+    "笃实",
+    "修德",
+    "诚信",
+    "爱国"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-m01",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "社会主义核心价值观（ ）。",
+   "options": [
+    "集中体现了社会主义的本质属性",
+    "反映着我国社会主义基本制度的本质要求",
+    "渗透于经济、政治、文化、社会、生态建设的各个方面",
+    "是我国社会主义制度的内在精神之魂"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-m02",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "社会主义核心价值观和社会主义核心价值体系，两者是（ ）的。",
+   "options": [
+    "互为依存",
+    "互不相关",
+    "紧密联系",
+    "相辅相成"
+   ],
+   "answer": "ACD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-m03",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "一个国家的文化软实力，从根本上说，取决于其核心价值观的（ ）。",
+   "options": [
+    "生命力",
+    "凝聚力",
+    "战斗力",
+    "感召力"
+   ],
+   "answer": "ABD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-m04",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "（ ）是中国共产党人的初心和使命，也是我们党领导现代化建设的出发点和落脚点。",
+   "options": [
+    "为人民谋幸福",
+    "为人民谋和谐",
+    "为中华民族谋团结",
+    "为中华民族谋复兴"
+   ],
+   "answer": "AD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-m05",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "社会主义核心价值观把涉及国家、社会、公民的价值要求融为一体，是对我们要（ ）等重大问题的深刻解答。",
+   "options": [
+    "建设什么样的社会",
+    "建设什么样的国家",
+    "培育什么样的公民",
+    "建设什么样的政府"
+   ],
+   "answer": "ABC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-m06",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "大学生要坚持由易到难、由近及远，从现在做起，从自己做起……为实现（ ）中国梦凝聚强大的青春能量。",
+   "options": [
+    "社会进步",
+    "国家富强",
+    "民族振兴",
+    "人民幸福"
+   ],
+   "answer": "BCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-m07",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "坚定的核心价值观自信，是中国特色社会主义（ ）的价值内核。",
+   "options": [
+    "道路自信",
+    "理论自信",
+    "制度自信",
+    "文化自信"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-m08",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "马克思主义提出，生产力高度发展和生产资料公有制的基础上，建立真正实现人人平等的公平正义的社会，是迄今为止人类（ ）的价值追求。",
+   "options": [
+    "最先进",
+    "最广泛",
+    "最革命",
+    "最突出"
+   ],
+   "answer": "AB",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-m09",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "社会主义核心价值体系主要包括马克思主义指导思想、（ ）。",
+   "options": [
+    "以爱国主义为核心的民族精神",
+    "以改革创新为核心的时代精神",
+    "社会主义荣辱观",
+    "中国特色社会主义共同理想"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-m10",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "全过程人民民主实现了（ ）",
+   "options": [
+    "过程民主和成果民主的统一",
+    "程序民主和实质民主的统一",
+    "直接民主和间接民主的统一",
+    "人民民主和国家意志的统一"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j01",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "社会主义核心价值观是中国精神的集中体现。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j02",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "社会主义核心价值观属于共同价值观。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j03",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "价值观包含在人生观之中。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j04",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "核心价值观既是个人的德，也是社会的德、国家的德。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j05",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "价值观具有普适性。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j06",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "价值观反映社会性质。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j07",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "社会主义核心价值观把涉及世界、国家、社会、公民的价值要求融为一体。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j08",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "和谐是中华文明的核心价值理念。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j09",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "全过程人民民主是全链条、全方位、全覆盖、全世界的民主。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j10",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "人类命运共同体理念是和谐价值理念的应有之义。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j11",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "与西方一样，社会主义核心价值观的“公正”也体现了程序公正。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j12",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "社会主义核心价值观倡导的法治理念就是坚持依法治国。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j13",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "诚信是一个人的立身之本。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j14",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "市场经济不仅是法治经济，更是信用经济。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j15",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "友善就是对亲朋好友抱有善意。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j16",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "社会主义核心价值观倡导的价值理念在中国已经实现。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j17",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "社会主义核心价值观式反映全国各族人民共同认同的价值观的“最大公约数”。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j18",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "社会主义核心价值观吸纳了世界文明的有益成果。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j19",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "西方宣扬的“普世价值”在理论上和实践上，都具有虚伪性。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch4-j20",
+   "topic": "df-ch4",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "西方宣扬的“普世价值”其实就是全人类的共同价值。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s01",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "道德是人们行为规范的总和，它的评价方式是（ ）。",
+   "options": [
+    "善恶",
+    "是非",
+    "正误",
+    "荣耻"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s02",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "道德属于上层建筑的范畴,是一种特殊的( )。",
+   "options": [
+    "社会意识形态",
+    "风俗习惯",
+    "心理现象",
+    "政治现象"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s03",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "道德是人类社会特有的现象，道德起源的首要前提是（ ）。",
+   "options": [
+    "劳动",
+    "社会关系",
+    "人的自我意识",
+    "人的情感"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s04",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "道德的产生不是偶然的社会现象，道德赖以产生的客观条件是（ ）。",
+   "options": [
+    "个人意志的出现",
+    "社会关系的形成",
+    "人类自我意识的发展",
+    "风俗习惯的产生"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s05",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "道德是人类在社会生产实践中产生的，从主观条件上看，道德产生的主观条件是（ ）。",
+   "options": [
+    "个人利益与集体利益的冲突",
+    "社会关系的形成",
+    "人类自我意识的形成和发展",
+    "社会分工的出现"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s06",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "人类社会需要道德，也产生和发展了道德。关于道德起源，正确的观点是（ ）。",
+   "options": [
+    "道德起源于人心中的情感和欲望",
+    "道德是动物合群感和社会本能的简单延续",
+    "道德起源于人先天具有的某种良知和善良意志",
+    "道德产生于人类的历史发展和人们的社会实践中"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s07",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "道德建设的核心体现并决定着道德建设的根本性质和发展方向，规定着道德领域的种种道德现象。我国社会主义道德建设的核心是（ ）。",
+   "options": [
+    "集体主义",
+    "个人主义",
+    "爱国主义",
+    "为人民服务"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s08",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "社会主义道德的原则是（ ）。",
+   "options": [
+    "集体主义",
+    "个人主义",
+    "爱国主义",
+    "为人民服务"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s09",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "“夙夜在公”体现了中华民族优良道德传统( )。",
+   "options": [
+    "注重整体利益的精神",
+    "推崇“仁爱”原则",
+    "重视道德践履",
+    "崇尚志向,重视节操的精神境界"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s10",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "孔子强调“己欲立而立人，己欲达而达人”，孟子强调“亲亲而仁民，仁民而爱物”，荀子强调“仁者自爱”，墨子则提出“兼相爱，交相利”的思想，体现了中华民族优良道德传统( )。",
+   "options": [
+    "重视整体利益，强调责任奉献",
+    "推崇“仁爱”原则，注重以和为贵",
+    "提倡人伦价值，重视道德义务",
+    "追求精神境界，向往理想人格"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s11",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "孟子提出的“五伦”说，即“父子有亲、君臣有义、夫妇有别、长幼有序、朋友有信”。体现了中华民族优良道德传统( )。",
+   "options": [
+    "重视整体利益，强调责任奉献",
+    "推崇“仁爱”原则，注重以和为贵",
+    "提倡人伦价值，重视道德义务",
+    "追求精神境界，向往理想人格"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s12",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "从孟子的“富贵不能淫，贫贱不能移，威武不能屈”到范仲淹的“先天下之忧而忧，后天下之乐而乐”，体现了中华民族优良道德传统( )。",
+   "options": [
+    "重视整体利益，强调责任奉献",
+    "推崇“仁爱”原则，注重以和为贵",
+    "提倡人伦价值，重视道德义务",
+    "追求精神境界，向往理想人格"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s13",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "儒家的经典《礼记•大学》中明确提出，“修身、齐家、治国、平天下”，孔子提倡“修己”、“克己”和“慎独”，提倡“见贤思齐焉，见不贤而内自省”，曾子提出“吾日三省吾身”，孟子主张“善养吾浩然之气”。这些都体现了中华民族优良道德传统( )。",
+   "options": [
+    "强调道德修养，注重道德践履",
+    "推崇“仁爱”原则，注重以和为贵",
+    "提倡人伦价值，重视道德义务",
+    "追求精神境界，向往理想人格"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s14",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "夏明翰在《就义诗》中写下“砍头不要紧，只要主义真。杀了夏明翰，还有后来人。”这样的豪言壮语，方志敏在《可爱的中国》中发出“敌人只能砍下我们的头颅，决不能动摇我们的信仰”的坚定誓言。这些体现了革命道德中的（ ）。",
+   "options": [
+    "为实现社会主义和共产主义理想而奋斗的精神",
+    "全心全意为人民服务的精神",
+    "始终把革命利益放在首位的精神",
+    "修身自律，保持节操的品格"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s15",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "邓小平说：“为了国家和集体的利益，为了人民大众的利益，一切有革命觉悟的先进分子必要时都应当牺牲自己的利益。” 这些体现了革命道德中的（ ）。",
+   "options": [
+    "为实现社会主义和共产主义理想而奋斗的精神",
+    "全心全意为人民服务的精神",
+    "始终把革命利益放在首位的精神",
+    "修身自律，保持节操的品格"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s16",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "要以中国革命事业为重，严于律己，谦虚谨慎；淡泊名利，清正廉洁；襟怀坦白，光明磊落；始终保持高风亮节，展现出高尚的人格力量。强调的是革命道德中的（ ）。",
+   "options": [
+    "为实现社会主义和共产主义理想而奋斗的精神",
+    "全心全意为人民服务的精神",
+    "始终把革命利益放在首位的精神",
+    "修身自律，保持节操的品格"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s17",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "人们在社会交往和公共生活中应该遵守的行为准则，称为（ ）。",
+   "options": [
+    "社会公德",
+    "职业道德",
+    "家庭美德",
+    "个人品德"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s18",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "“赠人玫瑰，手有余香。”讲的是社会公德中的（ ）。",
+   "options": [
+    "文明礼貌",
+    "助人为乐",
+    "保护环境",
+    "爱护公物"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s19",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "无论从事什么职业的人，都应该干一行爱一行，爱一行钻一行，精益求精，尽职尽责。这是职业道德中的（ ）。",
+   "options": [
+    "诚实守信的要求",
+    "办事公道的要求",
+    "奉献社会的要求",
+    "爱岗敬业的要求"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s20",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "既是中华民族的传统美德，也是我国公民道德建设的重点，还是社会主义核心价值观的一条重要准则。这是职业道德要求中的（ ）。",
+   "options": [
+    "诚实守信",
+    "办事公道",
+    "奉献社会",
+    "爱岗敬业"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s21",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "要求从业人员做到公平、公正，不损公肥私，不以权谋私，不假公济私。这是职业道德中的（ ）。",
+   "options": [
+    "诚实守信的要求",
+    "办事公道的要求",
+    "奉献社会的要求",
+    "爱岗敬业的要求"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s22",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "社会主义职业道德中最高层次的要求是（ ）。",
+   "options": [
+    "爱岗敬业",
+    "服务群众",
+    "奉献社会",
+    "办事公道"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s23",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "古人说的“爱子，教之以义方”，“爱之不以道，适所以害之也”。强调的是（ ）的重要性。",
+   "options": [
+    "家规",
+    "家教",
+    "家风",
+    "家庭"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s24",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "“积善之家，必有余庆;积不善之家，必有余殃”。强调的是（ ）的重要性。",
+   "options": [
+    "家规",
+    "家教",
+    "家风",
+    "家庭"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s25",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "一对男女基于一定的社会基础和共同的生活理想，在各自内心形成的相互倾慕并渴望对方成为自己终身伴侣的一种强烈、纯真、专一的感情，指的是（ ）。",
+   "options": [
+    "爱情",
+    "友情",
+    "亲情",
+    "婚姻"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s26",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "通过社会道德教育和个人自觉的道德修养所形成的稳定的心理状态和行为习惯，即是（ ）。",
+   "options": [
+    "个体人格",
+    "个人品德",
+    "社会公德",
+    "革命道德"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s27",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "通过虚心学习，积极思索，辨别善恶，学善戒恶，以涵养良好的德性。这是道德修养方法中（ ）。",
+   "options": [
+    "学思并重的方法",
+    "省察克治的方法",
+    "慎独自律的方法",
+    "积善成德的方法"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s28",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "曾子说：“吾日三省吾身，为人谋而不忠乎?与朋友交而不信乎？传不习乎?” 这是道德修养方法中（ ）。",
+   "options": [
+    "学思并重的方法",
+    "省察克治的方法",
+    "慎独自律的方法",
+    "积善成德的方法"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s29",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在无人知晓、没有外在监督的情况下，坚守自己的道德信念，自觉按道德要求行事，不因无人监督而恣意妄为。这是道德修养方法中（ ）。",
+   "options": [
+    "学思并重的方法",
+    "省察克治的方法",
+    "慎独自律的方法",
+    "积善成德的方法"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-s30",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "《荀子•劝学》中说：“不积跬步，无以至千里；不积小流，无以成江海。骐骥一跃，不能十步；驽马十驾，功在不舍。锲而舍之，朽木不折；锲而不舍，金石可镂。”以及人们常说的“勿以恶小而为之，勿以善小而不为”，是道德修养方法中（ ）。",
+   "options": [
+    "学思并重的方法",
+    "省察克治的方法",
+    "慎独自律的方法",
+    "积善成德的方法"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-m01",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "道德发挥作用主要依靠（ ）。",
+   "options": [
+    "社会舆论",
+    "传统习俗",
+    "内心信念",
+    "国家强制"
+   ],
+   "answer": "ABC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-m02",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "道德最基本的功能是（ ）。",
+   "options": [
+    "导向功能",
+    "认识功能",
+    "规范功能",
+    "调节功能"
+   ],
+   "answer": "BCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-m03",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "中国革命道德内容丰富、历久弥新，包括（ ）。",
+   "options": [
+    "愚公移山精神",
+    "红船精神",
+    "井冈山精神",
+    "苏区精神"
+   ],
+   "answer": "BCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-m04",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "道德进步的主要表现有（ ）。",
+   "options": [
+    "道德在社会生活中所起的作用越来越重要",
+    "道德对于促进社会和谐与人的全面自由发展的作用越来越突出",
+    "道德调控的范围不断扩大，调控的手段或方式不断丰富，更加科学合理",
+    "道德的发展和进步成为衡量社会文明程度的重要尺度"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-m05",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "下列观点体现中华民族推崇仁爱、崇尚和谐的优良传统和高尚品德的有（ ）。",
+   "options": [
+    "孔子的“己欲立而立人，己欲达而达人”",
+    "孟子的“亲亲而仁民，仁民而爱物”",
+    "荀子的“仁者自爱”",
+    "墨子的“兼相爱，交相利”"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-m06",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "体现中华民族追求精神境界，向往理想人格的句子有（ ）。",
+   "options": [
+    "范仲淹所提出的“先天下之忧而忧，后天下之乐而乐”",
+    "孔子的“己欲立而立人，己欲达而达人”",
+    "荀子的“仁者自爱”",
+    "孟子的“明于庶物，察于人伦”"
+   ],
+   "answer": "AD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-m07",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "中国革命道德的内容包括（ ）。",
+   "options": [
+    "为实现社会主义和共产主义理想而奋斗",
+    "全心全意为人民服务",
+    "修身自律，保持节操",
+    "追求精神境界，向往理想人格"
+   ],
+   "answer": "ABC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-m08",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "根据我国现阶段经济社会生活和人们思想道德的实际，可将集体主义分为不同层次的道德要求（ ）。",
+   "options": [
+    "无私奉献、一心为公",
+    "先公后私、先人后己",
+    "顾全大局、遵纪守法",
+    "热爱祖国、诚实劳动"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-m09",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "恋爱中的道德规范主要有（ ）。",
+   "options": [
+    "男女双方门当户对",
+    "尊重人格平等",
+    "自觉承担责任",
+    "文明相亲相爱"
+   ],
+   "answer": "BCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-m10",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "正确处理好恋爱中的各种关系，要做到（ ）。",
+   "options": [
+    "不能误把友谊当爱情",
+    "不能片面或功利化地对待恋爱",
+    "不能只重过程不顾后果",
+    "不能因失恋而迷失人生方向"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-j01",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "道德属于上层建筑的范畴。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-j02",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "道德是社会利益关系的特殊调节方式。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-j03",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "经济基础对道德具有能动作用。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-j04",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "集体主义就是强调集体利益高于一切。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-j05",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "人类道德发展的历史过程与社会生产方式的发展进程完全一致，这是道德发展的基本规律。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-j06",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "法律是成文的道德，道德是内心的法律。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-j07",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "为人民服务，不仅是坚持历史唯物主义的必然要求，是中国共产党践行的根本宗旨，也是社会主义道德观的集中体现，是全体中国人民共同遵循的道德要求。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-j08",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "传统道德是一个矛盾体，具有鲜明的两重性。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-j09",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "社会主义集体主义重视和保障任何性质的个人利益。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch5-j10",
+   "topic": "df-ch5",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在校大学生如果符合我国婚姻法规定的结婚条件，可以结婚。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s01",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "法律是最权威的规则，它具有( )。",
+   "options": [
+    "国家强制力和普遍约束力",
+    "国家强制力和预测力",
+    "普遍约束力和制裁力",
+    "国家强制力和禁止力"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s02",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "国家创制法律规范的方式主要是( )。",
+   "options": [
+    "制定与修定",
+    "制定与认可",
+    "修定与认可",
+    "制定与沿用"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s03",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在法律的运行即法律制定(立法)、法律遵守(守法)、法律执行(执法)、法律适用(司法)的过程中，法律实施和实现的基本途径是（ ）。",
+   "options": [
+    "立法",
+    "守法",
+    "执法",
+    "司法"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s04",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "国体决定了一国的国家性质。我国的国体是( )。",
+   "options": [
+    "人民民主专政",
+    "民族区域自治制度",
+    "人民代表大会制",
+    "共产党领导的多党合作和政治协商制度"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s05",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "以法治价值和法治精神为导向，运用法律原则、法律规则、法律方法思考和处理问题的思维模式，称为（ ）。",
+   "options": [
+    "法治观念",
+    "法治理念",
+    "法治文化",
+    "法治思维"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s06",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "对于法的概念与特征，下列选项中表述正确的是（ ）。",
+   "options": [
+    "统治阶级的意志就是法律",
+    "法是由国家强制力保证实施的",
+    "国家制定是法律产生的唯一方式",
+    "被统治阶级的意志在法里不可能得到体现"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s07",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在我国现行法律体系中，国家的根本法是（ ）。",
+   "options": [
+    "《宪法》",
+    "《刑法》",
+    "《立法法》",
+    "《民法典》"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s08",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "立法权是指国家制定、修改和废止法律的权力。根据我国《宪法》、《立法法》等的规定，行使国家立法权的部门是（ ）。",
+   "options": [
+    "中华人民共和国主席",
+    "全国人民代表大会及其常务委员会",
+    "中华人民共和国国务院",
+    "地方各级人民代表大会和地方各级人民政府"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s09",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "社会主义法治的基本要求是（ ）。",
+   "options": [
+    "坚持法治与德治相结合",
+    "坚持法律面前人人平等",
+    "坚持人民主体地位",
+    "坚持中国共产党的领导"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s10",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "马克思指出，没有无义务的权利，也没有无权利的义务。这说明（ ）。",
+   "options": [
+    "法律义务是法律权利的先决条件",
+    "法律权利是法律义务的先决条件",
+    "法律权利与法律义务是相互对立的",
+    "法律权利和法律义务相互依存"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s11",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "法律是（ ）意志的体现。",
+   "options": [
+    "全体人民",
+    "统治阶级",
+    "平民",
+    "一部分人"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s12",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "法存在于( )。",
+   "options": [
+    "资本主义社会",
+    "整个阶级社会",
+    "整个人类社会",
+    "原始社会"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s13",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "宪法只有不断适应新形势、吸纳新经验、确认新成果，才能具有持久生命力。我国现行宪法一共做过( )修订。",
+   "options": [
+    "三次",
+    "四次",
+    "五次",
+    "六次"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s14",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "“邦国虽有良法，要是人民不能全部遵循，仍然不能实现法治。”体现了（ ）的法治要求。",
+   "options": [
+    "全民守法",
+    "公正司法",
+    "严格执法",
+    "科学立法"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s15",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "我国社会主义法律的运行是一个从创制、实施到实现的过程，其中的起始性和关键性环节是（ ）。",
+   "options": [
+    "法律制定",
+    "法律遵守",
+    "法律执行",
+    "法律适用"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s16",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是人最基本、最原始的权利。",
+   "options": [
+    "生命权",
+    "健康权",
+    "平等权",
+    "人身自由权"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s17",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "国家权力的运行和行使必须接受各种形式的监督，让人民监督权力，让权力在阳光下运行。这是（ ）的要求。",
+   "options": [
+    "权力由法定",
+    "有权必有责",
+    "用权受监督",
+    "违法受追究"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s18",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "( )是人民当家作主的根本保证，是中国特色社会主义最本质的特征，是中国特色社会主义制度最大优势。",
+   "options": [
+    "人民主权原则",
+    "保障人权原则",
+    "党的领导原则",
+    "民主集中制原则"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s19",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "以下选项中，不属于我国宪法确立的基本政治制度的是（ ）。",
+   "options": [
+    "中国共产党领导的多党合作和政治协商制度",
+    "民族区域自治制度",
+    "社会主义市场经济制度",
+    "基层群众自治制度"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s20",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "中国特色社会主义法治体系的前提是（ ）。",
+   "options": [
+    "完备的法律规范体系",
+    "高效的法治实施体系",
+    "严密的法治监督体系",
+    "有力的法治保障体系"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s21",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "“立善法于天下，则天下治；立善法于一国，则一国治。”指的是（ ）。",
+   "options": [
+    "公正司法",
+    "全民守法",
+    "科学立法",
+    "严格执法"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s22",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "卢梭说过：“一切法律中最重要的法律，既不是刻在大理石上，也不是刻在铜表上，而是铭刻在公民的内心里。”这是指（ ）。",
+   "options": [
+    "公民的法制教育是依法治国的基础",
+    "公民对法律的认同是法治的力量之源",
+    "法律是人民意志的直接反应和载体",
+    "法律意识是公民意识和公民政治素质的内涵"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s23",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "我国现行宪法是（ ），并进行了五次的修订和补充。",
+   "options": [
+    "1954年宪法",
+    "1975年宪法",
+    "1978年宪法",
+    "1982年宪法"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s24",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "大学生参与社会活动，实施个人行为，都要以法律为依据，不得违反法律规范。这是指大学生要（ ）。",
+   "options": [
+    "尊重法律权威",
+    "学习法律知识",
+    "养成守法习惯",
+    "提高用法能力"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s25",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是指国家机关、社会组织和公民个人依照法律规定行使权利以及履行职责或义务的活动。",
+   "options": [
+    "法律制定",
+    "法律执行",
+    "法律适用",
+    "法律遵守"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s26",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是指公民的人身不受非法侵犯的权利，是公民参加国家政治、经济与社会生活的基础，是公民权利的重要内容。",
+   "options": [
+    "政治权利",
+    "人身权利",
+    "财产权利",
+    "社会权利"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s27",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "我国宪法规定了公民的基本义务，下面不属于公民基本义务的是（ ）。",
+   "options": [
+    "依法纳税",
+    "维护国家统一",
+    "保护环境",
+    "遵守法律"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s28",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "法律作为上层建筑的重要组成部分，是由（ ）所决定的。",
+   "options": [
+    "人民意志",
+    "财产关系",
+    "社会物质生活条件",
+    "领导者意志"
+   ],
+   "answer": 2,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s29",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "（ ）是人类历史上唯一以公有制为经济基础的新型法律制度。",
+   "options": [
+    "奴隶制法律",
+    "封建制法律",
+    "资本主义法律",
+    "社会主义法律"
+   ],
+   "answer": 3,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-s30",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "“法治”是他律之治,而“德治”则是自律之治。这句话说明了（ ）。",
+   "options": [
+    "德治和法治的互相促进",
+    "德治和法治的实现方式不同",
+    "德治和法治的地位不同",
+    "德治和法治的重要性不同"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-m01",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "马克思指出：“法律不是压制自由的措施，正如重力定律不是阻止运动的措施一样。”这表明（ ）。",
+   "options": [
+    "法律约束人们的行为的目的是为了废除或压制人们的自由",
+    "法律约束人们的行为的目的是为了保护和扩大人们的自由",
+    "任何人在行使自由权利的时候，都必须尊重他人的自由",
+    "任何人在行使自由权利的时候，都有着绝对的自由"
+   ],
+   "answer": "BC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-m02",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "走中国特色社会主义法治道路，是立足我国基本国情的必然选择。中国特色社会主义法治道路，必须（ ），坚持从中国实际出发。",
+   "options": [
+    "坚持中国共产党的领导",
+    "坚持人民主体地位",
+    "坚持依法治国和以德治国相结合",
+    "坚持法律面前人人平等"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-m03",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "法律不是从来就有的，也不是永恒存在。建立在私有制经济基础之上的法律类型包括（ ）。",
+   "options": [
+    "原始社会法律",
+    "奴隶制法律",
+    "封建制法律",
+    "资本主义法律"
+   ],
+   "answer": "BCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-m04",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "社会主义法律的运行过程主要包括( )。",
+   "options": [
+    "法律制定",
+    "法律执行",
+    "法律适用",
+    "法律遵守"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-m05",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "法律区别于道德规范、宗教规范、风俗习惯等其他社会规范之处在于，它是由国家创制并保证实施的社会规范。国家创制法律规范的方式主要有（ ）。",
+   "options": [
+    "补充",
+    "修改",
+    "制定",
+    "认可"
+   ],
+   "answer": "CD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-m06",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "推进全面依法治国，就是要推进（ ）一体化建设。",
+   "options": [
+    "法治国家",
+    "法治社会",
+    "法治政府",
+    "法治公民"
+   ],
+   "answer": "ABC",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-m07",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "我国宪法法律规定了公民享有政治权利，以下属于政治权利的是（ ）。",
+   "options": [
+    "选举权和被选举权",
+    "人身自由权",
+    "表达权",
+    "民主管理权"
+   ],
+   "answer": "ACD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-m08",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "我国宪法法律规定的公民社会经济权利，主要包括（ ）。",
+   "options": [
+    "劳动权",
+    "休息权",
+    "物质帮助权",
+    "社会保障权"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-m09",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "公平正义是指社会的政治利益、经济利益和其他利益在全体社会成员之间合理、公平分配和占有。一般来讲，公平正义主要包括（ ）。",
+   "options": [
+    "权利公平",
+    "机会公平",
+    "规则公平",
+    "救济公平。"
+   ],
+   "answer": "ABCD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-m10",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "multi",
+   "difficulty": 2,
+   "freq": 1,
+   "stem": "法律至上尤其指宪法至上，因为宪法具有最高的法律效力，是其他一切法律的依据。法律至上具体表现为法律的（ ）。",
+   "options": [
+    "普遍适用",
+    "优先适用",
+    "强制执行",
+    "不可违反"
+   ],
+   "answer": "ABD",
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-j01",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "法律是随着人类社会的产生而产生的，也必将会随着人类社会的灭亡而消失。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-j02",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "我国的国家机关、社会组织和个人都可以行使国家司法权。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-j03",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "人民代表大会制度是我国的根本政治制度。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-j04",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "平等原则是我国宪法的基本原则之一。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-j05",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "国家机关不能赋予社会早已存在的道德、宗教、习俗等以法律效力。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-j06",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "在我国，宪法具有最高的法律效力。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-j07",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "选举权和被选举权属于人身自由权。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-j08",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "人民是依法治国的主体和力量源泉，人民代表大会制度是保证人民当家作主的根本政治制度。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-j09",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "公正是法治的生命线，是司法活动最高的价值追求。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 0,
+   "explanation": ""
+  },
+  {
+   "id": "df-ch6-j10",
+   "topic": "df-ch6",
+   "subject": "defa",
+   "kind": "choice",
+   "difficulty": 1,
+   "freq": 1,
+   "stem": "我国社会主义法律的制定不需要汲取和借鉴外国法创制的经验。（ ）",
+   "options": [
+    "正确",
+    "错误"
+   ],
+   "answer": 1,
+   "explanation": ""
+  }
+ ]
+}

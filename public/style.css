@@ -194,6 +194,64 @@ code {
 .nav-btn:hover { background: #f1f5fd; color: var(--primary); }
 .nav-btn.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
 
+/* ── 备考科目切换 ─────────────────────── */
+.subject-tabs {
+  display: flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: 14px;
+}
+.subject-tab {
+  border: none;
+  background: transparent;
+  padding: 7px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #4a5878;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.subject-tab:hover { background: #f1f5fd; color: var(--primary); }
+.subject-tab.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.subject-tab:disabled { opacity: 0.6; cursor: default; }
+
+.subject-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+
+.subject-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.subject-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px 14px;
+  cursor: pointer;
+  color: #41506b;
+}
+.subject-choice b { font-size: 15px; color: #1f2a44; }
+.subject-choice span { font-size: 12.5px; color: var(--muted); }
+.subject-choice small { font-size: 12px; color: #7b8aa8; }
+.subject-choice.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 1px var(--primary) inset; }
+.subject-choice.active b { color: var(--primary); }
+
 .user-chip {
   margin-left: auto;
   display: flex;
@@ -704,6 +762,9 @@ code {
   }
   .nav::-webkit-scrollbar { display: none; }
   .nav-btn { flex: 1; padding: 8px 6px; font-size: 13.5px; min-height: 42px; }
+  .subject-tabs { order: 2; width: 100%; justify-content: center; }
+  .subject-tab { flex: 1; min-height: 38px; }
+  .subject-choices { grid-template-columns: 1fr; }
   .user-chip { padding: 3px 3px; }
   .user-name { display: none; }
   .view { padding: 0 14px calc(40px + env(safe-area-inset-bottom)); gap: 13px; }

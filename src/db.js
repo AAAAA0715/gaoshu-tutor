@@ -91,7 +91,14 @@ const SCHEMA = [
     daily_new INTEGER NOT NULL DEFAULT 10,
     daily_review INTEGER NOT NULL DEFAULT 25,
     diagnostic_done INTEGER NOT NULL DEFAULT 0,
-    created_at BIGINT NOT NULL
+    created_at BIGINT NOT NULL,
+    current_subject TEXT NOT NULL DEFAULT 'math'
+  )`,
+  `CREATE TABLE IF NOT EXISTS user_subject_state (
+    user_id INTEGER NOT NULL,
+    subject TEXT NOT NULL,
+    diagnostic_done INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (user_id, subject)
   )`,
   `CREATE TABLE IF NOT EXISTS sessions (
     token TEXT PRIMARY KEY,
@@ -101,7 +108,8 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS topics (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
-    sort INTEGER NOT NULL
+    sort INTEGER NOT NULL,
+    subject TEXT NOT NULL DEFAULT 'math'
   )`,
   `CREATE TABLE IF NOT EXISTS questions (
     id TEXT PRIMARY KEY,
@@ -113,7 +121,8 @@ const SCHEMA = [
     answer TEXT NOT NULL,
     explanation TEXT NOT NULL,
     difficulty INTEGER NOT NULL DEFAULT 1,
-    freq INTEGER NOT NULL DEFAULT 2
+    freq INTEGER NOT NULL DEFAULT 2,
+    subject TEXT NOT NULL DEFAULT 'math'
   )`,
   `CREATE TABLE IF NOT EXISTS user_questions (
     user_id INTEGER NOT NULL,
@@ -147,36 +156,44 @@ const SCHEMA = [
   'CREATE INDEX IF NOT EXISTS idx_attempts_user_day ON attempts (user_id, day)',
   'CREATE INDEX IF NOT EXISTS idx_attempts_user_question ON attempts (user_id, question_id)',
   'CREATE INDEX IF NOT EXISTS idx_uq_user ON user_questions (user_id)',
+  // ── 老库迁移：多科目（高数 / 德法）──
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS current_subject TEXT NOT NULL DEFAULT 'math'`,
+  `ALTER TABLE topics ADD COLUMN IF NOT EXISTS subject TEXT NOT NULL DEFAULT 'math'`,
+  `ALTER TABLE questions ADD COLUMN IF NOT EXISTS subject TEXT NOT NULL DEFAULT 'math'`,
+  'CREATE INDEX IF NOT EXISTS idx_topics_subject ON topics (subject)',
+  'CREATE INDEX IF NOT EXISTS idx_questions_subject ON questions (subject)',
 ];
 
 // ── 同步种子数据（可重复执行，题库更新后重启即生效）──
 async function seed() {
-  const upsertTopicSql = `INSERT INTO topics (id, name, sort) VALUES ($1, $2, $3)
-    ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, sort = EXCLUDED.sort`;
+  const upsertTopicSql = `INSERT INTO topics (id, name, sort, subject) VALUES ($1, $2, $3, $4)
+    ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, sort = EXCLUDED.sort, subject = EXCLUDED.subject`;
   for (let i = 0; i < TOPICS.length; i++) {
     const t = TOPICS[i];
-    await query(upsertTopicSql, [t.id, t.name, i + 1]);
+    await query(upsertTopicSql, [t.id, t.name, i + 1, t.subject || 'math']);
   }
 
   const upsertQuestionSql = `INSERT INTO questions
-      (id, topic_id, kind, stem, options, accept, answer, explanation, difficulty, freq)
-    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+      (id, topic_id, kind, stem, options, accept, answer, explanation, difficulty, freq, subject)
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
     ON CONFLICT (id) DO UPDATE SET
       topic_id = EXCLUDED.topic_id, kind = EXCLUDED.kind, stem = EXCLUDED.stem,
       options = EXCLUDED.options, accept = EXCLUDED.accept, answer = EXCLUDED.answer,
-      explanation = EXCLUDED.explanation, difficulty = EXCLUDED.difficulty, freq = EXCLUDED.freq`;
+      explanation = EXCLUDED.explanation, difficulty = EXCLUDED.difficulty, freq = EXCLUDED.freq,
+      subject = EXCLUDED.subject`;
   for (const q of QUESTIONS) {
     await query(upsertQuestionSql, [
       q.id,
       q.topic,
       q.kind,
       q.stem,
-      q.kind === 'choice' ? JSON.stringify(q.options) : null,
+      (q.kind === 'choice' || q.kind === 'multi') ? JSON.stringify(q.options) : null,
       q.kind === 'fill' ? JSON.stringify(q.accept) : null,
       String(q.answer),
-      q.explanation,
+      q.explanation || '',
       q.difficulty || 1,
       q.freq || 2,
+      q.subject || 'math',
     ]);
   }
 
@@ -197,6 +214,12 @@ function initDb() {
     initPromise = (async () => {
       await initDriver();
       for (const sql of SCHEMA) await query(sql);
+      // 老账号：原先全局的“摸底已完成”迁到高数科目下
+      await query(
+        `INSERT INTO user_subject_state (user_id, subject, diagnostic_done)
+         SELECT id, 'math', diagnostic_done FROM users WHERE diagnostic_done = 1
+         ON CONFLICT (user_id, subject) DO NOTHING`
+      );
       await seed();
       return driverInfo;
     })();

@@ -9,7 +9,7 @@ const { spawn } = require('node:child_process');
 const path = require('node:path');
 const fs = require('node:fs');
 const os = require('node:os');
-const { QUESTIONS } = require('../src/seed-data');
+const { QUESTIONS, TOPICS } = require('../src/seed-data');
 
 const PORT = 3299;
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -64,7 +64,9 @@ async function waitForServer(child) {
 }
 
 function correctAnswer(src) {
-  return src.kind === 'choice' ? src.answer : src.accept[0];
+  if (src.kind === 'choice') return src.answer;
+  if (src.kind === 'multi') return src.answer.split('').map((c) => c.charCodeAt(0) - 65);
+  return src.accept[0];
 }
 
 (async () => {
@@ -77,10 +79,10 @@ function correctAnswer(src) {
 
     let r = await request('/api/health', { auth: false });
     assert(r.status === 200 && r.data.questions === QUESTIONS.length, '题库种子加载完整（' + QUESTIONS.length + ' 题）');
-    assert(r.data.topics === 6, '共 6 个知识点');
+    assert(r.data.topics === TOPICS.length, '共 ' + TOPICS.length + ' 个知识点（高数 6 + 德法 7）');
 
     r = await request('/', { auth: false });
-    assert(r.status === 200 && r.text.includes('小黄高数'), '首页可以打开');
+    assert(r.status === 200 && r.text.includes('小黄备考'), '首页可以打开');
     r = await request('/app.js', { auth: false });
     assert(r.status === 200 && r.text.includes('viewDashboard'), '前端脚本可以加载');
     r = await request('/style.css', { auth: false });
@@ -107,9 +109,12 @@ function correctAnswer(src) {
     assert(r.status === 400, '非法用户名被拒绝');
 
     r = await request('/api/me');
-    const mustTotal = QUESTIONS.filter((q) => q.freq === 1).length;
+    const mustTotal = QUESTIONS.filter((q) => q.subject === 'math' && q.freq === 1).length;
     assert(r.data.overview.mustTotal === mustTotal, '高频必考题数量正确（' + mustTotal + ' 题）');
     assert(r.data.topics.length === 6 && r.data.overview.mustMastery === 0, '新账号初始掌握度为 0');
+    assert(r.data.user.subject === 'math' && r.data.subject.id === 'math', '新账号默认在备考高数');
+    assert(Array.isArray(r.data.subjects) && r.data.subjects.length === 2, '提供高数/德法两个备考科目');
+    assert(r.data.subjects.find((s) => s.id === 'defa').total === QUESTIONS.filter((q) => q.subject === 'defa').length, '德法科目题量正确');
     assert(!('answer' in (r.data.topics[0] || {})), '知识点数据不泄露答案');
 
     // ── 摸底测验 ──
@@ -251,6 +256,56 @@ function correctAnswer(src) {
     assert(r.status === 200 && r.data.user.username === username, '重新登录成功');
     r = await request('/api/me');
     assert(r.status === 200 && r.data.overview.totalAttempts === 24, '重新登录后进度还在');
+
+    // ── 切换备考科目：德法（进度完全隔离 + 多选题判题）──
+    r = await request('/api/settings', { method: 'PUT', body: { subject: 'defa' } });
+    assert(r.status === 200 && r.data.user.subject === 'defa', '切换到备考德法');
+    r = await request('/api/me');
+    assert(r.data.user.subject === 'defa' && r.data.subject.id === 'defa', '/api/me 返回当前科目为德法');
+    assert(r.data.topics.length === 7, '德法共 7 个章节');
+    assert(r.data.overview.totalAttempts === 0 && r.data.overview.today.newDone === 0, '切到德法后高数进度不掺进来');
+    assert(r.data.overview.mustTotal === QUESTIONS.filter((q) => q.subject === 'defa').length, '德法重点题数量正确');
+    const mathSummary = r.data.subjects.find((s) => s.id === 'math');
+    assert(mathSummary.mastery > 0, '高数的掌握度仍在（科目小结里可见）');
+
+    r = await request('/api/session/next?mode=daily');
+    assert(!r.data.done && r.data.question.id.startsWith('df-'), '德法出题只会出德法题库');
+    assert(!('answer' in r.data.question) && !('explanation' in r.data.question), '德法题目不泄露答案');
+
+    const multiQ = QUESTIONS.find((q) => q.subject === 'defa' && q.kind === 'multi');
+    const multiAnswer = multiQ.answer.split('').map((c) => c.charCodeAt(0) - 65);
+    r = await request('/api/attempt', {
+      method: 'POST',
+      body: { questionId: multiQ.id, answer: multiAnswer, confidence: 'sure', mode: 'daily', elapsedMs: 300 },
+    });
+    assert(r.status === 200 && r.data.correct === true, '多选题选对判为正确');
+    assert(Array.isArray(r.data.correctIndexes) && !('correctAnswer' in r.data && r.data.correctAnswer === undefined), '多选题返回正确选项信息');
+    r = await request('/api/attempt', {
+      method: 'POST',
+      body: { questionId: multiQ.id, answer: [multiAnswer[0]], confidence: 'sure', mode: 'daily', elapsedMs: 300 },
+    });
+    assert(r.status === 200 && r.data.correct === false, '多选题漏选判为错误');
+    r = await request('/api/attempt', {
+      method: 'POST',
+      body: { questionId: multiQ.id, answer: [], confidence: 'sure', mode: 'daily', elapsedMs: 300 },
+    });
+    assert(r.status === 400, '多选题空答案被拒绝');
+
+    r = await request('/api/stats');
+    assert(r.data.subject === 'defa' && r.data.topics.length === 7 && r.data.totals.attempts === 2, '德法统计只算德法答题');
+    r = await request('/api/mistakes');
+    assert(r.data.mistakes.some((m) => m.id === multiQ.id), '德法错题本只收德法错题');
+    assert(r.data.mistakes.every((m) => m.id.startsWith('df-')), '错题本不混入高数题');
+
+    r = await request('/api/settings', { method: 'PUT', body: { subject: 'math' } });
+    assert(r.status === 200 && r.data.user.subject === 'math', '切回备考高数');
+    r = await request('/api/me');
+    assert(r.data.overview.totalAttempts === 24, '切回高数后高数进度原样保留');
+    assert(r.data.overview.today.newDone === 10, '今日高数计划计数没被德法影响');
+    r = await request('/api/mistakes');
+    assert(r.data.mistakes.every((m) => !m.id.startsWith('df-')), '高数错题本不混入德法题');
+    r = await request('/api/settings', { method: 'PUT', body: { subject: 'no-such-subject' } });
+    assert(r.status === 400, '不存在的科目被拒绝');
 
     console.log(`\n全部 ${passed} 项通过 ✅`);
   } finally {
