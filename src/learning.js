@@ -73,10 +73,38 @@ function publicUser(row) {
   };
 }
 
+async function getSubjectState(userId, subject) {
+  return one(
+    'SELECT diagnostic_done, exam_date FROM user_subject_state WHERE user_id = $1 AND subject = $2',
+    [userId, subject]
+  );
+}
+
+/** 当前科目下的公开用户信息（考试日期、摸底状态都取当前科目的） */
+async function getPublicUser(userId) {
+  const user = await getUser(userId);
+  if (!user) return null;
+  const subject = normalizeSubject(user.current_subject);
+  const st = await getSubjectState(userId, subject);
+  return {
+    ...publicUser(user),
+    examDate: (st && st.exam_date) || null,
+    diagnosticDone: !!(st && Number(st.diagnostic_done)),
+  };
+}
+
 async function updateSettings(userId, body) {
   const user = await getUser(userId);
   if (!user) throw httpError(404, '用户不存在');
-  let examDate = user.exam_date;
+  let subject = normalizeSubject(user.current_subject);
+  if (body.subject !== undefined) {
+    const s = String(body.subject);
+    if (!SUBJECT_IDS.has(s)) throw httpError(400, '没有这个备考科目');
+    subject = s;
+  }
+  const state = await getSubjectState(userId, subject);
+  // 考试日期按科目分别保存：不传 examDate 就保持本科目原来的日期
+  let examDate = (state && state.exam_date) || null;
   if (body.examDate !== undefined) {
     if (body.examDate === null || body.examDate === '') {
       examDate = null;
@@ -100,17 +128,16 @@ async function updateSettings(userId, body) {
     if (!Number.isInteger(n) || n < 1 || n > 100) throw httpError(400, '每日复习数需在 1–100 之间');
     dailyReview = n;
   }
-  let subject = normalizeSubject(user.current_subject);
-  if (body.subject !== undefined) {
-    const s = String(body.subject);
-    if (!SUBJECT_IDS.has(s)) throw httpError(400, '没有这个备考科目');
-    subject = s;
-  }
   await query(
-    'UPDATE users SET exam_date = $1, daily_new = $2, daily_review = $3, current_subject = $4 WHERE id = $5',
-    [examDate, dailyNew, dailyReview, subject, userId]
+    'UPDATE users SET daily_new = $1, daily_review = $2, current_subject = $3 WHERE id = $4',
+    [dailyNew, dailyReview, subject, userId]
   );
-  return publicUser(await getUser(userId));
+  await query(
+    `INSERT INTO user_subject_state (user_id, subject, exam_date) VALUES ($1, $2, $3)
+     ON CONFLICT (user_id, subject) DO UPDATE SET exam_date = EXCLUDED.exam_date`,
+    [userId, subject, examDate]
+  );
+  return getPublicUser(userId);
 }
 
 async function finishDiagnostic(userId, subject) {
@@ -603,7 +630,9 @@ async function getMe(userId) {
   const info = subjectInfo(subject);
   const userPublic = publicUser(user);
   userPublic.subject = subject;
-  userPublic.diagnosticDone = await diagnosticDoneFor(userId, subject);
+  const currentState = await getSubjectState(userId, subject);
+  userPublic.examDate = (currentState && currentState.exam_date) || null;
+  userPublic.diagnosticDone = !!(currentState && Number(currentState.diagnostic_done));
 
   const topics = await topicStatsForUser(userId, subject, nowTs);
   const today = await getToday(userId, nowTs, subject);
@@ -668,9 +697,11 @@ async function getMe(userId) {
     const total = ts.reduce((a, t) => a + t.total, 0);
     const seen = ts.reduce((a, t) => a + t.seen, 0);
     const mastery = total ? round1(ts.reduce((a, t) => a + t.mastery * t.total, 0) / total) : 0;
+    const st = s.id === subject ? currentState : await getSubjectState(userId, s.id);
     subjects.push({
       id: s.id, name: s.name, label: s.label, short: s.short, desc: s.desc,
       total, seen, mastery,
+      examDate: (st && st.exam_date) || null,
     });
   }
 
@@ -679,7 +710,7 @@ async function getMe(userId) {
     subject: { id: info.id, name: info.name, label: info.label, short: info.short, desc: info.desc },
     subjects,
     overview: {
-      daysToExam: user.exam_date ? diffDays(day, user.exam_date) : null,
+      daysToExam: userPublic.examDate ? diffDays(day, userPublic.examDate) : null,
       streak,
       totalAttempts,
       totalCorrect,
@@ -842,6 +873,7 @@ module.exports = {
   getUser,
   getUserByName,
   publicUser,
+  getPublicUser,
   updateSettings,
   finishDiagnostic,
   deleteAccount,

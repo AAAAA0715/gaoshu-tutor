@@ -234,10 +234,6 @@ function authHTML() {
         <label class="field">
           <span>确认密码</span>
           <input name="password2" type="password" autocomplete="new-password" maxlength="64" placeholder="再输一遍" required>
-        </label>
-        <label class="field">
-          <span>期末考试日期 <em>可选</em></span>
-          <input name="examDate" type="date">
         </label>` : ''}
         <div class="form-error" id="authError"></div>
         <button class="btn primary block" type="submit">${tab === 'login' ? '登录' : '注册并开始'}</button>
@@ -245,6 +241,7 @@ function authHTML() {
       <ul class="auth-points">
         <li>登录后可选「备考高数」或「备考德法」</li>
         <li>两个科目的进度、错题本、统计完全分开</li>
+        <li>考试日期登录后在设置里按科目填，不填也行</li>
         <li>高频必考题优先，间隔重复 + 错题回炉</li>
       </ul>
     </div>
@@ -270,8 +267,7 @@ async function handleAuthSubmit(e) {
         if (errEl) errEl.textContent = '两次输入的密码不一样';
         return;
       }
-      const examDate = String(fd.get('examDate') || '');
-      await api('/api/register', { method: 'POST', body: { username, password, examDate: examDate || undefined } });
+      await api('/api/register', { method: 'POST', body: { username, password } });
     } else {
       await api('/api/login', { method: 'POST', body: { username, password } });
     }
@@ -315,7 +311,7 @@ function viewDashboard() {
   const greet = hour < 11 ? '早上好' : hour < 14 ? '中午好' : hour < 18 ? '下午好' : '晚上好';
 
   let examText;
-  if (o.daysToExam === null) examText = '还没设置考试日期';
+  if (o.daysToExam === null) examText = '还没设置本科目的考试日期';
   else if (o.daysToExam > 0) examText = `距离期末考试还有 <b>${o.daysToExam}</b> 天`;
   else if (o.daysToExam === 0) examText = '<b>今天就是期末考试</b>，稳住';
   else examText = `考试日期已经过去 ${-o.daysToExam} 天（可以去设置里改）`;
@@ -851,7 +847,7 @@ function viewSettings() {
       <button class="subject-choice${s.id === user.subject ? ' active' : ''}" data-action="switch-subject" data-subject="${esc(s.id)}" aria-pressed="${s.id === user.subject}">
         <b>${esc(s.label)}</b>
         <span>${esc(s.name)}</span>
-        <small>已练 ${s.seen}/${s.total} · 掌握度 ${s.mastery}%</small>
+        <small>已练 ${s.seen}/${s.total} · 掌握度 ${s.mastery}%${s.examDate ? ` · 考试 ${esc(s.examDate.slice(5).replace('-', '/'))}` : ''}</small>
       </button>`).join('')}
     </div>
     <p class="muted small">高数和德法的刷题记录、错题本、统计、连续打卡都按科目分开算；切换后不会混在一起。</p>
@@ -861,7 +857,7 @@ function viewSettings() {
       <h2>学习设置</h2>
       <form id="settingsForm" class="form">
         <label class="field">
-          <span>期末考试日期</span>
+          <span>期末考试日期 <em>当前：${esc(subj ? subj.label : '')}</em></span>
           <input type="date" name="examDate" value="${esc(user.examDate || '')}">
         </label>
         <div class="field-row">
@@ -874,6 +870,7 @@ function viewSettings() {
             <input type="number" name="dailyReview" min="1" max="100" value="${user.dailyReview}">
           </label>
         </div>
+        <p class="muted small">高数和德法的考试日期分开记；切换科目后这里显示对应科目的日期。</p>
         <div class="form-msg" id="settingsMsg"></div>
         <button class="btn primary" type="submit">保存设置</button>
       </form>

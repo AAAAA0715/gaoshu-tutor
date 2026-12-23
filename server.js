@@ -174,7 +174,7 @@ async function handleApi(req, res, url, pathname) {
     if (body.examDate) await L.updateSettings(userId, { examDate: body.examDate });
     const token = await createSession(userId);
     setSessionCookie(res, token);
-    return sendJson(res, 200, { user: L.publicUser(await L.getUser(userId)) });
+    return sendJson(res, 200, { user: await L.getPublicUser(userId) });
   }
 
   if (method === 'POST' && pathname === '/api/login') {
@@ -191,7 +191,7 @@ async function handleApi(req, res, url, pathname) {
     await query('DELETE FROM sessions WHERE expires_at < $1', [Date.now()]);
     const token = await createSession(row.id);
     setSessionCookie(res, token);
-    return sendJson(res, 200, { user: L.publicUser(row) });
+    return sendJson(res, 200, { user: await L.getPublicUser(row.id) });
   }
 
   if (method === 'POST' && pathname === '/api/logout') {
@@ -237,7 +237,7 @@ async function handleApi(req, res, url, pathname) {
 
   if (method === 'POST' && pathname === '/api/diagnostic/done') {
     await L.finishDiagnostic(user.id);
-    return sendJson(res, 200, { ok: true, user: L.publicUser(await L.getUser(user.id)) });
+    return sendJson(res, 200, { ok: true, user: await L.getPublicUser(user.id) });
   }
 
   if (method === 'POST' && pathname === '/api/account/delete') {

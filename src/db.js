@@ -98,6 +98,7 @@ const SCHEMA = [
     user_id INTEGER NOT NULL,
     subject TEXT NOT NULL,
     diagnostic_done INTEGER NOT NULL DEFAULT 0,
+    exam_date TEXT,
     PRIMARY KEY (user_id, subject)
   )`,
   `CREATE TABLE IF NOT EXISTS sessions (
@@ -158,6 +159,7 @@ const SCHEMA = [
   'CREATE INDEX IF NOT EXISTS idx_uq_user ON user_questions (user_id)',
   // ── 老库迁移：多科目（高数 / 德法）──
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS current_subject TEXT NOT NULL DEFAULT 'math'`,
+  `ALTER TABLE user_subject_state ADD COLUMN IF NOT EXISTS exam_date TEXT`,
   `ALTER TABLE topics ADD COLUMN IF NOT EXISTS subject TEXT NOT NULL DEFAULT 'math'`,
   `ALTER TABLE questions ADD COLUMN IF NOT EXISTS subject TEXT NOT NULL DEFAULT 'math'`,
   'CREATE INDEX IF NOT EXISTS idx_topics_subject ON topics (subject)',
@@ -214,11 +216,14 @@ function initDb() {
     initPromise = (async () => {
       await initDriver();
       for (const sql of SCHEMA) await query(sql);
-      // 老账号：原先全局的“摸底已完成”迁到高数科目下
+      // 老账号：原先全局的“摸底已完成 / 考试日期”迁到高数科目下（之后每个科目各自记日期）
       await query(
-        `INSERT INTO user_subject_state (user_id, subject, diagnostic_done)
-         SELECT id, 'math', diagnostic_done FROM users WHERE diagnostic_done = 1
-         ON CONFLICT (user_id, subject) DO NOTHING`
+        `INSERT INTO user_subject_state (user_id, subject, diagnostic_done, exam_date)
+         SELECT id, 'math', diagnostic_done, exam_date FROM users
+         WHERE diagnostic_done = 1 OR exam_date IS NOT NULL
+         ON CONFLICT (user_id, subject) DO UPDATE SET
+           diagnostic_done = GREATEST(user_subject_state.diagnostic_done, EXCLUDED.diagnostic_done),
+           exam_date = COALESCE(user_subject_state.exam_date, EXCLUDED.exam_date)`
       );
       await seed();
       return driverInfo;

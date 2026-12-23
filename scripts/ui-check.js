@@ -149,12 +149,17 @@ async function waitJson(url, tries = 100) {
     await goto(BASE + '/');
     await waitFor('#authForm');
     await shot('mobile-login.png');
+    await evaluate(`document.querySelector('[data-action="auth-tab"][data-tab="register"]').click()`);
+    await waitFor('#authForm');
+    const hasRegDate = await evaluate(`!!document.querySelector('#authForm input[name="examDate"]')`);
+    if (hasRegDate) throw new Error('注册页不应该再有考试日期输入框');
+    await shot('mobile-register.png');
 
     // 注册（同源 fetch，自动带 cookie）
     const status = await evaluate(`(async () => {
       const res = await fetch('/api/register', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: 'uitest_' + Date.now(), password: 'test1234', examDate: '2026-12-31' })
+        body: JSON.stringify({ username: 'uitest_' + Date.now(), password: 'test1234' })
       });
       return res.status;
     })()`);

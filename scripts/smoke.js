@@ -97,10 +97,10 @@ function correctAnswer(src) {
     const username = 'smoke_' + Date.now().toString(36);
     r = await request('/api/register', {
       method: 'POST', auth: false,
-      body: { username, password: 'test1234', examDate: '2026-12-31' },
+      body: { username, password: 'test1234' },
     });
     assert(r.status === 200 && r.data.user.username === username, '注册成功并自动登录');
-    assert(r.data.user.examDate === '2026-12-31', '考试日期已保存');
+    assert(r.data.user.examDate === null, '注册时不填考试日期（登录后再按科目设置）');
 
     r = await request('/api/register', { method: 'POST', auth: false, body: { username, password: 'test1234' } });
     assert(r.status === 409, '重复用户名被拒绝');
@@ -267,6 +267,14 @@ function correctAnswer(src) {
     assert(r.data.overview.mustTotal === QUESTIONS.filter((q) => q.subject === 'defa').length, '德法重点题数量正确');
     const mathSummary = r.data.subjects.find((s) => s.id === 'math');
     assert(mathSummary.mastery > 0, '高数的掌握度仍在（科目小结里可见）');
+    assert(r.data.user.examDate === null && r.data.overview.daysToExam === null, '德法考试日期初始为空（不沿用高数的 2026-12-30）');
+    assert(mathSummary.examDate === '2026-12-30', '高数的考试日期仍保留在科目小结里');
+    r = await request('/api/settings', { method: 'PUT', body: { examDate: '2026-12-28' } });
+    assert(r.status === 200 && r.data.user.examDate === '2026-12-28', '给德法单独设置考试日期');
+    r = await request('/api/me');
+    assert(r.data.user.examDate === '2026-12-28' && r.data.overview.daysToExam !== null, '德法按自己的考试日期倒计时');
+    assert(r.data.subjects.find((s) => s.id === 'math').examDate === '2026-12-30', '设置德法日期不影响高数日期');
+    assert(r.data.subjects.find((s) => s.id === 'defa').examDate === '2026-12-28', '德法科目小结带自己的考试日期');
 
     r = await request('/api/session/next?mode=daily');
     assert(!r.data.done && r.data.question.id.startsWith('df-'), '德法出题只会出德法题库');
@@ -299,7 +307,10 @@ function correctAnswer(src) {
 
     r = await request('/api/settings', { method: 'PUT', body: { subject: 'math' } });
     assert(r.status === 200 && r.data.user.subject === 'math', '切回备考高数');
+    assert(r.data.user.examDate === '2026-12-30', '切回高数后考试日期显示回高数自己的');
     r = await request('/api/me');
+    assert(r.data.user.examDate === '2026-12-30' && r.data.overview.daysToExam !== null, '高数按自己的考试日期倒计时');
+    assert(r.data.subjects.find((s) => s.id === 'defa').examDate === '2026-12-28', '德法考试日期仍保留');
     assert(r.data.overview.totalAttempts === 24, '切回高数后高数进度原样保留');
     assert(r.data.overview.today.newDone === 10, '今日高数计划计数没被德法影响');
     r = await request('/api/mistakes');
