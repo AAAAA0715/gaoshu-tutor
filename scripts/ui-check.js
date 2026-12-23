@@ -234,6 +234,31 @@ async function waitJson(url, tries = 100) {
     console.log('mobile defa dashboard horizontal overflow px:', overflow5);
     if (overflow5 > 1) throw new Error('手机德法首页出现横向滚动：' + overflow5 + 'px');
 
+    // ── 手机视口：多选题交互（先制造一道德法多选题错题，再进错题重做）──
+    await evaluate(`(async () => {
+      const res = await fetch('/api/attempt', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ questionId: 'df-intro-m01', answer: [0], confidence: 'sure', mode: 'daily', elapsedMs: 100 }),
+      });
+      return res.status;
+    })()`);
+    await evaluate(`document.querySelector('[data-action="nav"][data-view="mistakes"]').click()`);
+    await waitFor('.mistake-list');
+    await evaluate(`document.querySelector('[data-action="practice"][data-mode="mistakes"]').click()`);
+    await waitFor('.question-card');
+    const tagsText = await evaluate(`(document.querySelector('.q-tags') || {}).textContent || ''`);
+    if (!tagsText.includes('多选')) throw new Error('多选题没有「多选」标签：' + tagsText);
+    await evaluate(`document.querySelectorAll('.option')[0].click()`);
+    await evaluate(`document.querySelectorAll('.option')[1].click()`);
+    const selCount = await evaluate(`document.querySelectorAll('.option.selected').length`);
+    if (selCount !== 2) throw new Error('多选题没有支持多选：选中 ' + selCount + ' 项');
+    await shot('mobile-defa-multi.png');
+    await evaluate(`document.querySelector('[data-action="submit-answer"]').click()`);
+    await waitFor('.feedback');
+    const fbText = await evaluate(`(document.querySelector('.feedback') || {}).textContent || ''`);
+    if (!fbText.includes('正确答案')) throw new Error('多选提交后没显示反馈');
+    await shot('mobile-defa-multi-feedback.png');
+
     console.log('界面自检通过 ✅');
   } finally {
     if (page) page.close();
