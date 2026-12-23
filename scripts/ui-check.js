@@ -192,12 +192,30 @@ async function waitJson(url, tries = 100) {
     } else {
       await evaluate(`(() => { const el = document.querySelector('.fill-input'); el.value = '0'; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
     }
+    // 做题时先往下翻到看题舒服的位置，再提交（临时加高页面，模拟长题干，确保有滚动空间）
+    const submitScroll = await evaluate(`(() => {
+      const spacer = document.createElement('div');
+      spacer.style.height = '900px';
+      document.getElementById('view').appendChild(spacer);
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      window.scrollTo(0, Math.min(120, max));
+      return window.scrollY;
+    })()`);
     await evaluate(`document.querySelector('[data-action="submit-answer"]').click()`);
     await waitFor('.feedback');
     await shot('mobile-feedback.png');
-    // 下一题默认沿用上一题的自信度（刚才选了“确定”）
+    // 看解析时往下翻到最底，再进入下一题：应回到刚才“看题时”的滚动位置
+    await evaluate(`window.scrollTo(0, Math.max(0, document.documentElement.scrollHeight - window.innerHeight))`);
     await evaluate(`document.querySelector('[data-action="next-question"]').click()`);
     await waitFor('.question-card');
+    await sleep(160);
+    const scrollAfter = await evaluate(`window.scrollY`);
+    const newMax = await evaluate(`Math.max(0, document.documentElement.scrollHeight - window.innerHeight)`);
+    const expectedScroll = Math.min(submitScroll, newMax);
+    console.log('scroll submit/after (newMax):', submitScroll, scrollAfter, newMax);
+    if (submitScroll > 20 && Math.abs(scrollAfter - expectedScroll) > 2) {
+      throw new Error('下一题滚动位置被重置：' + submitScroll + ' -> ' + scrollAfter + '（新页面最大 ' + newMax + '）');
+    }
     const activeConf = await evaluate(`(document.querySelector('.conf-btn.active') || {}).textContent || ''`);
     if (!activeConf.includes('确定')) throw new Error('下一题自信度没有沿用上一题：' + activeConf);
     await shot('mobile-confidence-carry.png');

@@ -424,6 +424,15 @@ function viewDashboard() {
 
 /* ── 刷题 ──────────────────────────────────────── */
 
+/** 换题时保留滚动位置：等页面重新渲染后，在下一帧恢复 */
+function restoreScroll(y) {
+  if (typeof y !== 'number') return;
+  requestAnimationFrame(() => {
+    window.scrollTo(0, y);
+    requestAnimationFrame(() => window.scrollTo(0, y));
+  });
+}
+
 function startPractice(mode) {
   state.view = 'practice';
   state.practice = {
@@ -438,6 +447,7 @@ function startPractice(mode) {
     exclude: [],
     lastTopic: null,
     qStart: Date.now(),
+    questionScrollY: null,
     done: false,
     finishing: false,
     reason: null,
@@ -446,12 +456,15 @@ function startPractice(mode) {
   };
   renderShell();
   renderView();
+  window.scrollTo(0, 0);
   loadNext();
 }
 
 async function loadNext() {
   const p = state.practice;
   if (!p || p.done) return;
+  // 从上一题跳到下一题时，恢复“做题时”的滚动位置（提交那一刻记下的，第一题/出错重试时不保留）
+  const keepScroll = p.question ? (typeof p.questionScrollY === 'number' ? p.questionScrollY : window.scrollY) : null;
   p.loading = true;
   p.question = null;
   p.feedback = null;
@@ -460,6 +473,7 @@ async function loadNext() {
   // 自信度沿用上一题的选择（不重置回“不太确定”）
   p.error = null;
   renderView();
+  restoreScroll(keepScroll);
   try {
     const params = new URLSearchParams({ mode: p.mode });
     if (p.exclude.length) params.set('exclude', p.exclude.join(','));
@@ -473,9 +487,11 @@ async function loadNext() {
       return;
     }
     p.question = data.question;
+    p.questionScrollY = null;
     if (p.question.kind === 'multi') p.selected = [];
     p.qStart = Date.now();
     renderView();
+    restoreScroll(keepScroll);
     if (p.question.kind === 'fill') {
       const input = document.getElementById('fillInput');
       if (input) input.focus();
@@ -498,6 +514,7 @@ async function finishPractice() {
   p.question = null;
   p.feedback = null;
   renderView();
+  window.scrollTo(0, 0);
   try {
     if (p.mode === 'diagnostic') await api('/api/diagnostic/done', { method: 'POST' });
     await refreshMe();
@@ -523,6 +540,8 @@ async function submitAnswer() {
     answer = String(p.fillValue || '').trim();
     if (!answer) { toast('先填上你的答案'); return; }
   }
+  // 记下做题时看题的滚动位置，下一题沿用，不用重新往下翻
+  p.questionScrollY = window.scrollY;
   p.submitting = true;
   try {
     const res = await api('/api/attempt', {
