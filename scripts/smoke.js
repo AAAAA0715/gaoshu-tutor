@@ -101,6 +101,14 @@ function answerBody(src, correct = true) {
     assert(r.status === 200 && r.text.includes('viewDashboard'), '前端脚本可以加载');
     r = await request('/style.css', { auth: false });
     assert(r.status === 200 && r.text.includes('.question-card'), '样式表可以加载');
+    r = await request('/mathfmt.js', { auth: false });
+    assert(r.status === 200 && r.text.includes('renderText'), '数学排版脚本可以加载');
+    r = await request('/katex/katex.min.js', { auth: false });
+    assert(r.status === 200 && r.text.length > 10000, 'KaTeX 数学渲染库可以加载');
+    r = await request('/katex/katex.min.css', { auth: false });
+    assert(r.status === 200 && r.text.includes('.katex'), 'KaTeX 样式可以加载');
+    r = await request('/katex/fonts/KaTeX_Main-Regular.woff2', { auth: false });
+    assert(r.status === 200 && r.text.length > 1000, 'KaTeX 字体可以加载');
 
     r = await request('/api/me', { auth: false });
     assert(r.status === 401, '未登录访问 /api/me 返回 401');

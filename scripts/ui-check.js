@@ -257,6 +257,22 @@ async function waitJson(url, tries = 100) {
     if (!essayFb.includes('我会做')) throw new Error('解答题自评反馈不对：' + essayFb);
     await shot('mobile-essay-feedback.png');
 
+    // ── 手机视口：数学公式排版抽查（就是截图里那道 ∫₀^π sin x dx）──
+    const mathSample = await evaluate(`(() => {
+      state.view = 'practice';
+      state.practice = {
+        mode: 'daily',
+        question: { id: 'def-04', topicId: 'def', topicName: '定积分', kind: 'choice', stem: '∫₀^π sin x dx = ?', options: ['0', '1', '2', 'π'], difficulty: 1, freq: 2, isNew: false, box: 0, mode: 'daily' },
+        selected: null, confidence: 'unsure', fillValue: '', showSolution: false, feedback: null,
+        answered: 0, correct: 0, exclude: [], lastTopic: null, qStart: Date.now(),
+        questionScrollY: null, done: false, finishing: false, reason: null, error: null, loading: false,
+      };
+      renderShell(); renderView();
+      return document.querySelectorAll('.q-stem .katex').length;
+    })()`);
+    if (!mathSample) throw new Error('数学公式没有用 KaTeX 渲染出来');
+    await shot('mobile-math-format.png');
+
     // ── 电脑视口：首页 ──
     await viewport(1280, 900, false);
     await goto(BASE + '/');

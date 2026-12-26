@@ -19,6 +19,7 @@ const STATIC_FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/index.html': ['index.html', 'text/html; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
+  '/mathfmt.js': ['mathfmt.js', 'text/javascript; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
 };
 
@@ -274,6 +275,31 @@ const server = http.createServer(async (req, res) => {
         'Content-Length': data.length,
       });
       res.end(data);
+      return;
+    }
+
+    // KaTeX 数学排版资源（从 node_modules/katex/dist 提供，供前端渲染公式）
+    if (req.method === 'GET' && pathname.startsWith('/katex/')) {
+      const rel = pathname.slice('/katex/'.length);
+      const allowed = /^(katex\.min\.(js|css)|fonts\/[A-Za-z0-9._-]+\.(woff2|woff|ttf))$/;
+      const distDir = path.join(__dirname, 'node_modules', 'katex', 'dist');
+      if (allowed.test(rel)) {
+        const filePath = path.join(distDir, rel);
+        if (fs.existsSync(filePath)) {
+          const ext = path.extname(rel).slice(1);
+          const types = { js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf' };
+          const data = fs.readFileSync(filePath);
+          res.writeHead(200, {
+            'Content-Type': types[ext] || 'application/octet-stream',
+            'Cache-Control': 'public, max-age=86400',
+            'Content-Length': data.length,
+          });
+          res.end(data);
+          return;
+        }
+      }
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('404');
       return;
     }
 

@@ -52,6 +52,14 @@ function esc(s) {
   }[c]));
 }
 
+/** 高数题目/解析用 KaTeX 排成教材样式；德法保持普通文字 */
+function mathText(s) {
+  if (state.me && state.me.user && state.me.user.subject === 'math' && window.MathFmt) {
+    return window.MathFmt.renderText(String(s ?? ''));
+  }
+  return esc(s);
+}
+
 async function api(path, { method = 'GET', body } = {}) {
   const res = await fetch(path, {
     method,
@@ -637,8 +645,8 @@ function renderQuestionBody(p, q) {
     }
     return `<div class="essay-solution">
         <b>参考答案与主要步骤</b>
-        ${q.answer ? `<p><b>结果：</b>${esc(q.answer)}</p>` : ''}
-        <div class="essay-steps">${esc(q.explanation || '')}</div>
+        ${q.answer ? `<p><b>结果：</b>${mathText(q.answer)}</p>` : ''}
+        <div class="essay-steps">${mathText(q.explanation || '')}</div>
       </div>
       ${!fb ? `<div class="self-grade-row">
         <button class="btn primary" type="button" data-action="self-grade" data-correct="1" ${p.submitting ? 'disabled' : ''}>我会做</button>
@@ -661,7 +669,7 @@ function renderQuestionBody(p, q) {
         cls += ' selected';
       }
       return `<button class="${cls}" data-action="select-option" data-index="${i}" ${fb ? 'disabled' : ''}>
-        <span class="letter">${LETTERS[i] || i + 1}</span><span class="opt-text">${esc(opt)}</span>
+        <span class="letter">${LETTERS[i] || i + 1}</span><span class="opt-text">${mathText(opt)}</span>
       </button>`;
     }).join('')}</div>`;
   }
@@ -722,10 +730,10 @@ function viewPractice() {
     <div class="feedback ${fb.correct ? 'ok' : 'bad'}">
       <div class="fb-title">${fb.correct ? '✓ 答对了' : '✗ 答错了'}</div>
       <div class="fb-line">
-        正确答案：<b>${q.kind === 'choice' ? `${LETTERS[fb.correctIndex]}. ` : ''}${esc(fb.correctAnswer)}</b>
-        ${!fb.correct ? `<span class="your-answer">你选的：${esc(fb.yourAnswer || '—')}</span>` : ''}
+        正确答案：<b>${q.kind === 'choice' ? `${LETTERS[fb.correctIndex]}. ` : ''}${mathText(fb.correctAnswer)}</b>
+        ${!fb.correct ? `<span class="your-answer">你选的：${mathText(fb.yourAnswer || '—')}</span>` : ''}
       </div>
-      ${fb.explanation ? `<div class="fb-expl"><b>解析</b><p>${esc(fb.explanation)}</p></div>` : ''}
+      ${fb.explanation ? `<div class="fb-expl"><b>解析</b><p>${mathText(fb.explanation)}</p></div>` : ''}
       <div class="fb-meta">
         下次复习：<b>${esc(fb.nextDueLabel)}</b>${fb.mastery != null ? ` · 本知识点掌握度 ${fb.mastery}%` : ''}
       </div>
@@ -750,7 +758,7 @@ function viewPractice() {
       <span class="tag ${q.isNew ? 'new' : 'due'}">${q.isNew ? '新题' : '复习'}</span>
       <span class="tag ghost-tag">难度 ${'★'.repeat(q.difficulty || 1)}</span>
     </div>
-    <div class="q-stem">${esc(q.stem)}</div>
+    <div class="q-stem">${mathText(q.stem)}</div>
     ${renderQuestionBody(p, q)}
     ${q.kind === 'essay' ? '' : `
     <div class="conf-wrap">
@@ -827,12 +835,12 @@ function viewMistakes() {
     <details class="mistake-item">
       <summary>
         <span class="tag topic">${esc(m.topicName)}</span>
-        <span class="mistake-stem">${esc(m.stem)}</span>
+        <span class="mistake-stem">${mathText(m.stem)}</span>
         <span class="mistake-arrow">▾</span>
       </summary>
       <div class="mistake-body">
-        <div class="fb-line">正确答案：<b>${esc(correct)}</b>${m.yourAnswer ? `<span class="your-answer">你上次答的：${esc(m.yourAnswer)}</span>` : ''}</div>
-        ${m.explanation ? `<div class="fb-expl"><b>解析</b><p>${esc(m.explanation)}</p></div>` : ''}
+        <div class="fb-line">正确答案：<b>${mathText(correct)}</b>${m.yourAnswer ? `<span class="your-answer">你上次答的：${mathText(m.yourAnswer)}</span>` : ''}</div>
+        ${m.explanation ? `<div class="fb-expl"><b>解析</b><p>${mathText(m.explanation)}</p></div>` : ''}
         <div class="fb-meta">还错 ${m.lapses} 次 · 掌握盒 ${m.box}/4${m.confidence ? ` · 上次把握：${CONF_LABEL[m.confidence] || ''}` : ''}</div>
       </div>
     </details>`;
