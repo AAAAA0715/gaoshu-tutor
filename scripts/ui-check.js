@@ -10,6 +10,13 @@ const { spawn, spawnSync } = require('node:child_process');
 const path = require('node:path');
 const fs = require('node:fs');
 const os = require('node:os');
+const { QUESTIONS } = require('../src/seed-data');
+
+// 除解答题之外的老师复习题 id（用来把出题范围逼到解答题上）
+const nonEssayReviewIds = QUESTIONS
+  .filter((q) => q.subject === 'math' && q.freq === 1 && q.kind !== 'essay')
+  .map((q) => q.id)
+  .join(',');
 
 const PORT = 3298;
 const DEBUG_PORT = 9333;
@@ -219,6 +226,36 @@ async function waitJson(url, tries = 100) {
     const activeConf = await evaluate(`(document.querySelector('.conf-btn.active') || {}).textContent || ''`);
     if (!activeConf.includes('确定')) throw new Error('下一题自信度没有沿用上一题：' + activeConf);
     await shot('mobile-confidence-carry.png');
+
+    // ── 手机视口：老师复习题里的解答题（看解析 → 自评“我会做”）──
+    const essayInfo = await evaluate(`(async () => {
+      const r = await fetch('/api/session/next?mode=pass&exclude=' + encodeURIComponent(${JSON.stringify(nonEssayReviewIds)}));
+      const data = await r.json();
+      if (!data.question || data.question.kind !== 'essay') return { ok: false, question: data.question || null, done: data.done };
+      state.view = 'practice';
+      state.practice = {
+        mode: 'pass', question: data.question, selected: null, confidence: 'unsure', fillValue: '',
+        showSolution: false, feedback: null, answered: 0, correct: 0, exclude: [], lastTopic: null,
+        qStart: Date.now(), questionScrollY: null, done: false, finishing: false, reason: null, error: null, loading: false,
+      };
+      renderShell(); renderView();
+      return { ok: true, id: data.question.id };
+    })()`);
+    if (!essayInfo.ok) throw new Error('没拿到解答题：' + JSON.stringify(essayInfo));
+    await waitFor('.essay-wrap');
+    const essayTags = await evaluate(`(document.querySelector('.q-tags') || {}).textContent || ''`);
+    if (!essayTags.includes('解答题')) throw new Error('解答题没有题型标签：' + essayTags);
+    await shot('mobile-essay-question.png');
+    await evaluate(`document.querySelector('[data-action="show-solution"]').click()`);
+    await waitFor('.essay-solution');
+    const solText = await evaluate(`(document.querySelector('.essay-solution') || {}).textContent || ''`);
+    if (!solText.includes('参考答案与主要步骤') || solText.length < 40) throw new Error('解答题解析没显示完整');
+    await shot('mobile-essay-solution.png');
+    await evaluate(`document.querySelector('[data-action="self-grade"][data-correct="1"]').click()`);
+    await waitFor('.feedback');
+    const essayFb = await evaluate(`(document.querySelector('.feedback') || {}).textContent || ''`);
+    if (!essayFb.includes('我会做')) throw new Error('解答题自评反馈不对：' + essayFb);
+    await shot('mobile-essay-feedback.png');
 
     // ── 电脑视口：首页 ──
     await viewport(1280, 900, false);

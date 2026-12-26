@@ -10,7 +10,7 @@ const DEF = require('./seed-defa.json');
 const SUBJECTS = [
   {
     id: 'math', name: '高等数学', label: '备考高数', short: '高数',
-    desc: '《高等数学（上）（第二版）》（余胜春、陈贵词 主编，科学出版社）上册六章：函数与极限、导数与微分、微分中值定理与导数的应用、不定积分、定积分、定积分的应用。',
+    desc: '按老师发的《2026 高数1 复习题》整理：极限（含变上限积分）、导数与微分、中值定理与导数应用、不定积分、定积分。复习题优先（高频），其余保留题做巩固；定积分应用已从突击范围删去。',
   },
   {
     id: 'defa', name: '思想道德与法治', label: '备考德法', short: '德法',
@@ -383,23 +383,28 @@ const QUESTIONS = [
   },
 ];
 
-// 考频标签：1 = 高频必考（保底优先练），2 = 常考/进阶（在保底之后练）
-const HIGH_FREQ = new Set([
-  'lim-01', 'lim-02', 'lim-04', 'lim-05', 'lim-07', 'lim-08',
-  'der-01', 'der-02', 'der-03', 'der-04', 'der-06', 'der-08',
-  'mvt-01', 'mvt-02', 'mvt-04', 'mvt-05', 'mvt-07', 'mvt-08',
-  'int-01', 'int-02', 'int-03', 'int-05', 'int-06', 'int-08',
-  'def-01', 'def-03', 'def-04', 'def-07', 'def-10', 'def-11', 'def-12', 'def-13',
-  'def-05', 'def-06', 'app-01', 'app-03', 'app-04', 'app-05',
-]);
-QUESTIONS.forEach((q) => {
-  q.freq = HIGH_FREQ.has(q.id) ? 1 : 2;
+// 老师《2026 高数1 复习题》对应题库（考试指标，优先练）
+const REVIEW = require('./seed-math-review');
+
+// 突击范围对齐：删掉与复习题不搭边的“定积分的应用”（app 主题下 10 题）
+// 老题里与复习题直接对应的（lim-06 即复习题第 3 题）改成复习题版本
+const MATH_BASE = QUESTIONS.filter((q) => q.topic !== 'app');
+MATH_BASE.forEach((q) => {
+  const p = REVIEW.patch[q.id];
+  if (p) Object.assign(q, p);
+});
+
+const MATH_QUESTIONS = [...MATH_BASE, ...REVIEW.questions];
+const REVIEW_IDS = new Set(REVIEW.reviewIds);
+MATH_QUESTIONS.forEach((q) => {
+  // 复习题 freq=1（高频保底优先）；其余保留题 freq=2（巩固）
+  q.freq = REVIEW_IDS.has(q.id) ? 1 : 2;
   q.subject = 'math';
   q.explanation = q.explanation || '';
 });
-TOPICS.forEach((t) => { t.subject = 'math'; });
 
-const ALL_TOPICS = [...TOPICS, ...DEF.topics];
-const ALL_QUESTIONS = [...QUESTIONS, ...DEF.questions];
+const MATH_TOPICS = TOPICS.filter((t) => t.id !== 'app').map((t) => ({ ...t, subject: 'math' }));
+const ALL_TOPICS = [...MATH_TOPICS, ...DEF.topics];
+const ALL_QUESTIONS = [...MATH_QUESTIONS, ...DEF.questions];
 
 module.exports = { SUBJECTS, TOPICS: ALL_TOPICS, QUESTIONS: ALL_QUESTIONS };

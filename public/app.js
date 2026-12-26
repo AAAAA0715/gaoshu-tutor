@@ -335,7 +335,7 @@ function viewDashboard() {
     <section class="card diag-banner">
       <div>
         <h3>先花几分钟摸底</h3>
-        <p class="muted">最多 12 道高频必考题，测完直接按你的水平安排复习（不占今日新题额度）。</p>
+        <p class="muted">高数每章抽 2 道老师复习题（适合高数新账号），德法抽对应科目重点题；测完直接按你的水平安排复习（不占今日新题额度）。</p>
       </div>
       <div class="diag-actions">
         <button class="btn primary" data-action="practice" data-mode="diagnostic">开始摸底</button>
@@ -441,6 +441,7 @@ function startPractice(mode) {
     selected: null,
     confidence: readSavedConfidence() || 'unsure',
     fillValue: '',
+    showSolution: false,
     feedback: null,
     answered: 0,
     correct: 0,
@@ -470,6 +471,7 @@ async function loadNext() {
   p.feedback = null;
   p.selected = null;
   p.fillValue = '';
+  p.showSolution = false;
   // 自信度沿用上一题的选择（不重置回“不太确定”）
   p.error = null;
   renderView();
@@ -569,6 +571,39 @@ async function submitAnswer() {
   }
 }
 
+async function submitEssay(selfCorrect) {
+  const p = state.practice;
+  if (!p || !p.question || p.feedback || p.submitting) return;
+  const q = p.question;
+  p.questionScrollY = window.scrollY;
+  p.submitting = true;
+  try {
+    const res = await api('/api/attempt', {
+      method: 'POST',
+      body: {
+        questionId: q.id,
+        selfCorrect: !!selfCorrect,
+        answer: selfCorrect ? '1' : '0',
+        confidence: 'unsure',
+        elapsedMs: Date.now() - p.qStart,
+        mode: p.mode,
+      },
+    });
+    if (state.practice !== p) return;
+    p.feedback = res;
+    p.answered += 1;
+    if (res.correct) p.correct += 1;
+    p.exclude.push(q.id);
+    p.lastTopic = q.topicId;
+    renderView();
+  } catch (err) {
+    if (err.status === 401) { handleUnauthorized(); return; }
+    toast(err.message || '提交失败');
+  } finally {
+    p.submitting = false;
+  }
+}
+
 function nextQuestion() {
   const p = state.practice;
   if (!p) return;
@@ -593,6 +628,23 @@ function exitPractice() {
 
 function renderQuestionBody(p, q) {
   const fb = p.feedback;
+  if (q.kind === 'essay') {
+    if (!p.showSolution && !fb) {
+      return `<div class="essay-wrap">
+        <p class="muted small">建议先在纸上完整写一遍思路，再查看解析对照自评。</p>
+        <button class="btn ghost block" type="button" data-action="show-solution">查看解析与步骤</button>
+      </div>`;
+    }
+    return `<div class="essay-solution">
+        <b>参考答案与主要步骤</b>
+        ${q.answer ? `<p><b>结果：</b>${esc(q.answer)}</p>` : ''}
+        <div class="essay-steps">${esc(q.explanation || '')}</div>
+      </div>
+      ${!fb ? `<div class="self-grade-row">
+        <button class="btn primary" type="button" data-action="self-grade" data-correct="1" ${p.submitting ? 'disabled' : ''}>我会做</button>
+        <button class="btn ghost" type="button" data-action="self-grade" data-correct="0" ${p.submitting ? 'disabled' : ''}>没做出来</button>
+      </div>` : ''}`;
+  }
   if (q.kind === 'choice' || q.kind === 'multi') {
     const isMulti = q.kind === 'multi';
     const picked = isMulti ? (Array.isArray(p.selected) ? p.selected : []) : [p.selected];
@@ -656,7 +708,17 @@ function viewPractice() {
       ${CONF_LABEL[c]}
     </button>`).join('');
 
-  const feedbackHTML = fb ? `
+  const feedbackHTML = fb ? (q.kind === 'essay' ? `
+    <div class="feedback ${fb.correct ? 'ok' : 'bad'}">
+      <div class="fb-title">${fb.correct ? '✓ 已标记为“我会做”' : '✗ 已标记为“没做出来”'}</div>
+      <div class="fb-meta">
+        下次复习：<b>${esc(fb.nextDueLabel)}</b>${fb.mastery != null ? ` · 本知识点掌握度 ${fb.mastery}%` : ''}
+      </div>
+      <div class="fb-actions">
+        <button class="btn primary" data-action="next-question">下一题 →</button>
+        <span class="kbd-hint">按 Enter 继续</span>
+      </div>
+    </div>` : `
     <div class="feedback ${fb.correct ? 'ok' : 'bad'}">
       <div class="fb-title">${fb.correct ? '✓ 答对了' : '✗ 答错了'}</div>
       <div class="fb-line">
@@ -671,7 +733,7 @@ function viewPractice() {
         <button class="btn primary" data-action="next-question">下一题 →</button>
         <span class="kbd-hint">按 Enter 继续</span>
       </div>
-    </div>` : '';
+    </div>`) : '';
 
   return `
   <div class="practice-bar">
@@ -684,17 +746,19 @@ function viewPractice() {
       <span class="tag topic">${esc(q.topicName)}</span>
       ${q.freq === 1 ? '<span class="tag must">高频必考</span>' : '<span class="tag adv">常考进阶</span>'}
       ${q.kind === 'multi' ? '<span class="tag ghost-tag">多选</span>' : ''}
+      ${q.kind === 'essay' ? '<span class="tag ghost-tag">解答题</span>' : ''}
       <span class="tag ${q.isNew ? 'new' : 'due'}">${q.isNew ? '新题' : '复习'}</span>
       <span class="tag ghost-tag">难度 ${'★'.repeat(q.difficulty || 1)}</span>
     </div>
     <div class="q-stem">${esc(q.stem)}</div>
     ${renderQuestionBody(p, q)}
+    ${q.kind === 'essay' ? '' : `
     <div class="conf-wrap">
       <span class="conf-label">这题有把握吗？</span>
       <div class="conf-btns">${confBtns}</div>
     </div>
     ${!fb ? `<button class="btn primary block" data-action="submit-answer" ${p.submitting ? 'disabled' : ''}>${p.submitting ? '提交中…' : '提交答案'}</button>
-    <p class="kbd-hint center">${q.kind === 'multi' ? '多选题：选出所有正确选项后按 Enter 提交' : '选择答案后按 Enter 提交'}</p>` : ''}
+    <p class="kbd-hint center">${q.kind === 'multi' ? '多选题：选出所有正确选项后按 Enter 提交' : '选择答案后按 Enter 提交'}</p>` : ''}`}
     ${feedbackHTML}
   </div>`;
 }
@@ -1091,6 +1155,12 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (action === 'practice-retry') { loadNext(); return; }
+  if (action === 'show-solution') {
+    const pr = state.practice;
+    if (pr && pr.question && !pr.feedback) { pr.showSolution = true; renderView(); }
+    return;
+  }
+  if (action === 'self-grade') { submitEssay(btn.dataset.correct === '1'); return; }
 
   const p = state.practice;
   if (!p) return;
@@ -1166,7 +1236,7 @@ document.addEventListener('keydown', (e) => {
       e.preventDefault();
       submitAnswer();
     }
-  } else if (e.key === 'Enter') {
+  } else if (p.question.kind === 'fill' && e.key === 'Enter') {
     e.preventDefault();
     submitAnswer();
   }

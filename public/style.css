@@ -812,3 +812,12 @@ code {
   .hero h1 { font-size: 21px; }
   .summary-stats { gap: 14px; }
 }
+/* ── 解答题（自评）── */
+.essay-wrap { margin-top: 14px; display: grid; gap: 10px; }
+.essay-solution { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: #f6f9ff; border: 1px solid var(--line); line-height: 1.75; }
+.essay-solution b { color: var(--primary); font-size: 13.5px; }
+.essay-solution p { margin: 6px 0 0; white-space: pre-line; }
+.essay-steps { margin-top: 6px; white-space: pre-line; color: #2b3a55; }
+.self-grade-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.self-grade-row .btn { flex: 1; min-width: 120px; }
+.fb-expl p { white-space: pre-line; }

@@ -53,12 +53,16 @@ async function oneUser(index) {
     const data = await qRes.json();
     if (data.done) { used.length = 0; continue; }
     const src = qById.get(data.question.id);
-    const answer = src.kind === 'choice' ? src.answer : src.accept[0];
+    let extra;
+    if (src.kind === 'essay') extra = { answer: '1', selfCorrect: true };
+    else if (src.kind === 'choice') extra = { answer: src.answer };
+    else if (src.kind === 'multi') extra = { answer: src.answer.split('').map((c) => c.charCodeAt(0) - 65) };
+    else extra = { answer: src.accept[0] };
     const aRes = await fetch(BASE + '/api/attempt', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Cookie: cookie },
       body: JSON.stringify({
-        questionId: data.question.id, answer, confidence: 'sure', mode: 'pass', elapsedMs: 500,
+        questionId: data.question.id, ...extra, confidence: 'sure', mode: 'pass', elapsedMs: 500,
       }),
     });
     if (aRes.ok) { ok += 1; used.push(data.question.id); }

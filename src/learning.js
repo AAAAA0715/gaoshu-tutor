@@ -181,7 +181,7 @@ async function allQuestionsWithState(userId, subject) {
 }
 
 function toPublicQuestion(row, isNew, extra = {}) {
-  return {
+  const q = {
     id: row.id,
     topicId: row.topic_id,
     topicName: row.topic_name,
@@ -194,6 +194,12 @@ function toPublicQuestion(row, isNew, extra = {}) {
     box: row.box ?? 0,
     ...extra,
   };
+  if (row.kind === 'essay') {
+    // 解答题：先自己做完，再看参考答案与步骤自评，所以答案/步骤随题下发
+    q.answer = row.answer;
+    q.explanation = row.explanation;
+  }
+  return q;
 }
 
 // ── 掌握度 ───────────────────────────────────────────
@@ -495,8 +501,9 @@ async function submitAttempt(userId, payload = {}) {
   elapsedMs = Math.min(Math.round(elapsedMs), 3600000);
 
   const rawAnswer = payload.answer;
-  if (rawAnswer === null || rawAnswer === undefined || rawAnswer === '' ||
-      (Array.isArray(rawAnswer) && rawAnswer.length === 0)) {
+  const isEssay = q.kind === 'essay';
+  if (!isEssay && (rawAnswer === null || rawAnswer === undefined || rawAnswer === '' ||
+      (Array.isArray(rawAnswer) && rawAnswer.length === 0))) {
     throw httpError(400, '请先作答');
   }
 
@@ -530,6 +537,13 @@ async function submitAttempt(userId, payload = {}) {
     correct = idxs.length > 0 && idxs.length === correctIdx.length && idxs.every((v, i) => v === correctIdx[i]);
     yourAnswerText = idxs.length ? formatChoicePicks(options, idxs) : String(rawAnswer);
     correctAnswerText = formatChoicePicks(options, correctIdx);
+  } else if (q.kind === 'essay') {
+    if (typeof payload.selfCorrect !== 'boolean') {
+      throw httpError(400, '解答题请先选择“我会做”或“没做出来”');
+    }
+    correct = payload.selfCorrect === true;
+    yourAnswerText = correct ? '我会做' : '没做出来';
+    correctAnswerText = String(q.answer || '');
   } else {
     const accept = JSON.parse(q.accept || '[]');
     const normalized = normalizeAnswer(payload.answer);

@@ -66,7 +66,16 @@ async function waitForServer(child) {
 function correctAnswer(src) {
   if (src.kind === 'choice') return src.answer;
   if (src.kind === 'multi') return src.answer.split('').map((c) => c.charCodeAt(0) - 65);
+  if (src.kind === 'essay') return '1';
   return src.accept[0];
+}
+
+/** 按题型生成“答对/答错”的提交字段（解答题要带 selfCorrect 自评） */
+function answerBody(src, correct = true) {
+  if (src.kind === 'essay') return { answer: correct ? '1' : '0', selfCorrect: correct };
+  if (correct) return { answer: correctAnswer(src) };
+  if (src.kind === 'choice') return { answer: (src.answer + 1) % src.options.length };
+  return { answer: 'wrong-answer' };
 }
 
 (async () => {
@@ -79,8 +88,12 @@ function correctAnswer(src) {
 
     let r = await request('/api/health', { auth: false });
     assert(r.status === 200 && r.data.questions === QUESTIONS.length, '题库种子加载完整（' + QUESTIONS.length + ' 题）');
-    assert(r.data.topics === TOPICS.length, '共 ' + TOPICS.length + ' 个知识点（高数 6 + 德法 7）');
+    assert(r.data.topics === TOPICS.length, '共 ' + TOPICS.length + ' 个知识点（高数 5 + 德法 7）');
     assert(QUESTIONS.every((q) => String(q.explanation || '').trim()), '全部题目都有解析（含德法 319 题）');
+    assert(QUESTIONS.filter((q) => q.subject === 'math').length === 74, '高数题库 74 题（老师复习题优先 + 保留巩固题）');
+    assert(QUESTIONS.filter((q) => q.subject === 'math' && q.freq === 1).length === 28, '老师复习题 28 项高优先');
+    assert(QUESTIONS.filter((q) => q.subject === 'math' && q.kind === 'essay').length === 4, '高数含 4 道解答题（看步骤自评）');
+    assert(!TOPICS.some((t) => (t.subject || 'math') === 'math' && t.id === 'app') && !QUESTIONS.some((q) => q.topic === 'app'), '定积分应用题已从突击范围移除');
 
     r = await request('/', { auth: false });
     assert(r.status === 200 && r.text.includes('小黄备考'), '首页可以打开');
@@ -112,7 +125,7 @@ function correctAnswer(src) {
     r = await request('/api/me');
     const mustTotal = QUESTIONS.filter((q) => q.subject === 'math' && q.freq === 1).length;
     assert(r.data.overview.mustTotal === mustTotal, '高频必考题数量正确（' + mustTotal + ' 题）');
-    assert(r.data.topics.length === 6 && r.data.overview.mustMastery === 0, '新账号初始掌握度为 0');
+    assert(r.data.topics.length === 5 && r.data.overview.mustMastery === 0, '新账号初始掌握度为 0（高数 5 章）');
     assert(r.data.user.subject === 'math' && r.data.subject.id === 'math', '新账号默认在备考高数');
     assert(Array.isArray(r.data.subjects) && r.data.subjects.length === 2, '提供高数/德法两个备考科目');
     assert(r.data.subjects.find((s) => s.id === 'defa').total === QUESTIONS.filter((q) => q.subject === 'defa').length, '德法科目题量正确');
@@ -131,13 +144,13 @@ function correctAnswer(src) {
       const src = qById.get(q.id);
       const ar = await request('/api/attempt', {
         method: 'POST',
-        body: { questionId: q.id, answer: correctAnswer(src), confidence: 'sure', mode: 'diagnostic', elapsedMs: 1200 },
+        body: { questionId: q.id, ...answerBody(src), confidence: 'sure', mode: 'diagnostic', elapsedMs: 1200 },
       });
       assert(ar.status === 200 && ar.data.correct === true, '摸底判题正确：' + q.id);
       diagIds.push(q.id);
       diagCount += 1;
     }
-    assert(diagCount === 12, '摸底共 12 题（每章 2 题）');
+    assert(diagCount === 10, '摸底共 10 题（每章 2 题，共 5 章）');
     r = await request('/api/session/next?mode=diagnostic&exclude=' + encodeURIComponent(diagIds.join(',')));
     assert(r.data.done === true, '摸底答完后结束');
     await request('/api/diagnostic/done', { method: 'POST' });
@@ -164,7 +177,7 @@ function correctAnswer(src) {
     let src = qById.get(q.id);
     let ar = await request('/api/attempt', {
       method: 'POST',
-      body: { questionId: q.id, answer: correctAnswer(src), confidence: 'sure', mode: 'daily', elapsedMs: 800 },
+      body: { questionId: q.id, ...answerBody(src), confidence: 'sure', mode: 'daily', elapsedMs: 800 },
     });
     assert(ar.data.correct && ar.data.nextDueLabel === '明天', '答对后安排到明天复习');
     assert(ar.data.today.newDone === 1, '今日新题计数 +1');
@@ -173,10 +186,9 @@ function correctAnswer(src) {
     r = await request('/api/session/next?mode=daily');
     q = r.data.question;
     src = qById.get(q.id);
-    const wrongAnswer = src.kind === 'choice' ? (src.answer + 1) % src.options.length : 'wrong-answer';
     ar = await request('/api/attempt', {
       method: 'POST',
-      body: { questionId: q.id, answer: wrongAnswer, confidence: 'sure', mode: 'daily', elapsedMs: 1500 },
+      body: { questionId: q.id, ...answerBody(src, false), confidence: 'sure', mode: 'daily', elapsedMs: 1500 },
     });
     assert(ar.data.correct === false && ar.data.box === 0, '答错降盒到 0');
     assert(ar.data.nextDueLabel === '10 分钟后', '答错 10 分钟后回炉');
@@ -195,7 +207,7 @@ function correctAnswer(src) {
       const ss = qById.get(qq.id);
       await request('/api/attempt', {
         method: 'POST',
-        body: { questionId: qq.id, answer: correctAnswer(ss), confidence: 'sure', mode: 'daily', elapsedMs: 500 },
+        body: { questionId: qq.id, ...answerBody(ss), confidence: 'sure', mode: 'daily', elapsedMs: 500 },
       });
     }
     r = await request('/api/me');
@@ -210,7 +222,7 @@ function correctAnswer(src) {
     src = qById.get(q.id);
     ar = await request('/api/attempt', {
       method: 'POST',
-      body: { questionId: q.id, answer: correctAnswer(src), confidence: 'sure', mode: 'pass', elapsedMs: 600 },
+      body: { questionId: q.id, ...answerBody(src), confidence: 'sure', mode: 'pass', elapsedMs: 600 },
     });
     assert(ar.data.correct === true, '保底专练判题正确');
 
@@ -224,7 +236,7 @@ function correctAnswer(src) {
     src = qById.get(r.data.question.id);
     ar = await request('/api/attempt', {
       method: 'POST',
-      body: { questionId: wrongId, answer: correctAnswer(src), confidence: 'sure', mode: 'mistakes', elapsedMs: 700 },
+      body: { questionId: wrongId, ...answerBody(src), confidence: 'sure', mode: 'mistakes', elapsedMs: 700 },
     });
     assert(ar.data.correct === true, '错题重做答对');
     r = await request('/api/mistakes');
@@ -232,8 +244,8 @@ function correctAnswer(src) {
 
     // ── 统计 ──
     r = await request('/api/stats');
-    assert(r.data.daily.length === 14 && r.data.confidence.length === 3 && r.data.topics.length === 6, '统计接口结构正确');
-    assert(r.data.totals.attempts === 24, '累计答题数正确（12 + 10 + 1 + 1）');
+    assert(r.data.daily.length === 14 && r.data.confidence.length === 3 && r.data.topics.length === 5, '统计接口结构正确');
+    assert(r.data.totals.attempts === 22, '累计答题数正确（10 + 10 + 1 + 1）');
     assert(r.data.topics.every((t) => t.mastery >= 0 && t.mastery <= 100), '掌握度都在 0–100 之间');
 
     // ── 设置 ──
@@ -256,7 +268,7 @@ function correctAnswer(src) {
     r = await request('/api/login', { method: 'POST', auth: false, body: { username, password: 'test1234' } });
     assert(r.status === 200 && r.data.user.username === username, '重新登录成功');
     r = await request('/api/me');
-    assert(r.status === 200 && r.data.overview.totalAttempts === 24, '重新登录后进度还在');
+    assert(r.status === 200 && r.data.overview.totalAttempts === 22, '重新登录后进度还在');
 
     // ── 切换备考科目：德法（进度完全隔离 + 多选题判题）──
     r = await request('/api/settings', { method: 'PUT', body: { subject: 'defa' } });
@@ -313,12 +325,26 @@ function correctAnswer(src) {
     r = await request('/api/me');
     assert(r.data.user.examDate === '2026-12-30' && r.data.overview.daysToExam !== null, '高数按自己的考试日期倒计时');
     assert(r.data.subjects.find((s) => s.id === 'defa').examDate === '2026-12-28', '德法考试日期仍保留');
-    assert(r.data.overview.totalAttempts === 24, '切回高数后高数进度原样保留');
+    assert(r.data.overview.totalAttempts === 22, '切回高数后高数进度原样保留');
     assert(r.data.overview.today.newDone === 10, '今日高数计划计数没被德法影响');
     r = await request('/api/mistakes');
     assert(r.data.mistakes.every((m) => !m.id.startsWith('df-')), '高数错题本不混入德法题');
     r = await request('/api/settings', { method: 'PUT', body: { subject: 'no-such-subject' } });
     assert(r.status === 400, '不存在的科目被拒绝');
+
+    // ── 解答题（复习题里的证明/大题，看步骤自评）──
+    const nonEssayReviewIds = QUESTIONS.filter((q) => q.subject === 'math' && q.freq === 1 && q.kind !== 'essay').map((q) => q.id);
+    r = await request('/api/session/next?mode=pass&exclude=' + encodeURIComponent(nonEssayReviewIds.join(',')));
+    assert(!r.data.done && r.data.question.kind === 'essay', '保底专练能出到解答题');
+    assert(typeof r.data.question.answer === 'string' && r.data.question.answer.length > 0 && typeof r.data.question.explanation === 'string' && r.data.question.explanation.length > 0, '解答题下发题目时附带参考答案与步骤');
+    r = await request('/api/attempt', { method: 'POST', body: { questionId: 'rvw-der-05', selfCorrect: true, answer: '1', confidence: 'unsure', mode: 'pass', elapsedMs: 100 } });
+    assert(r.status === 200 && r.data.correct === true && r.data.explanation.length > 0 && r.data.correctAnswer.length > 0, '解答题“我会做”判对并返回步骤');
+    r = await request('/api/attempt', { method: 'POST', body: { questionId: 'rvw-der-05', selfCorrect: false, answer: '0', confidence: 'unsure', mode: 'pass', elapsedMs: 100 } });
+    assert(r.status === 200 && r.data.correct === false && r.data.nextDueLabel === '10 分钟后', '解答题“没做出来”判错并 10 分钟后回炉');
+    r = await request('/api/attempt', { method: 'POST', body: { questionId: 'rvw-der-05', mode: 'pass' } });
+    assert(r.status === 400, '解答题未自评被拒绝');
+    r = await request('/api/mistakes');
+    assert(r.data.mistakes.some((m) => m.id === 'rvw-der-05'), '解答题自评“没做出来”进入错题本');
 
     // ── 注销账户（含数据清理）──
     await request('/api/logout', { method: 'POST' });
@@ -329,7 +355,7 @@ function correctAnswer(src) {
     const tq = qById.get(r.data.question.id);
     await request('/api/attempt', {
       method: 'POST',
-      body: { questionId: tq.id, answer: correctAnswer(tq), confidence: 'sure', mode: 'daily', elapsedMs: 100 },
+      body: { questionId: tq.id, ...answerBody(tq), confidence: 'sure', mode: 'daily', elapsedMs: 100 },
     });
     r = await request('/api/me');
     assert(r.data.overview.totalAttempts === 1, '注销前账号有答题记录');
