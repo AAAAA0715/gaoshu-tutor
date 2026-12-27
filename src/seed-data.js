@@ -54,9 +54,9 @@ const QUESTIONS = [
     explanation: 'lim(x→0) sin x/x = 1 存在；补充定义 f(0) = 1 后函数连续，所以是可去间断点。'
   },
   {
-    id: 'lim-05', topic: 'lim', kind: 'fill', difficulty: 2,
-    stem: 'lim(x→∞) (1 + 2/x)^x = ______（填结果）',
-    accept: ['e^2', 'e²', 'e2', 'exp(2)'], answer: 'e²',
+    id: 'lim-05', topic: 'lim', kind: 'choice', difficulty: 2,
+    stem: 'lim(x→∞) (1 + 2/x)^x = ?',
+    options: ["e","e²","2e","e²/2"], answer: 1,
     explanation: '重要极限 lim(1 + a/x)^x = e^a，这里 a = 2，所以结果是 e²。'
   },
   {
@@ -104,9 +104,9 @@ const QUESTIONS = [
     explanation: 'y′ = 3x² − 3，x = 2 时 y′ = 12 − 3 = 9。'
   },
   {
-    id: 'der-04', topic: 'der', kind: 'fill', difficulty: 1,
-    stem: '设 y = ln(cos x)，则 y′ = ______（填结果）',
-    accept: ['-tanx', '-tan x', '−tanx', '−tan x', '-tan(x)', '−tan(x)'], answer: '−tan x',
+    id: 'der-04', topic: 'der', kind: 'choice', difficulty: 1,
+    stem: '设 y = ln(cos x)，则 y′ = ?',
+    options: ["tan x","−tan x","cot x","−cot x"], answer: 1,
     explanation: 'y′ = (1/cos x)·(cos x)′ = (1/cos x)·(−sin x) = −tan x。'
   },
   {
@@ -166,9 +166,9 @@ const QUESTIONS = [
     explanation: 'x − sin x ~ x³/6（或连续用洛必达法则），所以极限为 1/6。'
   },
   {
-    id: 'mvt-05', topic: 'mvt', kind: 'fill', difficulty: 1,
-    stem: '函数 f(x) = x² − 4x + 3 在 [0, 3] 上的最小值为 ______',
-    accept: ['-1', '−1'], answer: '−1',
+    id: 'mvt-05', topic: 'mvt', kind: 'choice', difficulty: 1,
+    stem: '函数 f(x) = x² − 4x + 3 在 [0, 3] 上的最小值为？',
+    options: ["−1","0","3","−4"], answer: 0,
     explanation: 'f′(x) = 2x − 4，驻点 x = 2，f(2) = −1；端点 f(0) = 3，f(3) = 0，所以最小值为 −1。'
   },
   {
@@ -190,9 +190,9 @@ const QUESTIONS = [
     explanation: '一边长 x，另一边长 4 − x，面积 S = x(4 − x) = −(x − 2)² + 4，x = 2 时取最大值 4 m²。'
   },
   {
-    id: 'mvt-09', topic: 'mvt', kind: 'fill', difficulty: 1,
-    stem: '函数 f(x) = x² 在区间 [1, 3] 上满足拉格朗日中值定理的 ξ = ______',
-    accept: ['2'], answer: '2',
+    id: 'mvt-09', topic: 'mvt', kind: 'choice', difficulty: 1,
+    stem: '函数 f(x) = x² 在区间 [1, 3] 上满足拉格朗日中值定理的 ξ = ?',
+    options: ["1","2","3","4"], answer: 1,
     explanation: 'f(3) − f(1) = 8，f′(ξ) = 2ξ，由 2ξ·(3 − 1) = 8 得 ξ = 2。'
   },
 

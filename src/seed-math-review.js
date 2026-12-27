@@ -7,51 +7,51 @@
 const questions = [
   // ── 复习题 1：计算 (1)~(8) 极限 ──────────────────
   {
-    id: 'rvw-lim-01', topic: 'lim', kind: 'fill', difficulty: 1,
-    stem: '【复习题1(1)】计算：lim(n→∞) (1 + 2/n − 1/n²)^n = ______',
-    accept: ['e^2', 'e²', 'e2', 'exp(2)'], answer: 'e²',
+    id: 'rvw-lim-01', topic: 'lim', kind: 'choice', difficulty: 1,
+    stem: '【复习题1(1)】计算：lim(n→∞) (1 + 2/n − 1/n²)^n = ?',
+    options: ["e","e²","2e","e²/2"], answer: 1,
     explanation: '令 uₙ = 2/n − 1/n² → 0，则 n·uₙ = 2 − 1/n → 2。利用 (1 + uₙ)^(1/uₙ) → e，原式 = e^(lim n·uₙ) = e²。',
   },
   {
-    id: 'rvw-lim-02', topic: 'lim', kind: 'fill', difficulty: 1,
-    stem: '【复习题1(2)】计算：lim(n→∞) [3^n + (−2)^n] / [3^(n+1) + (−2)^(n+1)] = ______',
-    accept: ['1/3'], answer: '1/3',
+    id: 'rvw-lim-02', topic: 'lim', kind: 'choice', difficulty: 1,
+    stem: '【复习题1(2)】计算：lim(n→∞) [3^n + (−2)^n] / [3^(n+1) + (−2)^(n+1)] = ?',
+    options: ["1","1/3","3","1/2"], answer: 1,
     explanation: '分子分母同时除以 3^n：原式 = lim [1 + (−2/3)^n] / [3 + 3·(−2/3)^n] = (1 + 0)/(3 + 0) = 1/3。',
   },
   {
-    id: 'rvw-lim-03', topic: 'lim', kind: 'fill', difficulty: 2,
-    stem: '【复习题1(3)】计算：lim(x→0) [tan x·cos(1/x) + (1 − cos x)/(x·sin x)] = ______',
-    accept: ['1/2'], answer: '1/2',
+    id: 'rvw-lim-03', topic: 'lim', kind: 'choice', difficulty: 2,
+    stem: '【复习题1(3)】计算：lim(x→0) [tan x·cos(1/x) + (1 − cos x)/(x·sin x)] = ?',
+    options: ["0","1/2","1","不存在"], answer: 1,
     explanation: 'tan x·cos(1/x) 是“无穷小 × 有界函数”，极限为 0；后一项 (1 − cos x)/(x·sin x) ~ (x²/2)/x² = 1/2。两部分相加得 1/2。',
   },
   {
-    id: 'rvw-lim-04', topic: 'lim', kind: 'fill', difficulty: 2,
-    stem: '【复习题1(4)】计算：lim(x→1) x^(x/(1−x)) = ______',
-    accept: ['1/e', 'e^-1', 'e^(-1)'], answer: '1/e',
+    id: 'rvw-lim-04', topic: 'lim', kind: 'choice', difficulty: 2,
+    stem: '【复习题1(4)】计算：lim(x→1) x^(x/(1−x)) = ?',
+    options: ["1","e","1/e","0"], answer: 2,
     explanation: '取对数：x^(x/(1−x)) = e^(x·ln x/(1−x))；x→1 时 ln x ~ x − 1，所以指数 → x(x−1)/(1−x) = −x → −1，原式 = e^(−1) = 1/e。',
   },
   {
-    id: 'rvw-lim-05', topic: 'lim', kind: 'fill', difficulty: 2,
-    stem: '【复习题1(5)】计算：lim(x→0) (√(1+x²) − 1) / [x(e^x − 1)] = ______',
-    accept: ['1/2'], answer: '1/2',
+    id: 'rvw-lim-05', topic: 'lim', kind: 'choice', difficulty: 2,
+    stem: '【复习题1(5)】计算：lim(x→0) (√(1+x²) − 1) / [x(e^x − 1)] = ?',
+    options: ["0","1/2","1","2"], answer: 1,
     explanation: '√(1+x²) − 1 ~ x²/2；e^x − 1 ~ x，所以分母 x(e^x − 1) ~ x²；极限 = (x²/2)/x² = 1/2。',
   },
   {
-    id: 'rvw-lim-06', topic: 'lim', kind: 'fill', difficulty: 3,
-    stem: '【复习题1(6)】计算：lim(x→0) (sin x − x·cos x)/sin(x³) = ______',
-    accept: ['1/3'], answer: '1/3',
+    id: 'rvw-lim-06', topic: 'lim', kind: 'choice', difficulty: 3,
+    stem: '【复习题1(6)】计算：lim(x→0) (sin x − x·cos x)/sin(x³) = ?',
+    options: ["0","1/6","1/3","1/2"], answer: 2,
     explanation: '泰勒展开：sin x = x − x³/6 + o(x³)，x·cos x = x(1 − x²/2 + o(x²)) = x − x³/2 + o(x³)；分子 = x³/3 + o(x³)，分母 sin(x³) ~ x³，极限 = 1/3。',
   },
   {
-    id: 'rvw-lim-07', topic: 'lim', kind: 'fill', difficulty: 2,
-    stem: '【复习题1(7)】计算：lim(x→0) [∫₀^(sin 3x) e^(−t²) dt] / sin x = ______',
-    accept: ['3'], answer: '3',
+    id: 'rvw-lim-07', topic: 'lim', kind: 'choice', difficulty: 2,
+    stem: '【复习题1(7)】计算：lim(x→0) [∫₀^(sin 3x) e^(−t²) dt] / sin x = ?',
+    options: ["0","1","3","不存在"], answer: 2,
     explanation: '等价无穷小：∫₀^(sin 3x) e^(−t²) dt ~ sin 3x ~ 3x（被积函数 → 1），分母 sin x ~ x，所以极限为 3。也可用洛必达：分子′ = 3cos 3x·e^(−sin²3x) → 3，分母′ = cos x → 1。',
   },
   {
-    id: 'rvw-lim-08', topic: 'lim', kind: 'fill', difficulty: 3,
-    stem: '【复习题1(8)】计算：lim(x→0) [∫₁^(cos x) (1/(1+t²)) dt] / (x·tan x) = ______',
-    accept: ['-1/4', '−1/4'], answer: '−1/4',
+    id: 'rvw-lim-08', topic: 'lim', kind: 'choice', difficulty: 3,
+    stem: '【复习题1(8)】计算：lim(x→0) [∫₁^(cos x) (1/(1+t²)) dt] / (x·tan x) = ?',
+    options: ["−1/4","1/4","−1/2","0"], answer: 0,
     explanation: '在 t∈[cos x, 1] 上 1/(1+t²) ≈ 1/2，所以分子 ≈ (cos x − 1)/2 ~ ( −x²/2)/2 = −x²/4；分母 x·tan x ~ x²；极限 = −1/4。（洛必达也可：分子′ = −sin x/(1+cos²x) ~ −x/2，分母′ ~ 2x。）',
   },
 
@@ -73,23 +73,23 @@ const questions = [
 
   // ── 复习题 1：计算 (11)(12) 定积分 ────────────────
   {
-    id: 'rvw-def-11', topic: 'def', kind: 'fill', difficulty: 2,
-    stem: '【复习题1(11)】计算：∫₋₁¹ [x/(1+x²) + x·e^x] dx = ______',
-    accept: ['2/e', '2e^-1', '2e^(-1)'], answer: '2/e',
+    id: 'rvw-def-11', topic: 'def', kind: 'choice', difficulty: 2,
+    stem: '【复习题1(11)】计算：∫₋₁¹ [x/(1+x²) + x·e^x] dx = ?',
+    options: ["0","2/e","e","2e"], answer: 1,
     explanation: 'x/(1+x²) 是奇函数，在对称区间 [−1,1] 上积分为 0；∫ x·e^x dx = (x−1)e^x，所以 ∫₋₁¹ x·e^x dx = (1−1)e − (−2)e^(−1) = 2/e。',
   },
   {
-    id: 'rvw-def-12', topic: 'def', kind: 'fill', difficulty: 2,
-    stem: '【复习题1(12)】计算：∫₀³ x/[1 + √(1+x)] dx = ______',
-    accept: ['5/3'], answer: '5/3',
+    id: 'rvw-def-12', topic: 'def', kind: 'choice', difficulty: 2,
+    stem: '【复习题1(12)】计算：∫₀³ x/[1 + √(1+x)] dx = ?',
+    options: ["5/3","2","3/2","10/3"], answer: 0,
     explanation: '令 t = √(1+x)，x = t² − 1，dx = 2t dt，x:0→3 对应 t:1→2；被积函数 = (t²−1)/(1+t)·2t = 2t(t−1)；∫₁² 2(t²−t) dt = 2[t³/3 − t²/2]₁² = 2(2/3 + 1/6) = 5/3。',
   },
 
   // ── 复习题 2~6：导数与微分 ───────────────────────
   {
-    id: 'rvw-der-02', topic: 'der', kind: 'fill', difficulty: 1,
-    stem: '【复习题2】已知 y = ax 与 y = ln x 相切，求 a = ______',
-    accept: ['1/e', 'e^-1', 'e^(-1)'], answer: '1/e',
+    id: 'rvw-der-02', topic: 'der', kind: 'choice', difficulty: 1,
+    stem: '【复习题2】已知 y = ax 与 y = ln x 相切，求 a = ?',
+    options: ["1/e","e","1","1/e²"], answer: 0,
     explanation: '设切点横坐标为 x₀；y = ln x 在 x₀ 处切线斜率 1/x₀，且直线 y = ax 过原点。切线过原点：0 = ln x₀ − x₀·(1/x₀) = ln x₀ − 1，得 x₀ = e；所以 a = 斜率 = 1/e。',
   },
   {
@@ -122,15 +122,15 @@ const questions = [
     explanation: 'f′(x) = 6x² − 6x − 36 = 6(x − 3)(x + 2)。x < −2 或 x > 3 时 f′ > 0，单调递增；−2 < x < 3 时 f′ < 0，单调递减。',
   },
   {
-    id: 'rvw-mvt-07b', topic: 'mvt', kind: 'fill', difficulty: 1,
-    stem: '【复习题7】设 f(x) = 2x³ − 3x² − 36x + 25，则 f(x) 的极大值为 ______',
-    accept: ['69'], answer: '69',
+    id: 'rvw-mvt-07b', topic: 'mvt', kind: 'choice', difficulty: 1,
+    stem: '【复习题7】设 f(x) = 2x³ − 3x² − 36x + 25，则 f(x) 的极大值为？',
+    options: ["69","−56","25","−2"], answer: 0,
     explanation: 'f′(x) = 6(x − 3)(x + 2)，在 x = −2 处 f′ 由正变负，所以 x = −2 为极大值点；f(−2) = 2(−8) − 3(4) − 36(−2) + 25 = −16 − 12 + 72 + 25 = 69。',
   },
   {
-    id: 'rvw-mvt-07c', topic: 'mvt', kind: 'fill', difficulty: 1,
-    stem: '【复习题7】设 f(x) = 2x³ − 3x² − 36x + 25，则 f(x) 的极小值为 ______',
-    accept: ['-56', '−56'], answer: '−56',
+    id: 'rvw-mvt-07c', topic: 'mvt', kind: 'choice', difficulty: 1,
+    stem: '【复习题7】设 f(x) = 2x³ − 3x² − 36x + 25，则 f(x) 的极小值为？',
+    options: ["69","−56","25","54"], answer: 1,
     explanation: 'f′(x) = 6(x − 3)(x + 2)，在 x = 3 处 f′ 由负变正，所以 x = 3 为极小值点；f(3) = 54 − 27 − 108 + 25 = −56。',
   },
   {
@@ -150,9 +150,9 @@ const questions = [
     explanation: 'y = 1/x + 1/x²，y′ = −(x+2)/x³。x < −2 或 x > 0 时 y′ < 0，单调递减；−2 < x < 0 时 y′ > 0，单调递增。',
   },
   {
-    id: 'rvw-mvt-08b', topic: 'mvt', kind: 'fill', difficulty: 1,
-    stem: '【复习题8】曲线 y = (x+1)/x² 的极小值为 ______',
-    accept: ['-1/4', '−1/4'], answer: '−1/4',
+    id: 'rvw-mvt-08b', topic: 'mvt', kind: 'choice', difficulty: 1,
+    stem: '【复习题8】曲线 y = (x+1)/x² 的极小值为？',
+    options: ["−1/4","1/4","−2/9","0"], answer: 0,
     explanation: 'y′ = −(x+2)/x³；x = −2 时 y′ 由负变正，极小值 y(−2) = (−2+1)/(−2)² = −1/4。',
   },
   {
