@@ -75,9 +75,78 @@ function publicUser(row) {
 
 async function getSubjectState(userId, subject) {
   return one(
-    'SELECT diagnostic_done, exam_date FROM user_subject_state WHERE user_id = $1 AND subject = $2',
+    'SELECT diagnostic_done, exam_date, diagnostic_plan, diagnostic_started_at FROM user_subject_state WHERE user_id = $1 AND subject = $2',
     [userId, subject]
   );
+}
+
+/** 解析摸底计划（题目 id 数组）；损坏/不存在时返回 null */
+function parseDiagnosticPlan(st) {
+  if (!st || !st.diagnostic_plan) return null;
+  try {
+    const arr = JSON.parse(st.diagnostic_plan);
+    return Array.isArray(arr) ? arr.filter((x) => typeof x === 'string') : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 生成一次摸底计划：每章最多 2 道高频题；优先没做过的，不够再用做过的（供“重新摸底”用） */
+async function buildDiagnosticPlan(userId, subject) {
+  const rows = await many(
+    `SELECT q.id, q.topic_id, u.times_seen AS times_seen
+     FROM questions q
+     JOIN topics t ON t.id = q.topic_id
+     LEFT JOIN user_questions u ON u.question_id = q.id AND u.user_id = $2
+     WHERE q.subject = $1 AND q.freq = 1
+     ORDER BY t.sort, q.difficulty, q.id`,
+    [subject, userId]
+  );
+  const byTopic = new Map();
+  for (const r of rows) {
+    if (!byTopic.has(r.topic_id)) byTopic.set(r.topic_id, []);
+    byTopic.get(r.topic_id).push(r);
+  }
+  const plan = [];
+  for (const list of byTopic.values()) {
+    const unseen = list.filter((r) => !r.times_seen);
+    const seen = list.filter((r) => r.times_seen);
+    plan.push(...[...unseen, ...seen].slice(0, 2).map((r) => r.id));
+  }
+  return plan;
+}
+
+async function saveDiagnosticPlan(userId, subject, plan) {
+  const startedAt = Date.now();
+  await query(
+    `INSERT INTO user_subject_state (user_id, subject, diagnostic_done, diagnostic_plan, diagnostic_started_at)
+     VALUES ($1, $2, 0, $3, $4)
+     ON CONFLICT (user_id, subject) DO UPDATE SET
+       diagnostic_done = 0, diagnostic_plan = EXCLUDED.diagnostic_plan, diagnostic_started_at = EXCLUDED.diagnostic_started_at`,
+    [userId, subject, JSON.stringify(plan), startedAt]
+  );
+  return startedAt;
+}
+
+async function initiateDiagnosticPlan(userId, subject) {
+  const plan = await buildDiagnosticPlan(userId, subject);
+  if (!plan.length) {
+    await finishDiagnostic(userId, subject);
+    return { plan: [], startedAt: 0 };
+  }
+  const startedAt = await saveDiagnosticPlan(userId, subject, plan);
+  return { plan, startedAt };
+}
+
+/** 本次摸底（计划创建之后）已经作答过的题 */
+async function answeredDiagnosticIds(userId, startedAt) {
+  if (!startedAt) return new Set();
+  const rows = await many(
+    `SELECT DISTINCT question_id FROM attempts
+     WHERE user_id = $1 AND mode = 'diagnostic' AND created_at >= $2`,
+    [userId, startedAt]
+  );
+  return new Set(rows.map((r) => r.question_id));
 }
 
 /** 当前科目下的公开用户信息（考试日期、摸底状态都取当前科目的） */
@@ -145,7 +214,20 @@ async function finishDiagnostic(userId, subject) {
   const s = normalizeSubject(subject || (user && user.current_subject));
   await query(
     `INSERT INTO user_subject_state (user_id, subject, diagnostic_done) VALUES ($1, $2, 1)
-     ON CONFLICT (user_id, subject) DO UPDATE SET diagnostic_done = 1`,
+     ON CONFLICT (user_id, subject) DO UPDATE SET diagnostic_done = 1, diagnostic_plan = NULL, diagnostic_started_at = NULL`,
+    [userId, s]
+  );
+}
+
+/** 用户主动点“重新开始摸底”：清空当前科目的摸底进度（已做过的答题记录保留） */
+async function restartDiagnostic(userId, subject) {
+  const user = await getUser(userId);
+  const s = normalizeSubject(subject || (user && user.current_subject));
+  await query(
+    `INSERT INTO user_subject_state (user_id, subject, diagnostic_done, diagnostic_plan, diagnostic_started_at)
+     VALUES ($1, $2, 0, NULL, NULL)
+     ON CONFLICT (user_id, subject) DO UPDATE SET
+       diagnostic_done = 0, diagnostic_plan = NULL, diagnostic_started_at = NULL`,
     [userId, s]
   );
 }
@@ -422,26 +504,29 @@ async function nextMistakes(userId, subject, exclude) {
 }
 
 async function nextDiagnostic(userId, subject, exclude) {
-  const all = await allQuestionsWithState(userId, subject);
-  const exclCount = new Map();
-  for (const r of all) {
-    if (exclude.has(r.id)) exclCount.set(r.topic_id, (exclCount.get(r.topic_id) || 0) + 1);
+  const state = await getSubjectState(userId, subject);
+  if (state && Number(state.diagnostic_done)) return { done: true, reason: 'done' };
+  let plan = parseDiagnosticPlan(state);
+  let startedAt = (state && Number(state.diagnostic_started_at)) || 0;
+  if (!plan || !plan.length || !startedAt) {
+    const created = await initiateDiagnosticPlan(userId, subject);
+    plan = created.plan;
+    startedAt = created.startedAt;
+    if (!plan.length) return { done: true, reason: 'done' };
   }
-  const byTopic = new Map();
-  for (const r of all) {
-    // 摸底优先用高频必考题，摸的是“保底范围”的底
-    if (r.times_seen > 0 || exclude.has(r.id) || (r.freq ?? 2) !== 1) continue;
-    if (!byTopic.has(r.topic_id)) byTopic.set(r.topic_id, []);
-    byTopic.get(r.topic_id).push(r);
+  const rows = await allQuestionsWithState(userId, subject);
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const answered = await answeredDiagnosticIds(userId, startedAt);
+  for (const id of plan) {
+    if (answered.has(id) || exclude.has(id)) continue;
+    const row = byId.get(id);
+    if (!row) continue;
+    // 没提交过的当前题仍然排在最前面；重新打开页面/熄屏回来继续，还是这道题
+    return { done: false, question: toPublicQuestion(row, !row.times_seen, { mode: 'diagnostic' }) };
   }
-  const topicIds = [...byTopic.keys()]
-    .filter((t) => (exclCount.get(t) || 0) < 2)
-    .sort((a, b) => ((exclCount.get(a) || 0) - (exclCount.get(b) || 0))
-      || (byTopic.get(a)[0].topic_sort - byTopic.get(b)[0].topic_sort));
-  if (!topicIds.length) return { done: true, reason: 'done' };
-  const list = byTopic.get(topicIds[0]);
-  list.sort((a, b) => (a.difficulty - b.difficulty) || a.id.localeCompare(b.id));
-  return { done: false, question: toPublicQuestion(list[0], true, { mode: 'diagnostic' }) };
+  // 计划的题全部做完了（或题被删了）：自动标记摸底完成
+  await finishDiagnostic(userId, subject);
+  return { done: true, reason: 'done' };
 }
 
 async function getNext(userId, params = {}) {
@@ -648,6 +733,24 @@ async function getMe(userId) {
   userPublic.examDate = (currentState && currentState.exam_date) || null;
   userPublic.diagnosticDone = !!(currentState && Number(currentState.diagnostic_done));
 
+  // 摸底进度（页面刷新/重新打开后用于显示“继续摸底”）
+  let diagnostic = { answered: 0, total: 0, inProgress: false };
+  if (!userPublic.diagnosticDone) {
+    const plan = parseDiagnosticPlan(currentState);
+    const startedAt = (currentState && Number(currentState.diagnostic_started_at)) || 0;
+    if (plan && plan.length && startedAt) {
+      const answeredSet = await answeredDiagnosticIds(userId, startedAt);
+      const answered = plan.filter((id) => answeredSet.has(id)).length;
+      if (answered >= plan.length) {
+        // 上次已经答满但没来得及点完：直接视为摸底完成
+        await finishDiagnostic(userId, subject);
+        userPublic.diagnosticDone = true;
+      } else {
+        diagnostic = { answered, total: plan.length, inProgress: answered > 0 };
+      }
+    }
+  }
+
   const topics = await topicStatsForUser(userId, subject, nowTs);
   const today = await getToday(userId, nowTs, subject);
 
@@ -737,6 +840,7 @@ async function getMe(userId) {
       mustSeen,
       mistakesCount: Number(mistakesRow.c) || 0,
       today,
+      diagnostic,
       calibration: {
         sureTotal: Number(sure.total) || 0,
         sureWrong: (Number(sure.total) || 0) - (Number(sure.correct) || 0),
@@ -890,6 +994,7 @@ module.exports = {
   getPublicUser,
   updateSettings,
   finishDiagnostic,
+  restartDiagnostic,
   deleteAccount,
   topicStatsForUser,
   getToday,

@@ -241,6 +241,11 @@ async function handleApi(req, res, url, pathname) {
     return sendJson(res, 200, { ok: true, user: await L.getPublicUser(user.id) });
   }
 
+  if (method === 'POST' && pathname === '/api/diagnostic/restart') {
+    await L.restartDiagnostic(user.id);
+    return sendJson(res, 200, { ok: true, user: await L.getPublicUser(user.id) });
+  }
+
   if (method === 'POST' && pathname === '/api/account/delete') {
     const body = await readBody(req);
     const password = String(body.password ?? '');

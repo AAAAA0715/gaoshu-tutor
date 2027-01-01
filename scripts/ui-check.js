@@ -277,6 +277,13 @@ async function waitJson(url, tries = 100) {
     await viewport(1280, 900, false);
     await goto(BASE + '/');
     await waitFor('.hero');
+    const diagResumeInfo = await evaluate(`({
+      text: (document.querySelector('.diag-banner') || {}).textContent || '',
+      buttons: Array.from(document.querySelectorAll('.diag-banner button')).map((b) => b.textContent.trim()).join(','),
+    })`);
+    if (!diagResumeInfo.text.includes('摸底做到一半') || !diagResumeInfo.buttons.includes('继续摸底') || !diagResumeInfo.buttons.includes('重新开始摸底')) {
+      throw new Error('摸底进度没有在首页显示继续/重新开始选项：' + JSON.stringify(diagResumeInfo));
+    }
     await shot('desktop-dashboard.png');
     const overflow3 = await evaluate(`document.documentElement.scrollWidth - window.innerWidth`);
     console.log('desktop dashboard horizontal overflow px:', overflow3);

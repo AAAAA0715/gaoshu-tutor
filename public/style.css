@@ -821,3 +821,5 @@ code {
 .self-grade-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 .self-grade-row .btn { flex: 1; min-width: 120px; }
 .fb-expl p { white-space: pre-line; }
+.rediagnostic-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.rediagnostic-box p { margin: 0 0 8px; }

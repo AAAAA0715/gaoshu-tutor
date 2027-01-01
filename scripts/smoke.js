@@ -359,12 +359,33 @@ function answerBody(src, correct = true) {
     const goneName = 'gone_' + Date.now().toString(36);
     r = await request('/api/register', { method: 'POST', auth: false, body: { username: goneName, password: 'test1234' } });
     assert(r.status === 200, '准备注销测试账号');
-    r = await request('/api/session/next?mode=daily');
-    const tq = qById.get(r.data.question.id);
+
+    // ── 摸底进度持久化 + 手动重新开始摸底 ──
+    r = await request('/api/me');
+    assert(r.data.overview.diagnostic && r.data.overview.diagnostic.answered === 0 && r.data.overview.diagnostic.total === 0, '新账号摸底进度为 0');
+    r = await request('/api/session/next?mode=diagnostic');
+    const diagFirst = r.data.question;
+    assert(diagFirst && diagFirst.mode === 'diagnostic', '开始摸底拿到第一题');
+    const dfirstSrc = qById.get(diagFirst.id);
     await request('/api/attempt', {
       method: 'POST',
-      body: { questionId: tq.id, ...answerBody(tq), confidence: 'sure', mode: 'daily', elapsedMs: 100 },
+      body: { questionId: diagFirst.id, ...answerBody(dfirstSrc), confidence: 'sure', mode: 'diagnostic', elapsedMs: 100 },
     });
+    r = await request('/api/me');
+    assert(r.data.overview.diagnostic.answered === 1 && r.data.overview.diagnostic.total === 10 && r.data.overview.diagnostic.inProgress === true, '摸底进度保存为 1/10');
+    assert(r.data.user.diagnosticDone === false, '摸底没做完时不会被标成已完成');
+    r = await request('/api/session/next?mode=diagnostic');
+    const diagSecondId = r.data.question && r.data.question.id;
+    assert(diagSecondId && diagSecondId !== diagFirst.id, '继续摸底出下一题');
+    // 模拟手机熄屏/被大退后重新打开：不带 exclude、不给任何前端状态，直接继续
+    r = await request('/api/session/next?mode=diagnostic');
+    assert(r.data.question && r.data.question.id === diagSecondId, '重新打开后接着当前没做完的那道题继续');
+    r = await request('/api/diagnostic/restart', { method: 'POST' });
+    assert(r.status === 200 && r.data.ok === true, '用户可以选择重新开始摸底');
+    r = await request('/api/me');
+    assert(r.data.overview.diagnostic.answered === 0 && r.data.overview.diagnostic.total === 0 && !r.data.overview.diagnostic.inProgress, '重新开始后摸底进度清零');
+    r = await request('/api/session/next?mode=diagnostic');
+    assert(r.status === 200 && r.data.question && r.data.question.mode === 'diagnostic', '重新摸底重新出题');
     r = await request('/api/me');
     assert(r.data.overview.totalAttempts === 1, '注销前账号有答题记录');
     r = await request('/api/account/delete', { method: 'POST', body: { password: 'wrongpass' } });

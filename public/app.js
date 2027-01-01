@@ -339,17 +339,28 @@ function viewDashboard() {
   const seenQ = topics.reduce((s, x) => s + x.seen, 0);
   const quotaUsed = t.newLeft + t.reviewLeft === 0;
 
-  const diagBanner = !user.diagnosticDone ? `
+  const dg = o.diagnostic || { answered: 0, total: 0, inProgress: false };
+  const diagBanner = !user.diagnosticDone ? (dg.inProgress ? `
+    <section class="card diag-banner">
+      <div>
+        <h3>摸底做到一半（已做 ${dg.answered}/${dg.total} 题）</h3>
+        <p class="muted">进度已经帮你存好了，点击“继续摸底”会接着上次那道题做；想重来也可以自己选“重新开始摸底”。</p>
+      </div>
+      <div class="diag-actions">
+        <button class="btn primary" data-action="practice" data-mode="diagnostic">继续摸底</button>
+        <button class="btn ghost" data-action="restart-diagnostic">重新开始摸底</button>
+      </div>
+    </section>` : `
     <section class="card diag-banner">
       <div>
         <h3>先花几分钟摸底</h3>
-        <p class="muted">高数每章抽 2 道老师复习题（适合高数新账号），德法抽对应科目重点题；测完直接按你的水平安排复习（不占今日新题额度）。</p>
+        <p class="muted">高数每章抽 2 道老师复习题，德法抽对应科目重点题；测完直接按你的水平安排复习（不占今日新题额度）。中途熄屏/退出也不用怕，进度会自动保存。</p>
       </div>
       <div class="diag-actions">
         <button class="btn primary" data-action="practice" data-mode="diagnostic">开始摸底</button>
         <button class="btn ghost" data-action="skip-diagnostic">先跳过</button>
       </div>
-    </section>` : '';
+    </section>`) : '';
 
   const topicRows = topics.map((x) => `
     <div class="topic-row">
@@ -976,6 +987,10 @@ function viewSettings() {
         <div class="form-msg" id="settingsMsg"></div>
         <button class="btn primary" type="submit">保存设置</button>
       </form>
+      <div class="rediagnostic-box">
+        <p class="muted small">摸底进度会自动保存，中途退出不用重来；想重新摸底可以在这里清空当前科目的摸底进度重做（不删除已做过的答题记录）。</p>
+        <button class="btn ghost small" type="button" data-action="restart-diagnostic">重新摸底测试</button>
+      </div>
     </section>
     <section class="card">
       <h2>账号</h2>
@@ -1152,6 +1167,20 @@ document.addEventListener('click', async (e) => {
       await refreshMe();
       renderView();
     } catch (err) {
+      if (err.status === 401) handleUnauthorized(); else toast(err.message || '操作失败');
+    }
+    return;
+  }
+  if (action === 'restart-diagnostic') {
+    if (!window.confirm('重新开始摸底会清空当前科目的摸底进度并重新出题（已做过的答题记录保留）。确定要重新开始吗？')) return;
+    btn.disabled = true;
+    try {
+      await api('/api/diagnostic/restart', { method: 'POST' });
+      const ok = await refreshMe();
+      if (!ok) { handleUnauthorized(); return; }
+      startPractice('diagnostic');
+    } catch (err) {
+      btn.disabled = false;
       if (err.status === 401) handleUnauthorized(); else toast(err.message || '操作失败');
     }
     return;

@@ -99,6 +99,8 @@ const SCHEMA = [
     subject TEXT NOT NULL,
     diagnostic_done INTEGER NOT NULL DEFAULT 0,
     exam_date TEXT,
+    diagnostic_plan TEXT,
+    diagnostic_started_at BIGINT,
     PRIMARY KEY (user_id, subject)
   )`,
   `CREATE TABLE IF NOT EXISTS sessions (
@@ -160,6 +162,8 @@ const SCHEMA = [
   // ── 老库迁移：多科目（高数 / 德法）──
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS current_subject TEXT NOT NULL DEFAULT 'math'`,
   `ALTER TABLE user_subject_state ADD COLUMN IF NOT EXISTS exam_date TEXT`,
+  `ALTER TABLE user_subject_state ADD COLUMN IF NOT EXISTS diagnostic_plan TEXT`,
+  `ALTER TABLE user_subject_state ADD COLUMN IF NOT EXISTS diagnostic_started_at BIGINT`,
   `ALTER TABLE topics ADD COLUMN IF NOT EXISTS subject TEXT NOT NULL DEFAULT 'math'`,
   `ALTER TABLE questions ADD COLUMN IF NOT EXISTS subject TEXT NOT NULL DEFAULT 'math'`,
   'CREATE INDEX IF NOT EXISTS idx_topics_subject ON topics (subject)',
